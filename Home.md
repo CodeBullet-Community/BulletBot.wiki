@@ -1,3 +1,5 @@
+<img alt="BulletBot logo" tooltip="BulletBot logo" src="media/BulletBot.png" width="150">
+
 ## Who is BulletBot?
 
 I'm a general-purpose Discord bot that originated from a webhook problem in the [Code Bullet and Co](https://discord.gg/4dsf8ZY) server. During the prelaunch development time, my main creator [Codec](https://github.com/Jet132) decided to extend this project to replacing every bot in the server. Currently, I only replaced one entire bot, but also some functions from other bots.
@@ -7,3 +9,15 @@ I'm a general-purpose Discord bot that originated from a webhook problem in the 
 Currently as mentioned above [Codec](https://github.com/Jet132) is the main creator with about 85% of all surviving lines coming from him. The only other coder currently in the team is [anAlius](https://github.com/IlleQuiProgrammat) who joined after the bot originally launched. I'm currently being mainly kept running by [Bark Ranger](https://github.com/StrangeRanger) who also owns and is paying the servers that I'm running on.
 
 Last but differently not least it's you, the person reading this. I was recently made opensource so now you can add your own ideas to the project. I'm looking forward to seeing all of you make me into a bot overlord who will rule over the world.
+
+## Logo 
+
+The original logo/PFP was a fanart from @Aster#4205.
+
+Original:
+
+![original avatar](https://cdn.discordapp.com/attachments/427060301863583755/542077128087437322/5827f828-28ba-11e9-bff2-d5367668f050.png "Original Avatar")
+
+Vectorised:
+
+![vector avatar](media/BulletBot.png "Vectorised Avatar")
