@@ -9,7 +9,17 @@ To start the setup process, execute `linux-master-installer.sh`. If you haven't 
 
 * Download the master installer with `cd ~/ && wget -N <location of raw linux-master-installer.sh>`.
 
+# Prerequisites
+All prerequisites can be installed via the `linux-master-installer.sh`. The master installer will automatically detect whether or not the prerequisite is installed or not. If if detects that there are some prerequisites that are not installed, you'll be prompt a menu that looks like the one below _**(((insert an image of what it should look like)))**_. 
+
+## npm and nodejs
+
+
+## Packages installed with npm
+
+
+## bot-config.json
+
 
 # Downloading and Setting Up MongoDB
-If this is your first time using BulletBot and haven't installed/setup MongoDB, you will want to choose option 
-
+If MongoDB is not already installed on the system, it will show up in the same menu as all the other prerequisites. 
