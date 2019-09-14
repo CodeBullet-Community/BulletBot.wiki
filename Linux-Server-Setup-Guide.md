@@ -1,15 +1,19 @@
 # Operating Systems
+
 Currently the only tested operating systems is Ubuntu 18.04. In the future, more will be tested and this page will be updated.
 
 # Compatible Operating Systems
+
 * Ubuntu: 18.04
 
 # Getting started
+
 To start the setup process, execute `linux-master-installer.sh`. If you haven't already downloaded BulletBot, choose option `1` in the installer menu.
 
 * Download the master installer with `cd ~/ && wget -N <location of raw linux-master-installer.sh>`.
 
 # Prerequisites
+
 All prerequisites can be installed via the `linux-master-installer.sh`. The master installer will automatically detect whether or not the prerequisite is installed or not. If if detects that there are some prerequisites that are not installed, you'll be prompt a menu that looks like the one below _**(((insert an image of what it should look like)))**_. 
 
 ## npm and nodejs
@@ -22,4 +26,5 @@ All prerequisites can be installed via the `linux-master-installer.sh`. The mast
 
 
 # Downloading and Setting Up MongoDB
+
 If MongoDB is not already installed on the system, it will show up in the same menu as all the other prerequisites. 
