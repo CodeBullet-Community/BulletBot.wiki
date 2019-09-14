@@ -28,4 +28,4 @@ All prerequisites can be installed via the `linux-master-installer.sh`. The mast
 
 # Downloading and Setting Up MongoDB
 
-If MongoDB is not already installed on the system, it will show up in the same menu as all the other prerequisites. 
+If MongoDB is not already installed on the system, it will show up in the same menu as all the other prerequisites. Unlike all the other ones in the prerequisites, this option will only install MongoDB. Do to the how MongoDB is set up and due to how people may want to set up MongoDB, the setup process will have to be done manually. The instructions below provide a general setup method/how it was done for the original BulletBot that is being hosted by Bark Ranger. 
