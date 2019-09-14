@@ -10,8 +10,8 @@ Currently the only tested operating systems is Ubuntu 18.04. In the future, more
 
 To start the setup process, execute `linux-master-installer.sh`. If you haven't already downloaded BulletBot, choose option `1` in the installer menu.
 
-* Download the master installer with `sudo mkdir /home/BulletBot cd /home/BulletBot && wget -N <location of raw linux-master-installer.sh>`.
-* **IMPORTANT**: The code for BulletBot should not be stored anywhere else other than in `/home/BulletBot`.
+* Download the master installer with `sudo mkdir /home/bulletbot cd /home/bulletbot && wget -N <location of raw linux-master-installer.sh>`.
+* **IMPORTANT**: The code for BulletBot should not be stored anywhere else other than in `/home/bulletbot`.
 
 # Prerequisites
 
