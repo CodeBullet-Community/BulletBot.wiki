@@ -237,3 +237,16 @@ Now after all this setup you can finally run BulletBot by doing `node out/index.
 ```
 
 If it doesn't work check if you did everything correctly or ask in the discord server for help. If it did work the congratulations you just set up your dev environment for BulletBot. Now you can code your ideas away.
+
+## Build docs
+
+If you want to build the documentation with TypeDoc run the following command in the `BulletBot` directory.
+
+```
+typedoc --out ..\docs\ .\src\ --tsconfig .\tsconfig.json --mode file --name BulletBot --readme .\README.md --media .\media\
+```
+
+Note:
+
+- You will have to have TypeDoc installed (look in 2)
+- You will need to rebuild the documentation every time you want to update it to the new source
