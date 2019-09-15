@@ -10,7 +10,12 @@ Currently the only tested operating systems is Ubuntu 18.04. In the future, more
 
 To start the setup process, execute `linux-master-installer.sh`. If you haven't already downloaded BulletBot, choose option `1` in the installer menu.
 
+* If it's your first time running `linux-master-installer.sh`, it is recommended to execute the script using `sudo`, due to several of the options require root privileged, such as installing MongoDB.
 * Download the master installer with `cd ~/ && wget -N <location of raw linux-master-installer.sh>`.
+
+## Running `linux-master-installer.sh` for the first time
+
+When running the master installer for the first time, it will create a system user called `bulletbot` that is used run BulletBot (see the white paper for more info https://github.com/Jet132/BulletBot/wiki/White-Paper). A home directory for bulletbot will be created as well. Any code for BulletBot on the system will then be moved into /home/bulletbot. 
 
 # Prerequisites
 
@@ -27,7 +32,7 @@ All prerequisites can be installed via the `linux-master-installer.sh`. The mast
 
 # Downloading and Setting Up MongoDB
 
-If MongoDB is not already installed on the system, it will show up in the same menu as all the other prerequisites. 
+If MongoDB is not already installed on the system, it will show up in the same menu as all the other prerequisites. Unlike all the other ones in the prerequisites, this option will only install MongoDB. Do to the how MongoDB is set up and due to how people may want to set up MongoDB, the setup process will have to be done manually. The instructions below provide a general setup method/how it was done for the original BulletBot that is being hosted by Bark Ranger. 
 
 ## Adding Authentication
 
@@ -159,3 +164,7 @@ Follow the instructions below to enable authentication.
 9. Now that everything is set up you can stop BulletBot and restart the cluster (or clusters in case of replication). After the cluster is ready again just start the Bot and check its' logs. It should just look like it normally does and if not check the steps again to see if you missed something.
 
 Note: In this guide we only add the `admin` and `bulletbot` users. If you want you can add other users to it which shouldn't effect the the bot.
+
+# Running BulletBot
+
+# Updating BulletBot
