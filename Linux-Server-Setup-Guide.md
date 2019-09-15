@@ -10,12 +10,15 @@ Currently, the only tested operating system is Ubuntu 18.04. In the future, more
 
 To start the setup process, execute `linux-master-installer.sh`. If you haven't already downloaded BulletBot, choose option `1` in the installer menu.
 
-* If it's your first time running `linux-master-installer.sh`, it is recommended to execute the script using `sudo`, due to several of the options require root privileges, such as installing MongoDB.
+* The master installer has to be executed with sudo, due to many of the options requiring sudo, such as when it is trying to install MongoDB onto the system.
 * Download the master installer with `cd ~/ && wget -N <location of raw linux-master-installer.sh>`.
 
 ## Running `linux-master-installer.sh` for the first time
 
-When running the master installer for the first time, it will create a system user called `bulletbot` that is used run BulletBot (see the white paper for more info https://github.com/Jet132/BulletBot/wiki/White-Paper). A home directory for BulletBot will be created as well. Any code for BulletBot on the system will then be moved into `/home/bulletbot`. 
+When running the master installer for the first time, it will create a system user called `bulletbot` that is used run BulletBot (see the [white paper](https://github.com/Jet132/BulletBot/wiki/White-Paper) for more info). A home directory for BulletBot will be created as well. Any code for BulletBot on the system will then be moved into `/home/bulletbot`.
+
+* **IMPORTANT**: All code for BulletBot must be placed in `/home/bulletbot`, where the layout of the code is unchanged/exactly the same to how it is downloaded. Do not place the code in the a file within the bulletbot home dir (e.g. the master installer should always be located here within the bulletbot home dir: `/home/bulletbot/linux-master-installer.sh`). 
+* The only time that the code for BulletBot will ever automatically be moved to `/home/bulletbot` is the first time you run the master installer, when creating the system user `bulletbot`, or when creating bulletbot's home directory
 
 # Prerequisites
 
