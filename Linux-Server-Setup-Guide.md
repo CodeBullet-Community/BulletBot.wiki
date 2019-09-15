@@ -1,6 +1,6 @@
 # Operating Systems
 
-Currently the only tested operating systems is Ubuntu 18.04. In the future, more will be tested and this page will be updated.
+Currently, the only tested operating system is Ubuntu 18.04. In the future, more will be tested and this page will be updated.
 
 # Compatible Operating Systems
 
@@ -10,16 +10,16 @@ Currently the only tested operating systems is Ubuntu 18.04. In the future, more
 
 To start the setup process, execute `linux-master-installer.sh`. If you haven't already downloaded BulletBot, choose option `1` in the installer menu.
 
-* If it's your first time running `linux-master-installer.sh`, it is recommended to execute the script using `sudo`, due to several of the options require root privileged, such as installing MongoDB.
+* If it's your first time running `linux-master-installer.sh`, it is recommended to execute the script using `sudo`, due to several of the options require root privileges, such as installing MongoDB.
 * Download the master installer with `cd ~/ && wget -N <location of raw linux-master-installer.sh>`.
 
 ## Running `linux-master-installer.sh` for the first time
 
-When running the master installer for the first time, it will create a system user called `bulletbot` that is used run BulletBot (see the white paper for more info https://github.com/Jet132/BulletBot/wiki/White-Paper). A home directory for bulletbot will be created as well. Any code for BulletBot on the system will then be moved into /home/bulletbot. 
+When running the master installer for the first time, it will create a system user called `bulletbot` that is used run BulletBot (see the white paper for more info https://github.com/Jet132/BulletBot/wiki/White-Paper). A home directory for BulletBot will be created as well. Any code for BulletBot on the system will then be moved into `/home/bulletbot`. 
 
 # Prerequisites
 
-All prerequisites can be installed via the `linux-master-installer.sh`. The master installer will automatically detect whether or not the prerequisite is installed or not. If if detects that there are some prerequisites that are not installed, you'll be prompt a menu that looks like the one below _**(((insert an image of what it should look like)))**_. 
+All prerequisites can be installed via the `linux-master-installer.sh`. The master installer will automatically detect whether or not the prerequisite is installed or not. If detects that there are some prerequisites that are not installed, you'll be prompt a menu that looks like the one below _**(((insert an image of what it should look like)))**_. 
 
 ## npm and nodejs
 
@@ -32,16 +32,16 @@ All prerequisites can be installed via the `linux-master-installer.sh`. The mast
 
 # Downloading and Setting Up MongoDB
 
-If MongoDB is not already installed on the system, it will show up in the same menu as all the other prerequisites. Unlike all the other ones in the prerequisites, this option will only install MongoDB. Do to the how MongoDB is set up and due to how people may want to set up MongoDB, the setup process will have to be done manually. The instructions below provide a general setup method/how it was done for the original BulletBot that is being hosted by Bark Ranger. 
+If MongoDB is not already installed on the system, it will show up on the same menu as all the other prerequisites. Unlike all the other ones in the prerequisites, this option will only install MongoDB. Due to how MongoDB is set up and due to how people may want to set up MongoDB, the setup process will have to be done manually. The instructions below provide a general setup method/how it was done for the original BulletBot that is being hosted by Bark Ranger. 
 
 ## Adding Authentication
 
-By default the installer only does a basic setup of MongoDB, which **doesn't include authentication**. It is highly recommended that you manually enable it so that the cluster is secure and so that you can remote access it for example with [MongoDB Compass](https://www.mongodb.com/products/compass).
+By default, the installer only does a basic setup of MongoDB, which **doesn't include authentication**. It is highly recommended that you manually enable it so that the cluster is secure and so that you can remote access it for example with [MongoDB Compass](https://www.mongodb.com/products/compass).
 Follow the instructions below to enable authentication.
 
 1. Connect with the cluster via Mongo Shell: `mongo --port [port]`
 2. Switch to the `admin` database which stores all users: `use admin`
-3. Create a admin user:
+3. Create an admin user:
 
         db.createUser(
             {
@@ -146,7 +146,7 @@ Follow the instructions below to enable authentication.
                 }
         ]
 
-6. Open `bot-config.json` (located in `out/` of BulletBots installation directory) and add `?authSource=admin` to the `cluster.suffix` parameter. additionally change the `cluster.url` value to `mongodb://bulletbot:[bulletbot password]@localhost:[port]`.
+6. Open `bot-config.json` (located in `out/` of BulletBots installation directory) and add `?authSource=admin` to the `cluster.suffix` parameter. Additionally, change the `cluster.url` value to `mongodb://bulletbot:[bulletbot password]@localhost:[port]`.
 7. If you have the cluster running with replication enabled you will have to add a key file now. For that do the following:
 
         openssl rand -base64 756 > [path to key file]
@@ -163,7 +163,7 @@ Follow the instructions below to enable authentication.
     If there is already a `security` property just append the `authorization` property to it or change it to enabled. If replication is enabled you will have to change the same stuff in the other config files on the other servers.
 9. Now that everything is set up you can stop BulletBot and restart the cluster (or clusters in case of replication). After the cluster is ready again just start the Bot and check its' logs. It should just look like it normally does and if not check the steps again to see if you missed something.
 
-Note: In this guide we only add the `admin` and `bulletbot` users. If you want you can add other users to it which shouldn't effect the the bot.
+Note: In this guide, we only add the `admin` and `bulletbot` users. If you want you can add other users to it which shouldn't affect the bot.
 
 # Running BulletBot
 
