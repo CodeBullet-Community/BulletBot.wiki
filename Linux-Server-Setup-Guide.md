@@ -10,6 +10,7 @@ Currently the only tested operating systems is Ubuntu 18.04. In the future, more
 
 To start the setup process, execute `linux-master-installer.sh`. If you haven't already downloaded BulletBot, choose option `1` in the installer menu.
 
+* If it's your first time running `linux-master-installer.sh`, it is recommended to execute the script using `sudo`, due to several of the options require root privileged, such as installing MongoDB.
 * Download the master installer with `cd ~/ && wget -N <location of raw linux-master-installer.sh>`.
 
 ## Running `linux-master-installer.sh` for the first time
