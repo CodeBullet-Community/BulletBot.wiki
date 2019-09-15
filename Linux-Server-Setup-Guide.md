@@ -28,3 +28,134 @@ All prerequisites can be installed via the `linux-master-installer.sh`. The mast
 # Downloading and Setting Up MongoDB
 
 If MongoDB is not already installed on the system, it will show up in the same menu as all the other prerequisites. 
+
+## Adding Authentication
+
+By default the installer only does a basic setup of MongoDB, which **doesn't include authentication**. It is highly recommended that you manually enable it so that the cluster is secure and so that you can remote access it for example with [MongoDB Compass](https://www.mongodb.com/products/compass).
+Follow the instructions below to enable authentication.
+
+1. Connect with the cluster via Mongo Shell: `mongo --port [port]`
+2. Switch to the `admin` database which stores all users: `use admin`
+3. Create a admin user:
+
+        db.createUser(
+            {
+                user: "admin",
+                pwd: "[your password]",
+                roles: [
+                                    {
+                                            "role" : "userAdminAnyDatabase",
+                                            "db" : "admin"
+                                    },
+                                    {
+                                            "role" : "readWriteAnyDatabase",
+                                            "db" : "admin"
+                                    },
+                                    {
+                                            "role" : "clusterAdmin",
+                                            "db" : "admin"
+                                    }
+                            ]
+            }
+        )
+4. Create a user for BulletBot:
+
+        db.createUser(
+            {
+                user: "bulletbot",
+                pwd: "[bulletbot password]",
+                roles: [
+                                    {
+                                            "role" : "readWrite",
+                                            "db" : "main"
+                                    },
+                                    {
+                                            "role" : "readWrite",
+                                            "db" : "webhooks"
+                                    },
+                                    {
+                                            "role" : "readWrite",
+                                            "db" : "mStats"
+                                    },
+                                    {
+                                            "role" : "read",
+                                            "db" : "settings"
+                                    }
+                            ]
+            }
+        )
+5. Check if both users were added with `db.getUsers()`. The output should look like this:
+
+        [
+                {
+                        "_id" : "admin.admin",
+                        "userId" : UUID("[some id]"),
+                        "user" : "admin",
+                        "db" : "admin",
+                        "roles" : [
+                                {
+                                        "role" : "userAdminAnyDatabase",
+                                        "db" : "admin"
+                                },
+                                {
+                                        "role" : "readWriteAnyDatabase",
+                                        "db" : "admin"
+                                },
+                                {
+                                        "role" : "clusterAdmin",
+                                        "db" : "admin"
+                                }
+                        ],
+                        "mechanisms" : [
+                                "SCRAM-SHA-1",
+                                "SCRAM-SHA-256"
+                        ]
+                },
+                {
+                        "_id" : "admin.bulletbot",
+                        "userId" : UUID("[some id]"),
+                        "user" : "bulletbot",
+                        "db" : "admin",
+                        "roles" : [
+                                {
+                                        "role" : "readWrite",
+                                        "db" : "main"
+                                },
+                                {
+                                        "role" : "readWrite",
+                                        "db" : "webhooks"
+                                },
+                                {
+                                        "role" : "readWrite",
+                                        "db" : "mStats"
+                                },
+                                {
+                                        "role" : "read",
+                                        "db" : "settings"
+                                }
+                        ],
+                        "mechanisms" : [
+                                "SCRAM-SHA-1",
+                                "SCRAM-SHA-256"
+                        ]
+                }
+        ]
+
+6. Open `bot-config.json` (located in `out/` of BulletBots installation directory) and add `?authSource=admin` to the `cluster.suffix` parameter. additionally change the `cluster.url` value to `mongodb://bulletbot:[bulletbot password]@localhost:[port]`.
+7. If you have the cluster running with replication enabled you will have to add a key file now. For that do the following:
+
+        openssl rand -base64 756 > [path to key file]
+        chmod 400 [path to key file]
+
+    It's recommended that the key file is placed in BulletBots home dir and is named `mongod.key` just for consistency. You will also have to copy the key file over to the other servers and repeat the `chmod` command.
+
+8. In the MongoDB config file (`mongod.conf` in ***[to be defined]***) add the following:
+
+        security:
+            authorization: "enabled"
+            keyFile: "[path to key file]" (only add this line when replication is enabled)
+
+    If there is already a `security` property just append the `authorization` property to it or change it to enabled. If replication is enabled you will have to change the same stuff in the other config files on the other servers.
+9. Now that everything is set up you can stop BulletBot and restart the cluster (or clusters in case of replication). After the cluster is ready again just start the Bot and check its' logs. It should just look like it normally does and if not check the steps again to see if you missed something.
+
+Note: In this guide we only add the `admin` and `bulletbot` users. If you want you can add other users to it which shouldn't effect the the bot.
