@@ -1,3 +1,6 @@
+# Quick Note
+The setup process can either be done via a script (`linux-master-installer.sh`) or manually. This setup guide will include instructions for what you want to do for both for the manual setup and automatic setup. Though whether you decide to set everything up manually or automatically via the installer script, please download `linux-master-installer.sh`, as it is the easiest way to download and update the bot, and makes sure that everything is installed and setup properly before allowing you to run the bot.
+
 # Operating Systems
 
 Currently, the only tested operating system is Ubuntu 18.04. In the future, more will be tested and this page will be updated.
@@ -22,7 +25,9 @@ When running the master installer for the first time, it will create a system us
 
 # Prerequisites
 
-All prerequisites can be installed via the `linux-master-installer.sh`. The master installer will automatically detect whether or not the prerequisite is installed or not. If detects that there are some prerequisites that are not installed, you'll be prompt a menu that looks like the one below _**(((insert an image of what it should look like)))**_. 
+All prerequisites can be installed via the `linux-master-installer.sh`. The master installer will automatically detect whether or not the prerequisite is installed or not. If it detects that some or all prerequisites are not installed, you'll be prompt a menu that looks like the one below _**(((insert an image of what it should look like)))**_. The menu will tell whether or not a particular prerequisite is installed. To install the the missing/uninstalled prerequisite, enter the number corresponding to that option. 
+
+Below are the process of how to install those prerequisites manually if you do not wish to use the master installer to automatically install everthing.
 
 ## npm and nodejs
 
