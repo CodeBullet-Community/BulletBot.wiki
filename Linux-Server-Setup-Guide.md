@@ -146,22 +146,22 @@ Follow the instructions below to enable authentication.
                 }
         ]
 
-6. Open `bot-config.json` (located in `out/` of BulletBots installation directory) and add `?authSource=admin` to the `cluster.suffix` parameter. Additionally, change the `cluster.url` value to `mongodb://bulletbot:[bulletbot password]@localhost:[port]`.
+6. Open `bot-config.json` (located in `/home/bulletbot/out` by default) and add `?authSource=admin` to the `cluster.suffix` parameter. Additionally, change the `cluster.url` value to `mongodb://bulletbot:[bulletbot password]@localhost:[port]`.
 7. If you have the cluster running with replication enabled you will have to add a key file now. For that do the following:
 
         openssl rand -base64 756 > [path to key file]
         chmod 400 [path to key file]
 
-    It's recommended that the key file is placed in BulletBots home dir and is named `mongod.key` just for consistency. You will also have to copy the key file over to the other servers and repeat the `chmod` command.
+    It's recommended that the key file is placed in the same dir as the `mongod.conf` file (default at `/etc/mongod.conf`) and is named `mongod.key` just for consistency. You will also have to copy the key file over to the other servers and repeat the `chmod` command. If MongoDB can't access the file it is very likely that he isn't the owner of it. You can change that by doing `chown mongodb:root [path to key file]`.
 
-8. In the MongoDB config file (`mongod.conf` in ***[to be defined]***) add the following:
+8. In the MongoDB config file (`mongod.conf` at `/etc/mongod.conf`) add the following:
 
         security:
             authorization: "enabled"
             keyFile: "[path to key file]" (only add this line when replication is enabled)
 
     If there is already a `security` property just append the `authorization` property to it or change it to enabled. If replication is enabled you will have to change the same stuff in the other config files on the other servers.
-9. Now that everything is set up you can stop BulletBot and restart the cluster (or clusters in case of replication). After the cluster is ready again just start the Bot and check its' logs. It should just look like it normally does and if not check the steps again to see if you missed something.
+9. Now that everything is set up you can stop BulletBot and restart the cluster (or clusters in case of replication). After the cluster is ready again just start the Bot and check its logs. It should just look like it normally does and if not check the steps again to see if you missed something.
 
 Note: In this guide, we only add the `admin` and `bulletbot` users. If you want you can add other users to it which shouldn't affect the bot.
 
