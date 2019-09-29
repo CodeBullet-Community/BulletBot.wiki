@@ -162,6 +162,7 @@ Follow the instructions below to enable authentication.
 
         openssl rand -base64 756 > [path to key file]
         chmod 400 [path to key file]
+        chown mongodb [path to key file]
 
     It's recommended that the key file is placed in the same dir as the `mongod.conf` file (default at `/etc/mongod.conf`) and is named `mongod.key` just for consistency. You will also have to copy the key file over to the other servers and repeat the `chmod` command. If MongoDB can't access the file it is very likely that he isn't the owner of it. You can change that by doing `chown mongodb:root [path to key file]`.
 
