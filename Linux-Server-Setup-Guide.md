@@ -50,10 +50,10 @@ If MongoDB is not already installed on the system, it will show up on the same m
 By default, the installer only does a basic setup of MongoDB, which **doesn't include authentication**. It is highly recommended that you manually enable it so that the cluster is secure and so that you can remote access it for example with [MongoDB Compass](https://www.mongodb.com/products/compass).
 Follow the instructions below to enable authentication.
 
-0.1. Setup the port you want in /etc/mongo.conf
-1. Connect with the cluster via Mongo Shell: `mongo --port [port]`
-2. Switch to the `admin` database which stores all users: `use admin`
-3. Create an admin user:
+1. Setup the port you want in /etc/mongo.conf
+2. Connect with the cluster via Mongo Shell: `mongo --port [port]`
+3. Switch to the `admin` database which stores all users: `use admin`
+4. Create an admin user:
 
         db.createUser(
             {
@@ -75,7 +75,7 @@ Follow the instructions below to enable authentication.
                             ]
             }
         )
-4. Create a user for BulletBot:
+5. Create a user for BulletBot:
 
         db.createUser(
             {
@@ -101,7 +101,7 @@ Follow the instructions below to enable authentication.
                             ]
             }
         )
-5. Check if both users were added with `db.getUsers()`. The output should look like this:
+6. Check if both users were added with `db.getUsers()`. The output should look like this:
 
         [
                 {
@@ -158,22 +158,23 @@ Follow the instructions below to enable authentication.
                 }
         ]
 
-6. If you have the cluster running with replication enabled you will have to add a key file now. For that do the following:
+7. If you have the cluster running with replication enabled you will have to add a key file now. For that do the following:
 
         openssl rand -base64 756 > [path to key file]
         chmod 400 [path to key file]
 
     It's recommended that the key file is placed in the same dir as the `mongod.conf` file (default at `/etc/mongod.conf`) and is named `mongod.key` just for consistency. You will also have to copy the key file over to the other servers and repeat the `chmod` command. If MongoDB can't access the file it is very likely that he isn't the owner of it. You can change that by doing `chown mongodb:root [path to key file]`.
 
-7. In the MongoDB config file (`mongod.conf` at `/etc/mongod.conf`) add the following:
+8. In the MongoDB config file (`mongod.conf` at `/etc/mongod.conf`) add the following:
 
         security:
             authorization: "enabled"
             keyFile: "[path to key file]" (only add this line when replication is enabled)
 
     If there is already a `security` property just append the `authorization` property to it or change it to enabled. If replication is enabled you will have to change the same stuff in the other config files on the other servers.
-8. Now that everything is set up you can stop BulletBot and restart the cluster (or clusters in case of replication). After the cluster is ready again just start the Bot and check its logs. It should just look like it normally does and if not check the steps again to see if you missed something.
-9. Go to ***((wiki link leading to bot configuration part))*** and learn how to set up the bot configuration file... add `?authSource=admin` to the `cluster.suffix` parameter. Additionally, change the `cluster.url` value to `mongodb://bulletbot:[bulletbot password]@localhost:[port]`. *OR* Finish setting up MongoDB, then go here to learn to setup `bot-config.json` using the 
+9. Now that everything is set up you can stop BulletBot and restart the cluster (or clusters in case of replication). After the cluster is ready again just start the Bot and check its logs. It should just look like it normally does and if not check the steps again to see if you missed something.
+10. Go to ***((wiki link leading to bot configuration part))*** and learn how to set up the bot configuration file... add `?authSource=admin` to the `cluster.suffix` parameter. Additionally, change the `cluster.url` value to `mongodb://bulletbot:[bulletbot password]@localhost:[port]`. *OR* Finish setting up MongoDB, then go here to learn to setup `bot-config.json` using the
+11. restart mongod.service `sudo systemctl restart mongod`
 
 Note: In this guide, we only add the `admin` and `bulletbot` users. If you want you can add other users to it which shouldn't affect the bot.
 
