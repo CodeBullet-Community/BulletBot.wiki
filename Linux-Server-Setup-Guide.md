@@ -50,6 +50,7 @@ If MongoDB is not already installed on the system, it will show up on the same m
 By default, the installer only does a basic setup of MongoDB, which **doesn't include authentication**. It is highly recommended that you manually enable it so that the cluster is secure and so that you can remote access it for example with [MongoDB Compass](https://www.mongodb.com/products/compass).
 Follow the instructions below to enable authentication.
 
+0.1. Setup the port you want in /etc/mongo.conf
 1. Connect with the cluster via Mongo Shell: `mongo --port [port]`
 2. Switch to the `admin` database which stores all users: `use admin`
 3. Create an admin user:
