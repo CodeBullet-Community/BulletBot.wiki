@@ -29,6 +29,12 @@ All prerequisites can be installed via the `linux-master-installer.sh`. The mast
 
 Below are the process of how to install those prerequisites manually if you do not wish to use the master installer to automatically install everthing.
 
+## Installing MongoDB
+
+To install MongoDB, choose option `2`: `Install MongoDB`
+
+Choosing this option will install MongoDB, though it is important to note that it will only *install* it. You will have to set MonogDB up yourself. this is due .........
+
 ## Installing NodeJS
 
 
@@ -37,13 +43,16 @@ Below are the process of how to install those prerequisites manually if you do n
 
 ## Bot configurations
 
-* **NOTE**: This setup will only have you input the configurations that are required for BulletBot to work. Any other settings/configurations must be added manually (i.e. Google API Key).
 * **IMPORTANT**: Only choose this option after you have set up MongoDB
 
 
-# Downloading and Setting Up MongoDB
+# Setting Up MongoDB
 
-If MongoDB is not already installed on the system, it will show up on the same menu as all the other prerequisites. Unlike all the other ones in the prerequisites, this option will only install MongoDB. Due to how MongoDB is set up and due to how people may want to set up MongoDB, the setup process will have to be done manually. The instructions below provide a general setup method/how it was done for the original BulletBot that is being hosted by Bark Ranger. 
+If MongoDB is not already installed on the system, it will show up on the same menu as all the other prerequisites. Unlike all the other ones in the prerequisites, this option will only install MongoDB. Due to how MongoDB is set up and due to how people may want to set up MongoDB, the setup process will have to be done manually. The instructions below provide a general setup method/how it was done for the original BulletBot that is being hosted by Bark Ranger.
+
+## Adding Minimal Required Data to Run BulletBot
+
+refer to the read me.....
 
 ## Adding Authentication
 
