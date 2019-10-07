@@ -52,6 +52,8 @@ Option 5 will require you to input varies things that are used to configure Bull
 .........
 .......
 
+refer to here (https://docs.mongodb.com/manual/reference/connection-string/) for help on mongodb url and mongodb suffix
+
 * Before continuing with this option, take a look and see whether or not you want to [add authorization](#Adding Authentication) to MongoDB. If you decide you want to add it, wait to configure the bot config file until you have done that. If not, you can set up the config file now.
 * The items you are prompted are only the basic things. If you'd like to add and/or create a bug forum, etc., you will have to go into the config file and manually add/set that up.
 * There will be a few items that are required and a few that are not. If the specific input does not say that it can be left blank, it is a required field.
