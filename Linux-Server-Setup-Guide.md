@@ -1,5 +1,5 @@
 # Quick Note
-The setup process can either be done via a script (`linux-master-installer.sh`) or manually. This setup guide will include instructions for what you want to do for both for the manual setup and automatic setup. Though whether you decide to set everything up manually or automatically via the installer script, please download `linux-master-installer.sh`, as it is the easiest way to download and update the bot, and makes sure that everything is installed and setup properly before allowing you to run the bot.
+The setup process can either be done via a script (`linux-master-installer.sh`) or manually. This setup guide will include instructions for what you want to do for both for ~~the manual setup and~~ automatic setup. Though whether you decide to set everything up manually or automatically via the installer script, please download `linux-master-installer.sh`, as it is the easiest way to download and update the bot, and makes sure that everything is installed and setup properly before allowing you to run the bot.
 
 # Operating Systems
 
@@ -16,35 +16,46 @@ To start the setup process, execute `linux-master-installer.sh`. If you haven't 
 * The master installer has to be executed with sudo, due to many of the options requiring sudo, such as when it is trying to install MongoDB onto the system.
 * Download the master installer with `cd ~/ && wget -N <location of raw linux-master-installer.sh>`.
 
-## Running `linux-master-installer.sh` for the first time
+## Running "linux-master-installer.sh" for the first time
 
-When running the master installer for the first time, it will create a system user called `bulletbot` that is used run BulletBot (see the [white paper](https://github.com/Jet132/BulletBot/wiki/White-Paper) for more info). A home directory for BulletBot will be created as well. Any code for BulletBot on the system will then be moved into `/home/bulletbot`.
+When running the master installer for the first time, it will create a system user called `bulletbot` that will be used run BulletBot (see the [white paper](../White-Paper) for more info). A home directory for BulletBot will be created as well. Any code for BulletBot on the system will then be moved into `/home/bulletbot`.
 
-* **IMPORTANT**: All code for BulletBot must be placed in `/home/bulletbot`, where the layout of the code is unchanged/exactly the same to how it is downloaded. Do not place the code in the a file within the bulletbot home dir (e.g. the master installer should always be located here within the bulletbot home dir: `/home/bulletbot/linux-master-installer.sh`). 
-* The only time that the code for BulletBot will ever automatically be moved to `/home/bulletbot` is the first time you run the master installer, when creating the system user `bulletbot`, or when creating bulletbot's home directory
+* **IMPORTANT**: All code for BulletBot must be placed and remain in `/home/bulletbot`. All files and folders should stay where they are, not moved around, or their names changed.
 
-# Prerequisites
+# Setting Up And Install Prerequisites Using The Master Installer
 
-All prerequisites can be installed via the `linux-master-installer.sh`. The master installer will automatically detect whether or not the prerequisite is installed or not. If it detects that some or all prerequisites are not installed, you'll be prompt a menu that looks like the one below _**(((insert an image of what it should look like)))**_. The menu will tell whether or not a particular prerequisite is installed. To install the the missing/uninstalled prerequisite, enter the number corresponding to that option. 
+Close to 90% of the setup process can be taken care of with the master installer (`linux-master-installer.sh`). The master installer will automatically detect whether or not the prerequisites are installed or not, and if it detects that some or all are not installed, you'll be prompt a menu that looks like the one below:
 
-Below are the process of how to install those prerequisites manually if you do not wish to use the master installer to automatically install everthing.
+<img alt="Installer Menu Prerequisites" src="https://github.com/Jet132/BulletBot/blob/autosetup-start-and-more/media/Installer-Menu-Prerequisites.png">
 
-## Installing MongoDB
+The menu will tell whether or not a particular prerequisite is installed. To install the the missing/uninstalled prerequisite, you will enter the number corresponding to that option. 
 
-To install MongoDB, choose option `2`: `Install MongoDB`
+Below you will find information on what each option (excluding options 1 and 6) does and any additional and/or important information associated with the option in question. 
 
-Choosing this option will install MongoDB, though it is important to note that it will only *install* it. You will have to set MonogDB up yourself. this is due .........
+### 2. Install MongoDB
 
-## Installing NodeJS
+Option 2 will install, enable, and start MongoDB. Though it is important to know that it does not set up the minimum data required for BulletBot to properly use MongoDB and work. In order to finish setting up the minimum requirements for MongoDB, you will want to go to [Setting mongodb up](#Adding Minimal Required Data to Run BulletBot).
 
+### 3. Install NodeJS (will also perform the actions of option 4)
 
-## Packages installed with npm
+Option 3 will install NodeJS, Node and npm. As you might have seen in the description of the option, it will also install the required packages and dependencies.
 
+### 4. Install required packages and dependencies
 
-## Bot configurations
+Option 4 will install the required packages and dependencies in a folder called `node_modules` in `/home/bulletbot`. Because option 3 already does this, this option will most likely not be used by you, though it is there as a just in case something happens to the packages and dependencies.
 
-* **IMPORTANT**: Only choose this option after you have set up MongoDB
+### 5. Setup BulletBot config file
 
+If you haven't already setup your bot and invited it to your server.............. 
+
+Option 5 will require you to input varies things that are used to configure BulletBot (i.e. bot key, mongodb url, googleapikey).....
+.........
+.......
+
+* Before continuing with this option, take a look and see whether or not you want to [add authorization](#Adding Authentication) to MongoDB. If you decide you want to add it, wait to configure the bot config file until you have done that. If not, you can set up the config file now.
+* The items you are prompted are only the basic things. If you'd like to add and/or create a bug forum, etc., you will have to go into the config file and manually add/set that up.
+* There will be a few items that are required and a few that are not. If the specific input does not say that it can be left blank, it is a required field.
+* For the "MongoDB url"............. (explanation)
 
 # Setting Up MongoDB
 
