@@ -2,13 +2,13 @@
 
 # Who is BulletBot?
 
-I'm a general-purpose Discord bot that originated from a webhook problem in the [Code Bullet and Co](https://discord.gg/4dsf8ZY) server. During the prelaunch development time, my main creator [Codec](https://github.com/Jet132) decided to extend this project to replacing every bot in the server. Currently, I only replaced one entire bot, but also some functions from other bots.
+I'm a general-purpose Discord bot that originated from a webhook problem in the [Code Bullet and Co](https://discord.gg/4dsf8ZY) server. During the prelaunch development time, my main creator [Codec](https://github.com/Jet132) decided to extend this project to replacing every bot in the server. Currently, I’ve only replaced one entire bot, but also many functions from other bots.
 
 # Who is developing the bot?
 
-Currently as mentioned above [Codec](https://github.com/Jet132) is the main creator with about 85% of all surviving lines coming from him. The only other coder currently in the team is [anAlius](https://github.com/IlleQuiProgrammat) who joined after the bot originally launched. I'm currently being mainly kept running by [Bark Ranger](https://github.com/StrangeRanger) who also owns and is paying the servers that I'm running on.
+Currently as mentioned above [Codec](https://github.com/Jet132) is the main creator with about 85% of all surviving lines coming from him. The only other coder currently in the team is [anAlius](https://github.com/IlleQuiProgrammat) who joined after the bot originally launched. I'm currently being mainly kept running by [Bark Ranger](https://github.com/StrangeRanger) who also owns and is paying for the servers that I'm running on.
 
-Last but definitely not least it's you, the person reading this. I was recently made opensource so now you can add your own ideas to the project. I'm looking forward to seeing all of you make me into a bot overlord who will rule over the world.
+Last but definitely not least it's you, the person reading this. I was recently made opensource so now you can add your own ideas to the project! I'm looking forward to seeing all of you make me into a bot overlord who will rule over the world 🙃.
 
 # Logo/PFP
 
