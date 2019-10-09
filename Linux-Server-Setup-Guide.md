@@ -4,7 +4,7 @@ This setup guide will instruct and explain to you, the process in which BulletBo
 
 # Operating Systems
 
-Currently, the only tested operating system is Ubuntu 18.04. In the future, BulletBot will be tested on other operating systems and distributions of Linux, to which this page will then be update.
+Currently, the only tested operating system is Ubuntu 18.04. In the future, BulletBot will be tested on other operating systems and distributions of Linux, to which this page will then be updated.
 
 # Compatible Operating Systems
 
@@ -28,7 +28,7 @@ Close to 90% of the setup process is taken care of by the master installer (`lin
 
 <img alt="Installer Menu Prerequisites" src="https://github.com/Jet132/BulletBot/blob/autosetup-start-and-more/media/Installer-Menu-Prerequisites.png">
 
-***Change the url and image in the future***
+***Change the URL and image in the future***
 
 The menu will tell you whether or not a particular prerequisite is installed. To install the missing/uninstalled prerequisite, you will enter the number corresponding to that option. 
 
@@ -36,7 +36,7 @@ Below you will find information on what each option (excluding options 1 and 6) 
 
 ### 2. Install MongoDB
 
-Option 2 will install, enable, and start MongoDB. It is important to know that it does NOT set up the minimum data required for BulletBot to properly use MongoDB and work. Without it, it will be impossible to communicate from discord to BulletBot. In order to finish setting up the minimum requirements for MongoDB, you will want to go to [Adding Minimal Required Data to Run BulletBot](#adding-minimal-required-data-to-run-bulletBot).
+Option 2 will install, enable, and start MongoDB. It is important to know that it does **NOT** set up the minimum data required for BulletBot to properly use MongoDB and work. Without it, it will be impossible to communicate from discord to BulletBot. To finish setting up the minimum requirements for MongoDB, you will want to go to [Adding Minimal Required Data to Run BulletBot](#adding-minimal-required-data-to-run-bulletBot).
 
 ### 3. Install NodeJS (will also perform the actions of option 4)
 
@@ -48,25 +48,26 @@ Option 4 will install the required packages and dependencies in a folder called 
 
 ### 5. Setup BulletBot config file 
 
-Option 5 will require you to input various things such as Bot Key, MongoDBurl, etc., that are used to configure BulletBot. First and formose, if you haven't already ***[created your bot](URL)*** and ***[invited it to your discord server](URL)***, do so now.
+Option 5 will require you to input various things such as Bot Key, MongoDBurl, etc., that are used to configure BulletBot. First and foremost, if you haven't already ***[created your bot](URL)*** and ***[invited it to your discord server](URL)***, do so now.
 
-Before continuing and/or setting up the config file, take a look and see whether or not you want to [add authorization](#adding-authentication) to MongoDB. If you decide you want to add it, wait to configure the bot config file, [add the minimal required data to run bulletBot](#adding-minimal-required-data-to-run-bulletbot), then [add authorization](#adding-authentication) to MongoDB. There are two things that you will need to do if you want to set this up. When you set up the bot config file, for the second input (MongoDB URL) you will want to add something that looks like this (must look something like this at a minimum): `mongodb://bulletbot:[bulletbot MongoDB password]@localhost:[port]` (default port is 27017). In the third input (MongoDB Suffix) the minimum thing you need to have is: `?authSource=admin`. If you don't want to set this up, go ahead and setup the config file then go to [Adding Minimal Required Data to Run BulletBot](#adding-minimal-required-data-to-run-bulletBot) and skip [add authorization](#adding-authentication) to MongoDB.
+Before continuing and/or setting up the config file, take a look and see whether or not you want to [add authorization](#adding-authentication) to MongoDB. If you decide you want to add it, wait to configure the bot config file, [add the minimal required data to run bulletBot](#adding-minimal-required-data-to-run-bulletbot), then [add authorization](#adding-authentication) to MongoDB. There are two things that you will need to do if you want to set this up. When you set up the bot config file, for the second input (MongoDB URL) you will want to add something that looks like this (must look something like this at a minimum): `mongodb://bulletbot:[bulletbot MongoDB password]@["localhost" / IP address / domain name]:[port]` (default port is `27017`). In the third input (MongoDB Suffix) the minimum thing you need to have is: `?authSource=admin`. If you don't want to set this up, go ahead and set up the config file then go to [Adding Minimal Required Data to Run BulletBot](#adding-minimal-required-data-to-run-bulletbot) and skip [add authorization](#adding-authentication) to MongoDB.
 
 * For help with the MongoDB URL and MongoDB Suffix section (the second and third inputs), refer to https://docs.mongodb.com/manual/reference/connection-string/
 * The items you are prompted are only the most basic things. If you'd like to add/create/set up a bug forum, feature suggestions, or webhook, you will have to go into the config file and manually add/set that up yourself.
-* There will be a few items that are required and a few that are not. If the specific input does not say that it can be left blank, it is a required field.
+* There will be a few items that are required and a few that are not. If the input does not say that it is required, it can be left blank.
 
 # Setting Up MongoDB
 
-At this point, MongoDB should already be on the system, running and enabled. This is the other ~10% of the setup that requires manual setup. Due to how MongoDB is set up and due to how people may want to set up MongoDB, this section of the setup process must be done manually. The instructions below provide the instructions to add the minimum required data to run BulletBot and set up MongoDB Authentication (optional).
+At this point, MongoDB should already be on the system, running and enabled. This is the other ~10% of the setup that requires manual setup. Due to how MongoDB is set up and due to how people might want to set up MongoDB differently, this section of the setup process must be done manually. The instructions below provide the instructions to add the minimum required data to run BulletBot and set up MongoDB Authentication (optional).
 
 ## Adding Minimal Required Data to Run BulletBot
 
-***add info about how to due this....***
+***add info about how to do this....***
 
 ## Adding Authentication
 
 By default, the installer only does a basic setup of MongoDB, which **doesn't include authentication**. It is highly recommended that you manually enable it so that the cluster is secure and so that you can remote access it for example with [MongoDB Compass](https://www.mongodb.com/products/compass).
+
 Follow the instructions below to enable authentication.
 
 1. Connect with the cluster via Mongo Shell: `mongo --port [port]` (default port is 27017)
@@ -181,7 +182,7 @@ Follow the instructions below to enable authentication.
         openssl rand -base64 756 > [path to key file]
         chmod 400 [path to key file]
 
-    It's recommended that the key file is placed in the same dir as the `mongod.conf` file (default at `/etc/mongod.conf`) and is named `mongod.key` just for consistency. You will also have to copy the key file over to the other servers and repeat the `chmod` command. If MongoDB can't access the file it is very likely that he isn't the owner of it. You can change that by doing `chown mongodb:root [path to key file]`.
+    It's recommended that the key file is placed in the same dir as the `mongod.conf` file (default at `/etc/mongod.conf`) and is named `mongod.key` just for consistency. You will also have to copy the key file over to the other servers and repeat the `chmod` command. If MongoDB can't access the file, likely, he isn't the owner of it. You can change that by doing `chown mongodb:root [path to key file]`.
 
 7. In the MongoDB config file (`mongod.conf` at `/etc/mongod.conf`) add the following:
 
@@ -192,7 +193,7 @@ Follow the instructions below to enable authentication.
     If there is already a `security` property just append the `authorization` property to it or change it to enabled. If replication is enabled you will have to change the same stuff in the other config files on the other servers.
 8. Now that everything is set up you can stop BulletBot and restart the cluster (or clusters in case of replication). After the cluster is ready again just start the Bot and check its logs. It should just look like it normally does and if not check the steps again to see if you missed something.
 9. Restart mongod.service `sudo systemctl restart mongod`
-10. If you haven't already setup the [BulletBot config file](#), then do that and restart mongod.service like in step 9.
+10. If you haven't already set up the [BulletBot config file](#), then do that and restart mongod.service like in step 9.
 
 Note: In this guide, we only add the `admin` and `bulletbot` users. If you want you can add other users to it which shouldn't affect the bot.
 
