@@ -4,7 +4,7 @@ This setup guide will instruct and explain to you, the process in which BulletBo
 
 # Operating Systems
 
-Currently, the only tested operating system is Ubuntu 18.04. In the future, BulletBot will be tested on other operating systems and flavors of Linux, to which this page will then be update.
+Currently, the only tested operating system is Ubuntu 18.04. In the future, BulletBot will be tested on other operating systems and distributions of Linux, to which this page will then be update.
 
 # Compatible Operating Systems
 
@@ -18,13 +18,13 @@ To start the setup process, execute the master installer with `sudo bash linux-m
 
 ## Running "linux-master-installer.sh" For The First Time
 
-When running the master installer for the first time, it will first create a system user called `bulletbot` that will be used run BulletBot (see ***[NAME OF WIKI PAGE](LINK)*** for more info). Any code for BulletBot on the system will then be moved into `/home/bulletbot`.
+When running the master installer for the first time, it will first create a system user called `bulletbot` that will be used run BulletBot (see ***[NAME OF WIKI PAGE](LINK)*** for more info). Any code used for BulletBot will then be moved into `/home/bulletbot`.
 
 * **IMPORTANT**: All code for BulletBot must be placed and remain in `/home/bulletbot`. All files and folders should not be renamed or moved.
 
 # Setting Up And Install Prerequisites Using The Master Installer
 
-Close to 90% of the setup process is taken care of with the master installer (`linux-master-installer.sh`). It will automatically detect whether or not the prerequisites are installed or not, and if it detects that some or all are not installed, you'll be prompt a menu that looks like the one below:
+Close to 90% of the setup process is taken care of by the master installer (`linux-master-installer.sh`). It will automatically detect whether or not the prerequisites are installed, and if it detects that some or all are not installed, you'll be prompt a menu that looks like the one below:
 
 <img alt="Installer Menu Prerequisites" src="https://github.com/Jet132/BulletBot/blob/autosetup-start-and-more/media/Installer-Menu-Prerequisites.png">
 
@@ -50,7 +50,7 @@ Option 4 will install the required packages and dependencies in a folder called 
 
 Option 5 will require you to input various things such as Bot Key, MongoDBurl, etc., that are used to configure BulletBot. First and formose, if you haven't already ***[created your bot](URL)*** and ***[invited it to your discord server](URL)***, do so now.
 
-Before continuing and/or setting up the config file, take a look and see whether or not you want to [add authorization](#adding-authentication) to MongoDB. If you decide you want to add it, wait to configure the bot config file,[Adding Minimal Required Data to Run BulletBot](#adding-minimal-required-data-to-run-bulletBot), then [add authorization](#adding-authentication) to MongoDB. There are two things that you will need to do if you want to set this up. When you set up the bot config file, for the second input (MongoDB URL) you will want to add something that looks like this (must look something like this at a minimum): `mongodb://bulletbot:[bulletbot MongoDB password]@localhost:[port]` (default port is 27017). In the third input (MongoDB Suffix) the minimum thing you need to have is: `?authSource=admin`. If you don't want to set this up, go ahead and setup the config file then go to [Adding Minimal Required Data to Run BulletBot](#adding-minimal-required-data-to-run-bulletBot) and skip [add authorization](#adding-authentication) to MongoDB.
+Before continuing and/or setting up the config file, take a look and see whether or not you want to [add authorization](#adding-authentication) to MongoDB. If you decide you want to add it, wait to configure the bot config file, [add the minimal required data to run bulletBot](#adding-minimal-required-data-to-run-bulletbot), then [add authorization](#adding-authentication) to MongoDB. There are two things that you will need to do if you want to set this up. When you set up the bot config file, for the second input (MongoDB URL) you will want to add something that looks like this (must look something like this at a minimum): `mongodb://bulletbot:[bulletbot MongoDB password]@localhost:[port]` (default port is 27017). In the third input (MongoDB Suffix) the minimum thing you need to have is: `?authSource=admin`. If you don't want to set this up, go ahead and setup the config file then go to [Adding Minimal Required Data to Run BulletBot](#adding-minimal-required-data-to-run-bulletBot) and skip [add authorization](#adding-authentication) to MongoDB.
 
 * For help with the MongoDB URL and MongoDB Suffix section (the second and third inputs), refer to https://docs.mongodb.com/manual/reference/connection-string/
 * The items you are prompted are only the most basic things. If you'd like to add/create/set up a bug forum, feature suggestions, or webhook, you will have to go into the config file and manually add/set that up yourself.
@@ -191,7 +191,6 @@ Follow the instructions below to enable authentication.
 
     If there is already a `security` property just append the `authorization` property to it or change it to enabled. If replication is enabled you will have to change the same stuff in the other config files on the other servers.
 8. Now that everything is set up you can stop BulletBot and restart the cluster (or clusters in case of replication). After the cluster is ready again just start the Bot and check its logs. It should just look like it normally does and if not check the steps again to see if you missed something.
-9. ~~Go to ***((wiki link leading to bot configuration part))*** and learn how to set up the bot configuration file... add `?authSource=admin` to the `cluster.suffix` parameter. Additionally, change the `cluster.url` value to `mongodb://bulletbot:[bulletbot password]@localhost:[port]`. *OR* Finish setting up MongoDB, then go here to learn to setup `bot-config.json` using the~~
 9. Restart mongod.service `sudo systemctl restart mongod`
 10. If you haven't already setup the [BulletBot config file](#), then do that and restart mongod.service like in step 9.
 
