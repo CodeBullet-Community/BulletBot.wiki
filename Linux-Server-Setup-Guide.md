@@ -21,6 +21,7 @@ To start the setup process, execute the master installer with `sudo bash linux-m
 When running the master installer for the first time, it will first create a system user called `bulletbot` that will be used run BulletBot (see ***[NAME OF WIKI PAGE](LINK)*** for more info). Any code used for BulletBot will then be moved into `/home/bulletbot`.
 
 * **IMPORTANT**: All code for BulletBot must be placed and remain in `/home/bulletbot`. All files and folders should not be renamed or moved.
+* The only time that any code existing outside of `/home/bulletbot` is if `/home/bulletbot` or the bulletbot system user doesn't already exist. If one or both already exists, and you have downloaded the code outside of bulletbot's home directory, you will have to manually move it in there.
 
 # Setting Up And Install Prerequisites Using The Master Installer
 
