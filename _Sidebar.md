@@ -1,8 +1,8 @@
-- [Home](../Home)
-- [Commands](../Commands)
+- [Home](Home)
+- [Commands](Commands)
 - Server Setup Guides
-    - [Linux Server](../Linux-Server-Setup-Guide)
+    - [Linux Server](Linux-Server-Setup-Guide)
 - Development Setup Guides
-    - [Windows](../Windows-Dev-Setup-Guide)
-    - [Linux](../Linux-Server-Setup-Guide)
-- [In Depth Explanations](../In-Depth-Explanation-Of-The-Why's-and-How's-of-Certain-Things)
+    - [Windows](Windows-Dev-Setup-Guide)
+    - [Linux](Linux-Server-Setup-Guide)
+- [In Depth Explanations](In-Depth-Explanation-Of-The-Why's-and-How's-of-Certain-Things)
