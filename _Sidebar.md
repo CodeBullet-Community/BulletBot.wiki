@@ -5,4 +5,4 @@
 - Development Setup Guides
     - [Windows](Windows-Dev-Setup-Guide)
     - [Linux](Linux-Server-Setup-Guide)
-- [In Depth Explanations](In-Depth-Explanation-Of-The-Why's-and-How's-of-Certain-Things)
+- [In Depth Explanations](In-Depth-Explanations)
