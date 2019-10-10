@@ -4,5 +4,5 @@
     - [Linux Server](Linux-Server-Setup-Guide)
 - Development Setup Guides
     - [Windows](Windows-Dev-Setup-Guide)
-    - [Linux](Linux-Server-Setup-Guide)
+    - [Linux](Linux-Dev-Setup-Guide)
 - [In Depth Explanations](In-Depth-Explanations)
