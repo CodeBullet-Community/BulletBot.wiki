@@ -1,14 +1,14 @@
-This page has a list of all commands that BulletBot has and the category descriptions.
+This page has a list of all commands in BulletBot and the descriptions of the command categories.
 
 ## Category Description
 
 |     Category      | Description                                                                                                                               |
 |:-----------------:|-------------------------------------------------------------------------------------------------------------------------------------------|
 | **Uncategorized** | Commands that users should see when first using the bot.                                                                                  |
-|  **Management**   | Contains commands that change settings in BulletBot. Because of this all the commands in there are admin only.                            |
+|  **Management**   | Contains commands that change settings in BulletBot. Because of this, all the commands in there are admin only.                            |
 |  **Moderation**   | Contains commands for moderation. All commands are for mods and up.                                                                       |
-|      **Fun**      | Contains commands that don't really serve a purpose and are just there for fun. (the abc command is actually a test of the command cache) |
-|     **Misc**      | Contains commands that can't really be categorized but have a use.                                                                        |
+|      **Fun**      | Contains commands that don't really serve a purpose and are just there for fun. (the `abc` command was a test for the command cache) |
+|     **Misc**      | Contains commands that can't be categorized but have a use.                                                                        |
 
 
 ## Command list
