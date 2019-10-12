@@ -110,121 +110,133 @@ Follow the instructions below to enable authentication.
 2. Switch to the `admin` database which stores all users: `use admin`
 3. Create an admin user:
 
-        db.createUser(
-            {
-                user: "admin",
-                pwd: "[your password]",
-                roles: [
-                                    {
-                                            "role" : "userAdminAnyDatabase",
-                                            "db" : "admin"
-                                    },
-                                    {
-                                            "role" : "readWriteAnyDatabase",
-                                            "db" : "admin"
-                                    },
-                                    {
-                                            "role" : "clusterAdmin",
-                                            "db" : "admin"
-                                    }
-                            ]
-            }
-        )
+   ```js
+   db.createUser(
+           {
+           user: "admin",
+           pwd: "[your password]",
+           roles: [
+                         {
+                            "role" : "userAdminAnyDatabase",
+                            "db" : "admin"
+                         },
+                         {
+                            "role" : "readWriteAnyDatabase",
+                            "db" : "admin"
+                         },
+                         {
+                            "role" : "clusterAdmin",
+                            "db" : "admin"
+                         }
+                      ]
+           }
+   )
+   ```
+
 4. Create a user for BulletBot:
 
-        db.createUser(
-            {
-                user: "bulletbot",
-                pwd: "[bulletbot password]",
-                roles: [
-                                    {
-                                            "role" : "readWrite",
-                                            "db" : "main"
-                                    },
-                                    {
-                                            "role" : "readWrite",
-                                            "db" : "webhooks"
-                                    },
-                                    {
-                                            "role" : "readWrite",
-                                            "db" : "mStats"
-                                    },
-                                    {
-                                            "role" : "read",
-                                            "db" : "settings"
-                                    }
-                            ]
-            }
-        )
+   ```js
+   db.createUser(
+       {
+           user: "bulletbot",
+           pwd: "[bulletbot password]",
+           roles: [
+                     {
+                             "role" : "readWrite",
+                             "db" : "main"
+                     },
+                     {
+                             "role" : "readWrite",
+                             "db" : "webhooks"
+                     },
+                     {
+                             "role" : "readWrite",
+                             "db" : "mStats"
+                     },
+                     {
+                             "role" : "read",
+                             "db" : "settings"
+                     }
+                  ]
+       }
+   )
+   ```
+
 5. Check if both users were added with `db.getUsers()`. The output should look like this:
 
-        [
-                {
-                        "_id" : "admin.admin",
-                        "userId" : UUID("[some id]"),
-                        "user" : "admin",
-                        "db" : "admin",
-                        "roles" : [
-                                {
-                                        "role" : "userAdminAnyDatabase",
-                                        "db" : "admin"
-                                },
-                                {
-                                        "role" : "readWriteAnyDatabase",
-                                        "db" : "admin"
-                                },
-                                {
-                                        "role" : "clusterAdmin",
-                                        "db" : "admin"
-                                }
-                        ],
-                        "mechanisms" : [
-                                "SCRAM-SHA-1",
-                                "SCRAM-SHA-256"
-                        ]
-                },
-                {
-                        "_id" : "admin.bulletbot",
-                        "userId" : UUID("[some id]"),
-                        "user" : "bulletbot",
-                        "db" : "admin",
-                        "roles" : [
-                                {
-                                        "role" : "readWrite",
-                                        "db" : "main"
-                                },
-                                {
-                                        "role" : "readWrite",
-                                        "db" : "webhooks"
-                                },
-                                {
-                                        "role" : "readWrite",
-                                        "db" : "mStats"
-                                },
-                                {
-                                        "role" : "read",
-                                        "db" : "settings"
-                                }
-                        ],
-                        "mechanisms" : [
-                                "SCRAM-SHA-1",
-                                "SCRAM-SHA-256"
-                        ]
-                }
-        ]
+   ```js
+   [
+           {
+              "_id" : "admin.admin",
+              "userId" : UUID("[some id]"),
+              "user" : "admin",
+              "db" : "admin",
+              "roles" : [
+                      {
+                         "role" : "userAdminAnyDatabase",
+                         "db" : "admin"
+                      },
+                      {
+                         "role" : "readWriteAnyDatabase",
+                         "db" : "admin"
+                      },
+                      {
+                         "role" : "clusterAdmin",
+                         "db" : "admin"
+                      }
+              ],
+              "mechanisms" : [
+                      "SCRAM-SHA-1",
+                      "SCRAM-SHA-256"
+              ]
+           },
+           {
+              "_id" : "admin.bulletbot",
+              "userId" : UUID("[some id]"),
+              "user" : "bulletbot",
+              "db" : "admin",
+              "roles" : [
+                      {
+                         "role" : "readWrite",
+                         "db" : "main"
+                      },
+                      {
+                         "role" : "readWrite",
+                         "db" : "webhooks"
+                      },
+                      {
+                         "role" : "readWrite",
+                         "db" : "mStats"
+                      },
+                      {
+                         "role" : "read",
+                         "db" : "settings"
+                      }
+              ],
+              "mechanisms" : [
+                      "SCRAM-SHA-1",
+                      "SCRAM-SHA-256"
+              ]
+           }
+   ]
+   ```
 
 6. If you have the cluster running with replication enabled you will have to add a key file now. For that do the following:
 
-        openssl rand -base64 756 > [path to key file]
-        chmod 400 [path to key file]
+   ```shell
+   openssl rand -base64 756 > [path to key file]
+   chmod 400 [path to key file]
+   ```
 
     It's recommended that the key file is placed in the same dir as the `mongod.conf` file (default at `/etc/mongod.conf`) and is named `mongod.key` just for consistency. You will also have to copy the key file over to the other servers and repeat the `chmod` command. If MongoDB can't access the file, likely, he isn't the owner of it. You can change that by doing `chown mongodb:root [path to key file]`.
 
 7. In the MongoDB config file (`mongod.conf` at `/etc/mongod.conf`) add the following:
 
-        security:
-            authorization: "enabled"
-            keyFile: "[path to key file]" (only add this line when replication is enabled)
+   ```yaml
+   security:
+       authorization: "enabled"
+       keyFile: "[path to key file]" (only add this line when replication is enabled)
+   ```
 
     If there is already a `security` property just append the `authorization` property to it or change it to enabled. If replication is enabled you will have to change the same stuff in the other config files on the other servers.
 8. Now that everything is set up you can stop BulletBot and restart the cluster (or clusters in case of replication). After the cluster is ready again just start the Bot and check its logs. It should just look like it normally does and if not check the steps again to see if you missed something.
