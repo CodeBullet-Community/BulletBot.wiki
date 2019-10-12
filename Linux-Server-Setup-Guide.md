@@ -27,7 +27,7 @@ When running the master installer for the first time, it will first create a sys
 
 Close to 90% of the setup process is taken care of by the master installer (`linux-master-installer.sh`). It will automatically detect whether or not the prerequisites are installed, and if it detects that some or all are not installed, you'll be prompt a menu that looks like the one below:
 
-<img alt="Installer Menu Prerequisites" src="https://github.com/Jet132/BulletBot/blob/autosetup-start-and-more/media/Installer-Menu-Prerequisites.png">
+![Installer Menu Prerequisites](media/Installer-Menu-Prerequisites.png)
 
 ***Change the URL and image in the future***
 
