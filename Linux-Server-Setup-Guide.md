@@ -63,7 +63,42 @@ At this point, MongoDB should already be on the system, running and enabled. Thi
 
 ## Adding Minimal Required Data to Run BulletBot
 
-***add info about how to do this....***
+BulletBot needs a settings document in the database to work. The difference between the `bot-config.json` and this document is that the settings in here can be changed while the bot is running and doesn't require a restart.
+
+1. Open mongo shell: `mongo --port [port]`
+2. Switch to the `settings` collection: `use settings`
+3. Insert the following document: `db.settings.insert([document])`
+
+    ```json
+    {
+        "prefix": "?!",
+        "embedColors": {
+            "default": 8311585,
+            "help": 8311585,
+            "neutral": 4868682,
+            "negative": 15805477,
+            "warn": 16086051,
+            "positive": 8311585
+        },
+        "botMasters": ["[user ID of bot masters]"],
+        "commands": {
+            "animal": {
+                "apis": {
+                    "cat": "https://some-random-api.ml/img/cat",
+                    "dog": "https://some-random-api.ml/img/dog",
+                    "fox": "https://some-random-api.ml/img/fox",
+                    "panda": "https://some-random-api.ml/img/panda",
+                    "red-panda": "https://some-random-api.ml/img/red_panda",
+                    "bird": "https://some-random-api.ml/img/birb",
+                    "pikachu": "https://some-random-api.ml/pikachuimg"
+                }
+            },
+            "purge": {
+                "maxMessages": 1000
+            }
+        }
+    }
+    ```
 
 ## Adding Authentication
 
