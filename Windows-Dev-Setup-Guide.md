@@ -67,7 +67,7 @@ If it can't find the command you will have to manually add it to PATH. The clust
 
 ### 4.2. Inserting Settings Document
 
-BulletBot needs a settings document in the database to work. The difference between the `bpt-config.json` and this document is that the settings in here can be changed while it's running and doesn't require a restart.
+BulletBot needs a settings document in the database to work. The difference between the `bot-config.json` and this document is that the settings in here can be changed while it's running and doesn't require a restart.
 
 1. Open mongo shell: `mongo --port [port]`
 2. Switch to the `settings` collection: `use settings`
