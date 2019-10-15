@@ -1,18 +1,34 @@
 # BulletBot Development Setup
+This guide will walk you through the steps to set up BulletBot manually and in a way the will create a proper development environment, allowing you to code, make changes, or add to BulletBot
 
-## Linux:
 
-### Prerequisites
+# Prerequisites
 
-The following commands are required: `git`, `node` and `npm` with a MongoDB installation which can be sourced from either your distribution’s repositories or cloning the source directly from their upstream repositories provided by their respective maintainers (unrecommended).
+## Additional Applications/Software
 
-### Database configuration
+There are a few pieces of software/commands/etc., that will be needed for everything to work.
+* git
+  * Installation command: `sudo apt install git`
+* Node.js
+  * To install Node.js, you can either [download and install](https://nodejs.org/en/download/) straight from their site, or you can [download and install via a package manager](https://nodejs.org/en/download/package-manager/)
+* npm
+  * npm usually installs onto the system when Node.js is installed. Though if you'd like more info, you can always visit [here](https://docs.npmjs.com/downloading-and-installing-node-js-and-npm) for more info.
+* MongoDB
+  * MongoDB can be installed using [this guide](https://docs.mongodb.com/manual/installation/)
+
+## Downloading BulletBot
+
+For the purpouse of this guide, we will need to download the source code of BulletBot, meaning we need it straight from the BulletBot git repoistory using this command: `git clone https://github.com/Jet132/BulletBot/`
+
+## ......??????
+
+## Database configuration
 
 The bot relies on MongoDB databases to function. The following steps should be taken in order to ensure that it is compatible with the bot:
  - Place the following document in a new ‘settings’ database under the settings collection. These will be the overall settings for your bot. An example can be found in the [readme](../blob/master/README.md). The fields are rather evident and hence feel free change them to your wildest imaginations (within reason).
  - A valid `bot-config.json` file in the `src/` and `out/` directories (the latter is normally populated by `tsc`). This file describes how the bot will connect to discord and the DB among others. An example can, again, be found in the [readme](../blob/master/README.md).
 
-### Execution:
+# Execution/Compilation:
 
 Enter the folder containing the git repository.
 First we must run ```npm i``` to install the required packages for the bot to function. After this has completed install the typescript compiler globally: ```npm i -g typescript```
