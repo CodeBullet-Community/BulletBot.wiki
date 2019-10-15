@@ -32,13 +32,13 @@ The bot relies on MongoDB databases to function. The following steps should be t
 
 This will tell you the last little bit of stuff you need to do in order to finish and test BulletBot. This is left for last due to much of it needing the coding/programming of BulletBot to be done. Once you have done doing the coding for BulletBot, you will perform this stuff.
 
-# Execution/Compilation:
+## Execution/Compilation:
 
 Enter the folder containing the git repository.
 First we must run ```npm i``` to install the required packages for the bot to function. After this has completed install the typescript compiler globally: ```npm i -g typescript```
 Running `tsc` will attempt to compile the typescript code immediately after execution and every single time a file is changed whilst it is ‘watch[ing]’ the directory. To disable this you must set `watch: true` to false in [`tsconfig.json`](../blob/master/tsconfig.json)—the file which dictates how the compiler functions.  To then run the bot you can simply run ```node``` in the project’s root directory. Ensure you have filled out all necessary information including bot keys and access to an *online* database or the bot will not start. I personally recommend `nodemon` which will chain the typescript auto compilation (changes to typescript files —> changes in JavaScript output) and nodemon’s (JavaScript change —> restart and execute the new code) to provide a direct link between typescript editing and bot actions. However this wholly depends on your workflow.
 
-# Compiling documentation
+## Compiling documentation
 
 Install typedoc with
 ```bash
