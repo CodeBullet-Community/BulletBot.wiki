@@ -1,7 +1,6 @@
 # BulletBot Development Setup
 This guide will walk you through the steps to set up BulletBot manually and and in a way the will create a proper development environment, allowing you to code, make changes, or add to BulletBot
 
-
 # Prerequisites/Setup
 
 These prerequisites are mainly only for making it possible to do development on BulletBot. It will have you set things up so that you will be able to immediatly run everything when the time comes. Though it will make it so that you are ready for when you want to compile, run, and test BulletBot, the prerquisites will not have you compile BulletBot...
@@ -27,6 +26,10 @@ For the purpouse of this guide, we will need to download the source code of Bull
 The bot relies on MongoDB databases to function. The following steps should be taken in order to ensure that it is compatible with the bot:
  - Place the following document in a new ‘settings’ database under the settings collection. These will be the overall settings for your bot. An example can be found in the [readme](../blob/master/README.md). The fields are rather evident and hence feel free change them to your wildest imaginations (within reason).
  - A valid `bot-config.json` file in the `src/` and `out/` directories (the latter is normally populated by `tsc`). This file describes how the bot will connect to discord and the DB among others. An example can, again, be found in the [readme](../blob/master/README.md).
+
+# Ready To Start Programming
+
+At this point, everything needed to start programming on BulletBot is setup. In all actuallity, all you needed to do to start programming on BulletBot, was to download BulletBot. But the rest of the stuff above, makes it much easier down the road when you are ready to start actually testing BulletBot.
 
 # Getting Everything Ready To Do A Test Run Of BulletBot
 
