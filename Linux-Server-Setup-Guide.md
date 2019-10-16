@@ -4,11 +4,13 @@ This setup guide will instruct and explain to you, the process in which BulletBo
 
 # Operating Systems
 
-Currently, the only tested operating system is Ubuntu 18.04. In the future, BulletBot will be tested on other operating systems and distributions of Linux, to which this page will then be updated.
+Currently, the only tested operating system is Ubuntu 16.04 and 18.04. In the future, BulletBot will be tested on other operating systems and distributions of Linux, to which this page will then be updated.
 
 # Compatible Operating Systems
 
-* Ubuntu: 18.04
+* Ubuntu:
+  * 16.04
+  * 18.04
 
 # Getting Started
 
