@@ -29,3 +29,7 @@ The Commands module imports the commands based on their location in the [`comman
 # Filters Module
 
 The Filters module is build up like the Commands Module.
+
+# MStats Module
+
+MStats module stands for management statistics module, which is responsible for logging statistical data about bot usage to the database. It caches all data and saves it to the database at a certain interval (every 10 seconds). Each hour (at `XX:00:01`) it creates a new hour document to save to. After a day (at `00:00:01`) it also summarizes the statistics of the last 24 hours and saves it to a day document and also add it's information to a all time document which is a summary of all statistical data. The hour documents of the last day will then be deleted from the database, which means the first 24 hours the stats are precise to the hour and after that only to the day. For more information about what the MStats module stores see the [database documentation](docs/database/mStats.md)
