@@ -20,27 +20,27 @@ Here is a list of operating systems that BulletBot has been tested on:
 
 To start the setup process, execute the master installer with `sudo bash linux-master-installer.sh`. If you haven't already downloaded BulletBot, choose option `1` in the installer menu.
 
-* Download the master installer with `cd ~/ && wget -N https://raw.githubusercontent.com/StrangeRanger/Bull/master/linux-master-installer.sh`.
+* Download the master installer with `cd ~/ && wget -N https://raw.githubusercontent.com/StrangeRanger/Bull/master/linux-master-installer.sh`. ***(change url later)***
 
-## Running "linux-master-installer.sh" For The First Time
+## Running The Master Installer For The First Time
 
-When running the master installer for the first time, it will first create a system user called `bulletbot` that will be used run BulletBot (see ***[NAME OF WIKI PAGE](LINK???)*** for more info). Any code used for BulletBot will then be moved into `/home/bulletbot`.
+When running the master installer for the first time, it will first create a system user called `bulletbot` that will be used run BulletBot (see [In-Depth-Explanations](../In-Depth-Explanations) for more info). Any code for BulletBot will then be moved into `/home/bulletbot`.
 
 * **IMPORTANT**: All code for BulletBot must be placed and remain in `/home/bulletbot`. All files and folders should not be renamed or moved.
 
-# Setting Up And Install Prerequisites Using The Master Installer
+# Setting Up And Installing Prerequisites Using The Master Installer
 
 Close to 90% of the setup process is taken care of by the master installer (`linux-master-installer.sh`). It will automatically detect whether or not the prerequisites are installed, and if it detects that some or all are not installed, you'll be prompt a menu that looks like the one below:
 
 ![Installer Menu Prerequisites](media/Installer-Menu-Prerequisites.png)
 
-The menu will tell you whether or not a particular prerequisite is installed. To install the missing/uninstalled prerequisite, you will enter the number corresponding to that option. 
+The menu will tell you whether or not a particular prerequisite is installed. To install missing/uninstalled prerequisite, you will enter the number corresponding to that option. 
 
 Below you will find information on what each option (excluding options 1 and 6) does and any additional and/or important information associated with the option in question. 
 
 ### 2. Install MongoDB
 
-Option 2 will install, enable, and start MongoDB. It is important to know that it does **NOT** set up the minimum data required for BulletBot to properly use MongoDB and work (MongoDB settings document). To finish setting up MongoDB and add the settings documents, you will want to go to [Adding Minimal Required Data to Run BulletBot](#adding-minimal-required-data-to-run-bulletBot).
+Option 2 will install, enable, and start MongoDB. It is important to know that it does **NOT** set up the minimum data required for BulletBot to properly use MongoDB and work (MongoDB settings document). To finish setting up MongoDB and add the settings document to the database, you will want to go to [Adding Minimal Required Data to Run BulletBot](#adding-minimal-required-data-to-run-bulletBot).
 
 ### 3. Install NodeJS (will also perform the actions of option 4)
 
@@ -48,27 +48,35 @@ Option 3 will install NodeJS, Node, and npm. As you might have seen in the descr
 
 ### 4. Install required packages and dependencies
 
-Option 4 will install the required packages and dependencies in a folder called `node_modules` in `/home/bulletbot`. Because option 3 already does this, this option will most likely not be used by you, though it is there as a just in case something happens to the packages and dependencies.
+Option 4 will install the required packages and dependencies in a folder called `node_modules` in `/home/bulletbot`. Because option 3 already does this, you’ll most likely not need to use this option, though it is there just in case something happens to the packages and dependencies.
 
 ### 5. Setup BulletBot config file 
 
 Option 5 will require you to input various things such as Bot Key, MongoDBurl, etc., that are used to configure BulletBot. First and foremost, if you haven't already ***[created your bot](URL)*** and ***[invited it to your discord server](URL)***, do so now.
 
-Before continuing and/or setting up the config file, take a look and see whether or not you want to [add authorization](#adding-authentication) to MongoDB. If you decide you want to add it, wait to configure the bot config file, [add the minimal required data to run bulletBot](#adding-minimal-required-data-to-run-bulletbot), then [add authorization](#adding-authentication) to MongoDB. There are two things that you will need to do if you want to set this up. When you set up the bot config file, for the second input (MongoDB URL) you will want to add something that looks like this (must look something like this at a minimum): `mongodb://bulletbot:[bulletbot MongoDB password]@["localhost" / IP address / domain name]:[port]` (default port is `27017`). In the third input (MongoDB Suffix) the minimum thing you need to have is: `?authSource=admin`. If you don't want to set this up, go ahead and set up the config file then go to [Adding Minimal Required Data to Run BulletBot](#adding-minimal-required-data-to-run-bulletbot) and skip [add authorization](#adding-authentication) to MongoDB.
-
-* For help with the MongoDB URL and MongoDB Suffix section (the second and third inputs), refer to https://docs.mongodb.com/manual/reference/connection-string/
 * The items you are prompted are only the most basic things. If you'd like to add/create/set up a bug forum, feature suggestions, or webhook, you will have to go into the config file and manually add/set that up yourself.
-* There will be a few items that are required and a few that are not. If the input does not say that it is required, it can be left blank.
+* For help with the MongoDB URL and MongoDB Suffix section (the second and third inputs), refer to https://docs.mongodb.com/manual/reference/connection-string/
+
+#### Setting Up BulletBot Config File MongoDB Authentication Enabled
+
+Before continuing, if you want to [add authentication](#adding-authentication) to MongoDB (which is highly recommended), do this now before setting up BulletBot’s configuration file.
+
+If you decided to enable authentication, there are two key/important things that you will need to do differently when setting up the config file. You will want to do the following in the two fields
+
+* In the second field requiring the “MongoDB URL”, you will want to enter something that looks like this: `mongodb://bulletbot:[bulletbot MongoDB password]@localhost:[port]`. Note that you can add more to this, but this is the bare minimum for what the url should look like.
+  * Replace `[bulletbot MongoDB password]` with the password you gave to the MongoDB BulletBot user (the one set up [here](#adding-authentication).
+  * Replace `[port]` with the port that mongoDB/mongod.service is using (default port is `27017`). 
+* In the third field requiring the “MongoDB Suffix”, you will want to enter something that looks like this: `?authSource=admin`. Just like in the second field, you can add more to this, but this is the bare minimum for what the suffix should look like.
 
 # Setting Up MongoDB
 
 At this point, MongoDB should already be on the system, running and enabled. This is the other ~10% of the setup that requires manual setup. Due to how MongoDB is set up and due to how people might want to set up MongoDB differently, this section of the setup process must be done manually. The instructions below provide the instructions to add the minimum required data to run BulletBot and set up MongoDB Authentication (optional).
 
-## Adding Minimal Required Data to Run BulletBot
+## Adding The Minimal Required Data to Run BulletBot
 
 BulletBot needs a settings document in the database to work. The difference between the `bot-config.json` and this document is that the settings in here can be changed while the bot is running and doesn't require a restart.
 
-1. Open mongo shell: `mongo --port [port]`
+1. Open mongo shell: `mongo --port [port]` (default port is `27017`)
 2. Switch to the `settings` collection: `use settings`
 3. Insert the following document: `db.settings.insert([document])`
 
