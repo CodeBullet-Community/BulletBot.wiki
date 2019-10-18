@@ -26,10 +26,10 @@ This module loads and manages all commands. Its main class is located at [`src/c
 
 The Commands module imports the commands based on their location in the [`commands`](../blob/master/src/commands) directory. If they are in a subdirectory, they will be loaded into a subcategory of the subdirectories name. Because of this, the file location and subdirectory names are important. The actual name of the file holding the command isn't important, as the module takes the name specified in the command object.
 
-# Filters Module
+## Filters Module
 
 The Filters module is build up like the Commands Module.
 
-# MStats Module
+## MStats Module
 
 MStats module stands for management statistics module, which is responsible for logging statistical data about bot usage to the database. It caches all data and saves it to the database at a certain interval (every 10 seconds). Each hour (at `XX:00:01`) it creates a new hour document to save to. After a day (at `00:00:01`) it also summarizes the statistics of the last 24 hours and saves it to a day document and also adds its information to an all-time document which is a summary of all statistical data. The hour documents of the last day will then be deleted from the database, which means the first 24 hours the stats are precise to the hour and after that only to the day. For more information about what the MStats module stores see the [database documentation](docs/database/mStats.md)
