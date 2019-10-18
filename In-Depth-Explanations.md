@@ -1,10 +1,10 @@
-In this white paper, we will being touching on some things that might have already been explained either in the README or on the other pages on the wiki. But we will also be going into a much greater depth in how different things in the bot work. This page is ideally directed toward who either want to get a better understanding on how BulletBot works and how it was put together, and those who most likely might want to make their own changes to BulletBot.
+In this white paper, we will be touching on some things that might have already been explained either in the README or on the other pages on the wiki. But we will also be going into much greater depth in how different things in the bot work. This page is ideally directed toward who either wants to get a better understanding of how BulletBot works and how it was put together and those who most likely might want to make their changes to BulletBot.
 
 # Master Installer and Sub-Installers
 
 ## How does BulletBot run
 
-BulletBot has two main methods of being ran.
+BulletBot has two main methods of running.
 
 ### Method 1
 
@@ -20,7 +20,7 @@ Method 2
 
 ## Commands Module
 
-This module loads and manages all commands. It's main class is located at [`src/commands.ts`](../blob/master/src/commands.ts). Commands are stored in two different variables. One is a single array of all commands and the other is a object structured with subcategories (`strucObject`). The subcategory names in the strucObject are all lowercase and there is a property named `_categoryName` which holds the unmodified name of the subcategory.
+This module loads and manages all commands. Its main class is located at [`src/commands.ts`](../blob/master/src/commands.ts). Commands are stored in two different variables. One is a single array of all commands and the other is an object structured with subcategories (`strucObject`). The subcategory names in the strucObject are all lowercase and there is a property named `_categoryName` which holds the unmodified name of the subcategory.
 
 ### Commands File Structure
 
@@ -32,4 +32,4 @@ The Filters module is build up like the Commands Module.
 
 # MStats Module
 
-MStats module stands for management statistics module, which is responsible for logging statistical data about bot usage to the database. It caches all data and saves it to the database at a certain interval (every 10 seconds). Each hour (at `XX:00:01`) it creates a new hour document to save to. After a day (at `00:00:01`) it also summarizes the statistics of the last 24 hours and saves it to a day document and also add it's information to a all time document which is a summary of all statistical data. The hour documents of the last day will then be deleted from the database, which means the first 24 hours the stats are precise to the hour and after that only to the day. For more information about what the MStats module stores see the [database documentation](docs/database/mStats.md)
+MStats module stands for management statistics module, which is responsible for logging statistical data about bot usage to the database. It caches all data and saves it to the database at a certain interval (every 10 seconds). Each hour (at `XX:00:01`) it creates a new hour document to save to. After a day (at `00:00:01`) it also summarizes the statistics of the last 24 hours and saves it to a day document and also adds its information to an all-time document which is a summary of all statistical data. The hour documents of the last day will then be deleted from the database, which means the first 24 hours the stats are precise to the hour and after that only to the day. For more information about what the MStats module stores see the [database documentation](docs/database/mStats.md)
