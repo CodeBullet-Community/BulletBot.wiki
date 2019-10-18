@@ -4,7 +4,7 @@ This setup guide will instruct and explain to you, the process in which BulletBo
 
 # Operating Systems
 
-Currently, the only tested operating system is Ubuntu 16.04 and 18.04. In the future, BulletBot will be tested on other operating systems and distributions of Linux, to which this page will then be updated.
+Currently, the only tested operating systems are Ubuntu 16.04 and 18.04. In the future, BulletBot will be tested on other operating systems and distributions of Linux, to which this page will then be updated.
 
 # Compatible Operating Systems
 
@@ -16,14 +16,13 @@ Currently, the only tested operating system is Ubuntu 16.04 and 18.04. In the fu
 
 To start the setup process, execute the master installer with `sudo bash linux-master-installer.sh`. If you haven't already downloaded BulletBot, choose option `1` in the installer menu.
 
-* Download the master installer with `cd ~/ && wget -N <location of raw linux-master-installer.sh>`. ***(for now it's location is: https://raw.githubusercontent.com/StrangeRanger/Bull/master/linux-master-installer.sh)***
+* Download the master installer with `cd ~/ && wget -N https://raw.githubusercontent.com/StrangeRanger/Bull/master/linux-master-installer.sh`.
 
 ## Running "linux-master-installer.sh" For The First Time
 
 When running the master installer for the first time, it will first create a system user called `bulletbot` that will be used run BulletBot (see ***[NAME OF WIKI PAGE](LINK???)*** for more info). Any code used for BulletBot will then be moved into `/home/bulletbot`.
 
 * **IMPORTANT**: All code for BulletBot must be placed and remain in `/home/bulletbot`. All files and folders should not be renamed or moved.
-* The only time that any code existing outside of `/home/bulletbot` is if `/home/bulletbot` or the bulletbot system user doesn't already exist. If one or both already exists, and you have downloaded the code outside of bulletbot's home directory, you will have to manually move it in there.
 
 # Setting Up And Install Prerequisites Using The Master Installer
 
@@ -31,15 +30,13 @@ Close to 90% of the setup process is taken care of by the master installer (`lin
 
 ![Installer Menu Prerequisites](media/Installer-Menu-Prerequisites.png)
 
-***Change the URL and image in the future***
-
 The menu will tell you whether or not a particular prerequisite is installed. To install the missing/uninstalled prerequisite, you will enter the number corresponding to that option. 
 
 Below you will find information on what each option (excluding options 1 and 6) does and any additional and/or important information associated with the option in question. 
 
 ### 2. Install MongoDB
 
-Option 2 will install, enable, and start MongoDB. It is important to know that it does **NOT** set up the minimum data required for BulletBot to properly use MongoDB and work. Without it, it will be impossible to communicate from discord to BulletBot. To finish setting up the minimum requirements for MongoDB, you will want to go to [Adding Minimal Required Data to Run BulletBot](#adding-minimal-required-data-to-run-bulletBot).
+Option 2 will install, enable, and start MongoDB. It is important to know that it does **NOT** set up the minimum data required for BulletBot to properly use MongoDB and work (MongoDB settings document). To finish setting up MongoDB and add the settings documents, you will want to go to [Adding Minimal Required Data to Run BulletBot](#adding-minimal-required-data-to-run-bulletBot).
 
 ### 3. Install NodeJS (will also perform the actions of option 4)
 
