@@ -1,6 +1,6 @@
 - [Home](Home)
 - [Commands](Commands)
-- Server Setup Guides
+- Non-Development Setup Guides
     - [Linux Server](Linux-Setup-Guide)
 - Development Setup Guides
     - [Windows](Windows-Dev-Setup-Guide)
