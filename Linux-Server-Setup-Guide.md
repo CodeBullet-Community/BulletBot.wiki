@@ -38,7 +38,7 @@ Below you will find information on what each option (excluding options 1 and 6) 
 
 Option 2 will install, enable, and start MongoDB. It is important to know that it does **NOT** set up the minimum data required for BulletBot to properly use MongoDB and work (MongoDB settings document). To finish setting up MongoDB and add the settings documents, you will want to go to [Adding Minimal Required Data to Run BulletBot](#adding-minimal-required-data-to-run-bulletBot).
 
-### 3. Install Node.js (will also perform the actions of option 4)
+### 3. Install NodeJS (will also perform the actions of option 4)
 
 Option 3 will install NodeJS, Node, and npm. As you might have seen in the description of this option, it will also install the required packages and dependencies, which is usually handled by option 4.
 
