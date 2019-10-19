@@ -1,6 +1,6 @@
 # Quick Note/What Is This
 
-This setup guide will instruct and explain to you, the process in which BulletBot is set up on a Linux based distribution. For a good portion of this setup, you won’t have to do anything, other than install the prerequisites using a master installer. Though there are a few parts that will require manual setup.
+This setup guide will instruct and explain to you, the process in which BulletBot is set up on a Linux based distribution. For a good portion of this setup, you won’t have to do anything, other than installing the prerequisites using a master installer. Though there are a few parts that will require manual set up.
 
 # Tested Operating Systems
 
@@ -50,7 +50,7 @@ Option 3 will install NodeJS, Node, and npm. As you might have seen in the descr
 
 Option 4 will install the required packages and dependencies in a folder called `node_modules` in `/home/bulletbot`. Because option 3 already does this, you’ll most likely not need to use this option, though it is there just in case something happens to the packages and dependencies.
 
-### 5. Setup BulletBot config file 
+### 5. Set up BulletBot config file 
 
 Option 5 will require you to input various things such as Bot Key, MongoDBurl, etc., that are used to configure BulletBot. First and foremost, if you haven't already ***[created your bot](URL)*** and ***[invited it to your discord server](URL)***, do so now.
 
@@ -71,7 +71,7 @@ If you decided to enable authentication, there are two key/important things that
 
 # Setting Up MongoDB
 
-At this point, MongoDB should already be installed, running, and enabled. This is the other 10% of the set up that requires manual setup. Due to how MongoDB is set up and due to how people might want to set up MongoDB differently, this section of the setup process must be done manually. The instructions below provide the instructions to add the minimum required data to run BulletBot and set up MongoDB Authentication (optional).
+At this point, MongoDB should already be installed, running, and enabled. This is the other 10% that requires manual set up. Due to how MongoDB is set up and due to how people might want to set up MongoDB differently, this section of the setup process must be done manually. The instructions below provide the instructions to add the minimum required data to run BulletBot and set up MongoDB Authentication (optional).
 
 ## Adding The Minimal Required Data to Run BulletBot
 
@@ -114,7 +114,7 @@ BulletBot needs a settings document in the database to work. The difference betw
 
 ## Adding Authentication
 
-By default, the installer only does a basic setup of MongoDB, which **doesn't include authentication**. It is highly recommended that you manually enable it so that the cluster is secure and so that you can remote access it for example with [MongoDB Compass](https://www.mongodb.com/products/compass).
+By default, the installer only does a basic set up of MongoDB, which **doesn't include authentication**. It is highly recommended that you manually enable it so that the cluster is secure and so that you can remote access it for example with [MongoDB Compass](https://www.mongodb.com/products/compass).
 
 Follow the instructions below to enable authentication.
 
