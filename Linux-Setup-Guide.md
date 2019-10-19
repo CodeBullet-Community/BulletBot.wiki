@@ -57,20 +57,21 @@ Option 5 will require you to input various things such as Bot Key, MongoDBurl, e
 * The items you are prompted are only the most basic things. If you'd like to add/create/set up a bug forum, feature suggestions, or webhook, you will have to go into the config file and manually add/set that up yourself.
 * For help with the MongoDB URL and MongoDB Suffix section (the second and third inputs), refer to https://docs.mongodb.com/manual/reference/connection-string/
 
-#### Setting Up BulletBot Config File MongoDB Authentication Enabled
+#### Setting Up BulletBot's Config File With MongoDB Authentication Enabled
 
-Before continuing, if you want to [add authentication](#adding-authentication) to MongoDB (which is highly recommended), do this now before setting up BulletBot’s configuration file.
+Before continuing, if you want to [add authentication](#adding-authentication) to MongoDB (which is highly recommended), do this now **BEFORE** setting up BulletBot’s configuration file.
 
-If you decided to enable authentication, there are two key/important things that you will need to do differently when setting up the config file. You will want to do the following in the two fields
+If you decided to enable authentication, there are two key/important things that you will need to do when setting up the config file:
 
-* In the second field requiring the “MongoDB URL”, you will want to enter something that looks like this: `mongodb://bulletbot:[bulletbot MongoDB password]@localhost:[port]`. Note that you can add more to this, but this is the bare minimum for what the url should look like.
-  * Replace `[bulletbot MongoDB password]` with the password you gave to the MongoDB BulletBot user (the one set up [here](#adding-authentication).
+* In the second field requiring the "MongoDB URL", you will want to enter something that looks like this: `mongodb://bulletbot:[bulletbot MongoDB password]@localhost:[port]`. Note that you can add more to this, but that is the bare minimum for what the url should look like.
+  * Replace `[bulletbot MongoDB password]` with the password you gave to the MongoDB bulletbot user (the one set up [here](#adding-authentication)).
   * Replace `[port]` with the port that mongoDB/mongod.service is using (default port is `27017`). 
-* In the third field requiring the “MongoDB Suffix”, you will want to enter something that looks like this: `?authSource=admin`. Just like in the second field, you can add more to this, but this is the bare minimum for what the suffix should look like.
+* In the third field requiring the "MongoDB Suffix", you will want to enter something that looks like this: `?authSource=admin`. Just like in the second field, you can add more to this, but this is the bare minimum for what the suffix should look like.
+
 
 # Setting Up MongoDB
 
-At this point, MongoDB should already be on the system, running and enabled. This is the other ~10% of the setup that requires manual setup. Due to how MongoDB is set up and due to how people might want to set up MongoDB differently, this section of the setup process must be done manually. The instructions below provide the instructions to add the minimum required data to run BulletBot and set up MongoDB Authentication (optional).
+At this point, MongoDB should already be installed, running, and enabled. This is the other 10% of the set up that requires manual setup. Due to how MongoDB is set up and due to how people might want to set up MongoDB differently, this section of the setup process must be done manually. The instructions below provide the instructions to add the minimum required data to run BulletBot and set up MongoDB Authentication (optional).
 
 ## Adding The Minimal Required Data to Run BulletBot
 
