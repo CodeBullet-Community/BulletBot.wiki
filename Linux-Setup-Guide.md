@@ -259,4 +259,13 @@ Note: In this guide, we only add the `admin` and `bulletbot` users. If you want 
 
 # Running BulletBot
 
+BulletBot can be ran in two different modes:
+
+1. Run BulletBot in the background
+  * This run mode runs BulletBot in the background. Though if the system is rebooted, BulletBot will not (re)start.
+2. Run BulletBot in the background with auto-restart
+  * This run mode runs BulletBot in the background. Though unlike the first run mode, if the system is rebooted, BulletBot will automatically restart. This process takes up to a minute from system reboot.
+
 # Updating BulletBot
+
+Updating BulletBot can be done using the master installer. Execute the master installer (`sudo bash /home/bulletbot/linux-master-installer.sh`) and choose option `1`.
