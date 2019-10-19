@@ -52,7 +52,7 @@ Option 4 will install the required packages and dependencies in a folder called 
 
 ### 5. Set up BulletBot config file 
 
-Option 5 will require you to input various things such as Bot Key, MongoDBurl, etc., that are used to configure BulletBot. First and foremost, if you haven't already ***[created your bot](URL)*** and ***[invited it to your discord server](URL)***, do so now.
+Option 5 will require you to input various things such as Bot Key, MongoDBurl, etc., that are used to configure BulletBot. First and foremost, if you haven't already ***[created your bot](../Create-A-Bot)*** and ***[invited it to your discord server](../Invite-Your-Bot)***, do so now.
 
 * The items you are prompted are only the most basic things. If you'd like to add/create/set up a bug forum, feature suggestions, or webhook, you will have to go into the config file and manually add/set that up yourself.
 * For help with the MongoDB URL and MongoDB Suffix section (the second and third inputs), refer to https://docs.mongodb.com/manual/reference/connection-string/
