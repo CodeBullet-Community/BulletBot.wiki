@@ -6,3 +6,6 @@
     - [Windows](Windows-Dev-Setup-Guide)
     - [Linux](Linux-Dev-Setup-Guide)
 - [In Depth Explanations](In-Depth-Explanations)
+- Helpful Stuff
+    - [Create A Bot](Create-A-Bot)
+    - [Invite Your Bot](Invite-Your-Bot)
