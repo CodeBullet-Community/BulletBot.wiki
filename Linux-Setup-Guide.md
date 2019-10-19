@@ -116,6 +116,8 @@ BulletBot needs a settings document in the database to work. The difference betw
 
 By default, the installer only does a basic set up of MongoDB, which **doesn't include authentication**. It is highly recommended that you manually enable it so that the cluster is secure and so that you can remote access it for example with [MongoDB Compass](https://www.mongodb.com/products/compass).
 
+Note: Before adding authentication, it is recommended to first [add the settings document to the MongoDB database](#adding-the-minimal-required-data-to-run-bulletbot). If this isn't done first, it would make things a little bit more difficult.
+
 Follow the instructions below to enable authentication.
 
 1. Connect with the cluster via Mongo Shell: `mongo --port [port]` (default port is 27017)
