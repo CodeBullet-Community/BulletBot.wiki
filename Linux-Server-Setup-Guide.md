@@ -1,6 +1,6 @@
 # Quick Note/What Is This
 
-This setup guide will instruct and explain to you, the process in which BulletBot is set up on a Linux based distribution. For a good portion of this setup, you won’t have to do anything, other than installing the prerequisites using a master installer. Though there are a few parts that will require manual set up.
+This setup guide will instruct and explain to you the process in which BulletBot is set up on a Linux based distribution. A good portion of this setup will be taken care of by the master installer, which will automate the installation of the prerequisites. The other portion will require manual set up.
 
 # Tested Operating Systems
 
@@ -24,7 +24,7 @@ To start the setup process, execute the master installer with `sudo bash linux-m
 
 ## Running The Master Installer For The First Time
 
-When running the master installer for the first time, it will first create a system user called `bulletbot` that will be used run BulletBot (see [In-Depth-Explanations](In-Depth-Explanations) for more info). Any code for BulletBot will then be moved into `/home/bulletbot`.
+When running the master installer for the first time, it will create a system user called `bulletbot`, that will be used run BulletBot (see [In-Depth-Explanations](In-Depth-Explanations) for more info). Any code for BulletBot will then be moved into `/home/bulletbot`.
 
 * **IMPORTANT**: All code for BulletBot must be placed and remain in `/home/bulletbot`. All files and folders should not be renamed or moved.
 
@@ -40,7 +40,7 @@ Below you will find information on what each option (excluding options 1 and 6) 
 
 ### 2. Install MongoDB
 
-Option 2 will install, enable, and start MongoDB. It is important to know that it does **NOT** set up the minimum data required for BulletBot to properly use MongoDB and work (MongoDB settings document). To finish setting up MongoDB and add the settings document to the database, you will want to go to [Adding Minimal Required Data to Run BulletBot](#adding-minimal-required-data-to-run-bulletbot).
+Option 2 will install, enable, and start MongoDB. It is important to know that it does **NOT** set up the minimum data required for BulletBot to work (MongoDB settings document). To finish setting up MongoDB and add the settings document to the database, you will want to go to [Adding Minimal Required Data to Run BulletBot](#adding-minimal-required-data-to-run-bulletbot).
 
 ### 3. Install NodeJS (will also perform the actions of option 4)
 
