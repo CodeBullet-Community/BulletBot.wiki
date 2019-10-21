@@ -28,4 +28,4 @@ Press "Yes I do" button (not sure if that is what it says).
 
 If you'd like, change the name of your bot or add a picture to your bot
 
-# Invite your bot to your discord server
+# Inviting the bot to your discord server
