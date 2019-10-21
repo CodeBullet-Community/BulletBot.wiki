@@ -7,5 +7,5 @@
     - [Linux](Linux-Dev-Setup-Guide)
 - [In Depth Explanations](In-Depth-Explanations)
 - Helpful Stuff
-    - [Create A Bot](Create-A-Bot)
-    - [Invite Your Bot](Invite-Your-Bot)
+    - [Create A Bot](Creating-A-Discord-Bot-And-Inviting-It-To-Your-Server#)
+    - [Invite Your Bot](Creating-A-Discord-Bot-And-Inviting-It-To-Your-Server#)
