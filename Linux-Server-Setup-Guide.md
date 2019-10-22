@@ -78,9 +78,9 @@ If you decided to enable authentication, there are two requirements you need to 
 
 # Setting Up MongoDB
 
-At this point, MongoDB should already be installed, running, and enabled. This is the other 10% of the setup that requires manual set up. Below provide the instructions on how to add the MongoDB settings document (required) and set up MongoDB Authentication (optional).
+At this point, MongoDB should already be installed, enabled, and running. Below provide the instructions on how to add the MongoDB settings document (required) and set up MongoDB Authentication (optional).
 
-## Adding The Minimal Required Data to Run BulletBot 
+## Adding The Minimal Required Data To Run BulletBot 
 
 BulletBot needs a settings document in the database to work. The difference between the `bot-config.json` and this document is that the settings in here can be changed while the bot is running and doesn't require a restart.
 
