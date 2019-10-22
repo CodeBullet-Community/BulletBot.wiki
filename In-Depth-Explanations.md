@@ -1,4 +1,6 @@
-In this white paper, we will be touching on some things that might have already been explained either in the README or on the other pages on the wiki. But we will also be going into much greater depth in how different things in the bot work. This page is ideally directed toward who either wants to get a better understanding of how BulletBot works and how it was put together and those who most likely might want to make their changes to BulletBot.
+Here, will be touching on some things that might have already been explained either in the README or on the other pages on the wiki. But we will also be going into much greater depth in how different things in the bot work. This page is ideally directed toward who either wants to get a better understanding of how BulletBot works and how it was put together and those who most likely might want to make their changes to BulletBot.
+
+NOTE: This is not 100% complete. There might be things added to this as time goes on. 
 
 # Master Installer and Sub-Installers
 
@@ -14,7 +16,7 @@ The first method involves executing `<command>`
 
 Method 2
 
-## ....
+## Why is the system user `bulletbot` created
 
 # BulletBot Modules and Code
 

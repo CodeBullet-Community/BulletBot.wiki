@@ -6,3 +6,6 @@
     - [Windows](Windows-Dev-Setup-Guide)
     - [Linux](Linux-Dev-Setup-Guide)
 - [In Depth Explanations](In-Depth-Explanations)
+- Helpful Stuff
+    - [Create A Bot](Creating-A-Discord-Bot-And-Inviting-It-To-Your-Server#creating-a-discord-application--bot)
+    - [Invite Your Bot](Creating-A-Discord-Bot-And-Inviting-It-To-Your-Server#inviting-the-bot-to-your-discord-server)
