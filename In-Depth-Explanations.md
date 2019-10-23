@@ -1,4 +1,4 @@
-Here, will be touching on some things that might have already been explained either in the README or on the other pages on the wiki. But we will also be going into much greater depth in how different things in the bot work. This page is ideally directed toward who either wants to get a better understanding of how BulletBot works and how it was put together and those who most likely might want to make their changes to BulletBot.
+Here, we'll be touching on some things that might have already been explained either in the README or on the other pages on the wiki. But we will also be going into much greater depth in how different things in the bot work. This page is ideally directed toward who either wants to get a better understanding of how BulletBot works and how it was put together and those who most likely might want to make their changes to BulletBot.
 
 NOTE: This is not 100% complete. There might be things added to this as time goes on. 
 
@@ -39,3 +39,11 @@ MStats module stands for management statistics module, which is responsible for 
 ## PActions Module
 
 The PActions module is responsible for saving time delayed tasks and then executing them. Its name stands for `pending Actions`. All tasks that are scheduled with this module get saved to the `main` database in the `pActions` collection. This is done to ensure that the tasks still get executed when the bot randomly crashes. If nodes native function `setTimeout` would have been used, there wouldn't have been a way to save this somewhere. The PActions module periodically checks the database for tasks that need to be executed. The interval between checks is defined by the `pActionsInterval` (in milliseconds) in the `bot-config.json` file. When a task is executed, PActions will treat the argument differently depending on the tasks action ID, which are defined in the [`schema.ts` file](../blob/master/src/database/schemas.ts#L540)
+
+## Webhook System
+
+Unlike in other bots, where creating a webhook just creates a discord webhook, BulletBot directs the webhook to its server to "catch" and then manually sends a message in the channel. This is done so unmentionable Mentions can be used. The bot has one port dedicated for catching webhooks from all services (currently only YouTube). Because each service has it's own data structure when returning webhook data each service has a custom catcher that listens on a different path. The `catcher.ts` file only is responsible for creating an express server and getting all catchers for all services.
+
+### YouTube Webhooks
+
+For YouTube webhooks, the bot uses the PubSubHubbub protocol and the [hub](https://pubsubhubbub.appspot.com/subscribe) provided by Google. It only subscribes to every channel once, so if different servers have webhooks for the same channel the bot will only subscribe the first time.
