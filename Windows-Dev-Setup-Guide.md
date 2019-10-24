@@ -53,14 +53,14 @@ for the dev branch. This will create the BulletBot folder with the selected bran
 
 ## 4. Setting Up The MongoDB Cluster
 
-In this guide the cluster is set up without any authentication or replication. The version running on the server does have those two things and it is also highly recommended for anyone running the bot on a server, so keep this in mind while developing.
+In this guide, the cluster is set up without any authentication or replication. The version running on the server does have those two things and it is also highly recommended for anyone running the bot on a server, so keep this in mind while developing.
 
 ### 4.1. Starting The Cluster
 
 Create the `database` directory and start the MongoDB cluster using
 
 ```
-mongod --port [port] --dbpath [absolute path to database dir]`
+mongod --port [port] --dbpath [absolute path to database dir]` (default port 27017)
 ```
 
 If it can't find the command you will have to manually add it to PATH. The cluster is ready when it prints out `[initandlisten] waiting for connections` (might not be the last line it prints out). Don't kill the process as this would kill the cluster.
@@ -69,7 +69,7 @@ If it can't find the command you will have to manually add it to PATH. The clust
 
 BulletBot needs a settings document in the database to work. The difference between the `bot-config.json` and this document is that the settings in here can be changed while it's running and doesn't require a restart.
 
-1. Open mongo shell: `mongo --port [port]`
+1. Open mongo shell: `mongo --port [port]` (default port 27017)
 2. Switch to the `settings` collection: `use settings`
 3. Insert the following document: `db.settings.insert([document])`
 
@@ -106,7 +106,7 @@ BulletBot needs a settings document in the database to work. The difference betw
 
 ## 5. Add Bot Config
 
-Additionally to the settings document the bot has, as mentioned above, a `bot-config.json`. Put the following template the following template into `BulletBot/out/bot-config.json`:
+Additionally to the settings document the bot has, as mentioned above, a `bot-config.json`. Put the following template into `BulletBot/out/bot-config.json`:
 
 ```json
 {
