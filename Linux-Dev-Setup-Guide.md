@@ -45,7 +45,7 @@ for the dev branch.
 
 In this guide, the cluster is set up without any authentication or replication. It is highly recommended to use authentication, for people who are running BulletBot on a public discord server and/or outside of the development environment.
 
-### 4.1. Starting The Cluster
+### 4.1. Starting And Enabling The Cluster/MongoDB Service
 
 First, you'll need to start the cluster by enabling and starting `mongod.service` by executing `sudo systemctl enable mongod.service && sudo systemctl start mongod.service`
 
