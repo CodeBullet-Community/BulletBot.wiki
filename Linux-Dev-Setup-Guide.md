@@ -26,7 +26,7 @@ Now that you have Node.js you will also have to install TypeScript to be able to
 
 After everything is installed it's time to start putting in the files.
 
-### 3.1. Folder Structure
+### 3.1. Folder Structure **(remove???)**
 
 A recommended folder structure in your project folder would be the following:
 
@@ -42,7 +42,7 @@ A recommended folder structure in your project folder would be the following:
 
 Note: The rest of this guide will assume you have this folder structure.
 
-### 3.2. Cloning The Repo
+### 3.2. Cloning The Repo **(re-work/re-word)**
 
 Clone the repo into the BulletBot directory by moving the working directory to the base and executing
 
@@ -60,9 +60,9 @@ for the dev branch. This will create the BulletBot folder with the selected bran
 
 ## 4. Setting Up The MongoDB Cluster
 
-In this guide, the cluster is set up without any authentication or replication. The version running on the server does have those two things and it is also highly recommended for anyone running the bot on a server, so keep this in mind while developing.
+In this guide, the cluster is set up without any authentication or replication. It is highly recommended to use authentication, for people who are running BulletBot on a public discord server and/or outside of the development environment.
 
-### 4.1. Starting The Cluster
+### 4.1. Starting The Cluster **(re-work/re-word)**
 
 Create the `database` directory and start the MongoDB cluster using
 
@@ -72,7 +72,7 @@ mongod --port [port] --dbpath [absolute path to database dir]` (default port 270
 
 If it can't find the command you will have to manually add it to PATH. The cluster is ready when it prints out `[initandlisten] waiting for connections` (might not be the last line it prints out). Don't kill the process as this would kill the cluster.
 
-### 4.2. Inserting Settings Document
+### 4.2. Inserting Settings Document **(re-work/re-word)**
 
 BulletBot needs a settings document in the database to work. The difference between the `bot-config.json` and this document is that the settings in here can be changed while it's running and doesn't require a restart.
 
@@ -111,7 +111,7 @@ BulletBot needs a settings document in the database to work. The difference betw
     }
     ```
 
-## 5. Add Bot Config
+## 5. Add Bot Config **(re-work/re-word)**
 
 Additionally to the settings document the bot has, as mentioned above, a `bot-config.json`. Put the following template into `BulletBot/out/bot-config.json`:
 
@@ -170,82 +170,80 @@ Note:
 - The Google API key and callback is only required when you want to use webhooks
 - `bugForm` and `suggestionForm` are only required when you want to log bugs and suggestions and are google forms.
 
-## 6. Run Bot
+## 6. Compile Code & Running BulletBot
 
 ### 6.1. Compile TypeScript Code
 
-Before running the bot you first need to compile the TypeScript code into js code. To do this open a new terminal and move into the `BulletBot` directory. Then do `tsc` and just let it run. This will start the compiler in watch mode, which means it will automatically compile changes in the TypeScript code.
+Before running BulletBot, you first need to compile the TypeScript code into JS code. To do this, open a new terminal and move into the `BulletBot` directory. Then execute `tsc` and let it run. This will start the compiler in watch mode, which means it will automatically compile changes in the TypeScript code.
 
 ### 6.2. Running BulletBot
 
-Now after all this setup you can finally run BulletBot by doing `node out/index.js` in the `BulletBot` directory. You should see your bot getting only and having a `I'm ready!` presence. The logs should look similar to this:
+After all the code has compiled into JS, you can now run BulletBot by executing `node out/index.js` in the `BulletBot` directory. You'll see information printed to the screen, displaying information on BulletBot's startup. The logs should look similar to this:
 
 ```
-systemd[1]: Started A service to start BulletBot after a crash or system reboot.
-node[16415]: [24/10/2019 00:04:32.630] [LOG]    [catcher.js:null:21]      catcher listening to port 8000
-node[16415]: [24/10/2019 00:04:32.632] [INFO]   [commands.js:null:52]     loading 4 commands in /home/bulletbot/out/commands/
-node[16415]: [24/10/2019 00:04:32.633] [INFO]   [commands.js:null:55]     1: help.js loaded!
-node[16415]: [24/10/2019 00:04:32.634] [INFO]   [commands.js:null:55]     2: info.js loaded!
-node[16415]: [24/10/2019 00:04:32.635] [INFO]   [commands.js:null:55]     3: ping.js loaded!
-node[16415]: [24/10/2019 00:04:32.635] [INFO]   [commands.js:null:55]     4: status.js loaded!
-node[16415]: [24/10/2019 00:04:32.636] [INFO]   [filters.js:null:54]      loading 1 filters in /home/bulletbot/out/filters/
-node[16415]: [24/10/2019 00:04:32.637] [INFO]   [filters.js:null:57]      1: kappa.js loaded!
-node[16415]: [24/10/2019 00:04:32.638] [INFO]   [commands.js:null:52]     loading 2 commands in /home/bulletbot/out/commands/Fun/
-node[16415]: [24/10/2019 00:04:32.639] [INFO]   [commands.js:null:55]     1: abc.js loaded!
-node[16415]: [24/10/2019 00:04:32.640] [INFO]   [commands.js:null:55]     2: animal.js loaded!
-node[16415]: [24/10/2019 00:04:32.640] [INFO]   [commands.js:null:52]     loading 9 commands in /home/bulletbot/out/commands/Management/
-node[16415]: [24/10/2019 00:04:32.641] [INFO]   [commands.js:null:55]     1: admin.js loaded!
-node[16415]: [24/10/2019 00:04:32.642] [INFO]   [commands.js:null:55]     2: commands.js loaded!
-node[16415]: [24/10/2019 00:04:32.643] [INFO]   [commands.js:null:55]     3: filters.js loaded!
-node[16415]: [24/10/2019 00:04:32.643] [INFO]   [commands.js:null:55]     4: immune.js loaded!
-node[16415]: [24/10/2019 00:04:32.644] [INFO]   [commands.js:null:55]     5: log.js loaded!
-node[16415]: [24/10/2019 00:04:32.645] [INFO]   [commands.js:null:55]     6: megalog.js loaded!
-node[16415]: [24/10/2019 00:04:32.646] [INFO]   [commands.js:null:55]     7: mod.js loaded!
-node[16415]: [24/10/2019 00:04:32.646] [INFO]   [commands.js:null:55]     8: prefix.js loaded!
-node[16415]: [24/10/2019 00:04:32.652] [INFO]   [commands.js:null:55]     9: youtube.js loaded!
-node[16415]: [24/10/2019 00:04:32.652] [INFO]   [commands.js:null:52]     loading 7 commands in /home/bulletbot/out/commands/Misc/
-node[16415]: [24/10/2019 00:04:32.656] [INFO]   [commands.js:null:55]     1: botsuggest.js loaded!
-node[16415]: [24/10/2019 00:04:32.657] [INFO]   [commands.js:null:55]     2: bug.js loaded!
-node[16415]: [24/10/2019 00:04:32.659] [INFO]   [commands.js:null:55]     3: channelinfo.js loaded!
-node[16415]: [24/10/2019 00:04:32.660] [INFO]   [commands.js:null:55]     4: lmgtfy.js loaded!
-node[16415]: [24/10/2019 00:04:32.661] [INFO]   [commands.js:null:55]     5: roleinfo.js loaded!
-node[16415]: [24/10/2019 00:04:32.662] [INFO]   [commands.js:null:55]     6: serverinfo.js loaded!
-node[16415]: [24/10/2019 00:04:32.663] [INFO]   [commands.js:null:55]     7: whois.js loaded!
-node[16415]: [24/10/2019 00:04:32.663] [INFO]   [commands.js:null:52]     loading 18 commands in /home/bulletbot/out/commands/Moderation/
-node[16415]: [24/10/2019 00:04:32.664] [INFO]   [commands.js:null:55]     1: ban.js loaded!
-node[16415]: [24/10/2019 00:04:32.665] [INFO]   [commands.js:null:55]     2: bans.js loaded!
-node[16415]: [24/10/2019 00:04:32.666] [INFO]   [commands.js:null:55]     3: case.js loaded!
-node[16415]: [24/10/2019 00:04:32.667] [INFO]   [commands.js:null:55]     4: casedelete.js loaded!
-node[16415]: [24/10/2019 00:04:32.668] [INFO]   [commands.js:null:55]     5: kick.js loaded!
-node[16415]: [24/10/2019 00:04:32.669] [INFO]   [commands.js:null:55]     6: lock.js loaded!
-node[16415]: [24/10/2019 00:04:32.670] [INFO]   [commands.js:null:55]     7: locks.js loaded!
-node[16415]: [24/10/2019 00:04:32.670] [INFO]   [commands.js:null:55]     8: mute.js loaded!
-node[16415]: [24/10/2019 00:04:32.671] [INFO]   [commands.js:null:55]     9: mutes.js loaded!
-node[16415]: [24/10/2019 00:04:32.672] [INFO]   [commands.js:null:55]     10: purge.js loaded!
-node[16415]: [24/10/2019 00:04:32.673] [INFO]   [commands.js:null:55]     11: reason.js loaded!
-node[16415]: [24/10/2019 00:04:32.673] [INFO]   [commands.js:null:55]     12: say.js loaded!
-node[16415]: [24/10/2019 00:04:32.674] [INFO]   [commands.js:null:55]     13: softban.js loaded!
-node[16415]: [24/10/2019 00:04:32.675] [INFO]   [commands.js:null:55]     14: unban.js loaded!
-node[16415]: [24/10/2019 00:04:32.676] [INFO]   [commands.js:null:55]     15: unlock.js loaded!
-node[16415]: [24/10/2019 00:04:32.676] [INFO]   [commands.js:null:55]     16: unmute.js loaded!
-node[16415]: [24/10/2019 00:04:32.677] [INFO]   [commands.js:null:55]     17: warn.js loaded!
-node[16415]: [24/10/2019 00:04:32.678] [INFO]   [commands.js:null:55]     18: warnings.js loaded!
-node[16415]: [24/10/2019 00:04:32.695] [LOG]    [mStats.js:null:30]       connected to /mStats database
-node[16415]: [24/10/2019 00:04:32.719] [LOG]    [database.js:null:28]     connected to /main database
-node[16415]: [24/10/2019 00:04:32.724] [INFO]   [database.js:null:50]     cleaning database every 600000ms
-node[16415]: [24/10/2019 00:04:32.725] [LOG]    [database.js:null:58]     connected to /settings database
-node[16415]: [24/10/2019 00:04:32.727] [INFO]   [database.js:null:66]     updating global cache every 10000ms
-node[16415]: [24/10/2019 00:04:32.732] [LOG]    [logger.js:null:29]       logger connected to /main database
-node[16415]: [24/10/2019 00:04:32.734] [LOG]    [youtube.js:null:156]     connected to /webhooks database
-node[16415]: [24/10/2019 00:04:32.735] [LOG]    [pActions.js:null:28]     pActions connected to /main database
-node[16415]: [24/10/2019 00:04:32.736] [LOG]    [caseLogger.js:null:26]    caseLogger connected to /main database
-node[16415]: [24/10/2019 00:04:32.739] [INFO]   [mStats.js:init:79]       Resolved 0 days in hourly collection.
-node[16415]: [24/10/2019 00:04:32.751] [INFO]   [mStats.js:init:99]       Using existing hour document
-node[16415]: [24/10/2019 00:04:34.990] [INFO]   [index.js:null:119]       Adding 0 guilds and removing 0 guilds
-node[16415]: [24/10/2019 00:04:34.991] [LOG]    [index.js:null:127]       I'm ready!
+[24/10/2019 01:16:15.109] [INFO]   [commands.js:null:52]     loading 4 commands in /home/bulletbot/out/commands/
+[24/10/2019 01:16:15.111] [INFO]   [commands.js:null:55]     1: help.js loaded!
+[24/10/2019 01:16:15.113] [INFO]   [commands.js:null:55]     2: info.js loaded!
+[24/10/2019 01:16:15.115] [INFO]   [commands.js:null:55]     3: ping.js loaded!
+[24/10/2019 01:16:15.116] [INFO]   [commands.js:null:55]     4: status.js loaded!
+[24/10/2019 01:16:15.117] [INFO]   [filters.js:null:54]      loading 1 filters in /home/bulletbot/out/filters/
+[24/10/2019 01:16:15.118] [INFO]   [filters.js:null:57]      1: kappa.js loaded!
+[24/10/2019 01:16:15.119] [INFO]   [commands.js:null:52]     loading 2 commands in /home/bulletbot/out/commands/Fun/
+[24/10/2019 01:16:15.122] [INFO]   [commands.js:null:55]     1: abc.js loaded!
+[24/10/2019 01:16:15.125] [INFO]   [commands.js:null:55]     2: animal.js loaded!
+[24/10/2019 01:16:15.126] [INFO]   [commands.js:null:52]     loading 9 commands in /home/bulletbot/out/commands/Management/
+[24/10/2019 01:16:15.127] [INFO]   [commands.js:null:55]     1: admin.js loaded!
+[24/10/2019 01:16:15.128] [INFO]   [commands.js:null:55]     2: commands.js loaded!
+[24/10/2019 01:16:15.130] [INFO]   [commands.js:null:55]     3: filters.js loaded!
+[24/10/2019 01:16:15.131] [INFO]   [commands.js:null:55]     4: immune.js loaded!
+[24/10/2019 01:16:15.132] [INFO]   [commands.js:null:55]     5: log.js loaded!
+[24/10/2019 01:16:15.133] [INFO]   [commands.js:null:55]     6: megalog.js loaded!
+[24/10/2019 01:16:15.135] [INFO]   [commands.js:null:55]     7: mod.js loaded!
+[24/10/2019 01:16:15.136] [INFO]   [commands.js:null:55]     8: prefix.js loaded!
+[24/10/2019 01:16:15.144] [INFO]   [commands.js:null:55]     9: youtube.js loaded!
+[24/10/2019 01:16:15.144] [INFO]   [commands.js:null:52]     loading 7 commands in /home/bulletbot/out/commands/Misc/
+[24/10/2019 01:16:15.146] [INFO]   [commands.js:null:55]     1: botsuggest.js loaded!
+[24/10/2019 01:16:15.147] [INFO]   [commands.js:null:55]     2: bug.js loaded!
+[24/10/2019 01:16:15.148] [INFO]   [commands.js:null:55]     3: channelinfo.js loaded!
+[24/10/2019 01:16:15.153] [INFO]   [commands.js:null:55]     4: lmgtfy.js loaded!
+[24/10/2019 01:16:15.154] [INFO]   [commands.js:null:55]     5: roleinfo.js loaded!
+[24/10/2019 01:16:15.155] [INFO]   [commands.js:null:55]     6: serverinfo.js loaded!
+[24/10/2019 01:16:15.156] [INFO]   [commands.js:null:55]     7: whois.js loaded!
+[24/10/2019 01:16:15.157] [INFO]   [commands.js:null:52]     loading 18 commands in /home/bulletbot/out/commands/Moderation/
+[24/10/2019 01:16:15.158] [INFO]   [commands.js:null:55]     1: ban.js loaded!
+[24/10/2019 01:16:15.159] [INFO]   [commands.js:null:55]     2: bans.js loaded!
+[24/10/2019 01:16:15.160] [INFO]   [commands.js:null:55]     3: case.js loaded!
+[24/10/2019 01:16:15.162] [INFO]   [commands.js:null:55]     4: casedelete.js loaded!
+[24/10/2019 01:16:15.163] [INFO]   [commands.js:null:55]     5: kick.js loaded!
+[24/10/2019 01:16:15.166] [INFO]   [commands.js:null:55]     6: lock.js loaded!
+[24/10/2019 01:16:15.169] [INFO]   [commands.js:null:55]     7: locks.js loaded!
+[24/10/2019 01:16:15.171] [INFO]   [commands.js:null:55]     8: mute.js loaded!
+[24/10/2019 01:16:15.172] [INFO]   [commands.js:null:55]     9: mutes.js loaded!
+[24/10/2019 01:16:15.173] [INFO]   [commands.js:null:55]     10: purge.js loaded!
+[24/10/2019 01:16:15.174] [INFO]   [commands.js:null:55]     11: reason.js loaded!
+[24/10/2019 01:16:15.176] [INFO]   [commands.js:null:55]     12: say.js loaded!
+[24/10/2019 01:16:15.177] [INFO]   [commands.js:null:55]     13: softban.js loaded!
+[24/10/2019 01:16:15.179] [INFO]   [commands.js:null:55]     14: unban.js loaded!
+[24/10/2019 01:16:15.180] [INFO]   [commands.js:null:55]     15: unlock.js loaded!
+[24/10/2019 01:16:15.181] [INFO]   [commands.js:null:55]     16: unmute.js loaded!
+[24/10/2019 01:16:15.185] [INFO]   [commands.js:null:55]     17: warn.js loaded!
+[24/10/2019 01:16:15.186] [INFO]   [commands.js:null:55]     18: warnings.js loaded!
+[24/10/2019 01:16:15.203] [LOG]    [database.js:null:28]     connected to /main database
+[24/10/2019 01:16:15.219] [INFO]   [database.js:null:50]     cleaning database every 600000ms
+[24/10/2019 01:16:15.220] [LOG]    [mStats.js:null:30]       connected to /mStats database
+[24/10/2019 01:16:15.235] [LOG]    [logger.js:null:29]       logger connected to /main database
+[24/10/2019 01:16:15.236] [LOG]    [database.js:null:58]     connected to /settings database
+[24/10/2019 01:16:15.237] [INFO]   [database.js:null:66]     updating global cache every 10000ms
+[24/10/2019 01:16:15.243] [LOG]    [youtube.js:null:156]     connected to /webhooks database
+[24/10/2019 01:16:15.244] [LOG]    [pActions.js:null:28]     pActions connected to /main database
+[24/10/2019 01:16:15.245] [LOG]    [caseLogger.js:null:26]    caseLogger connected to /main database
+[24/10/2019 01:16:15.248] [INFO]   [mStats.js:init:79]       Resolved 0 days in hourly collection.
+[24/10/2019 01:16:15.259] [INFO]   [mStats.js:init:99]       Using existing hour document
+[24/10/2019 01:16:17.542] [INFO]   [index.js:null:119]       Adding 0 guilds and removing 0 guilds
+[24/10/2019 01:16:17.543] [LOG]    [index.js:null:127]       I'm ready!
 ```
 
-If it doesn't work check if you did everything correctly or ask in the discord server for help. If it did work the congratulations you just set up your dev environment for BulletBot. Now you can code your ideas away.
+If it doesn't work, check if you did everything correctly or ask in the BulletBot Discord server for help. If it did work, congratulations, you just set up your dev environment for BulletBot. Now you can code your ideas away.
 
 ## Build docs
 
@@ -257,16 +255,5 @@ typedoc --out ..\docs\ .\src\ --tsconfig .\tsconfig.json --mode file --name Bull
 
 Note:
 
-- You will have to have TypeDoc installed (look in 2)
-- You will need to rebuild the documentation every time you want to update it to the new source
-
-
-# -------------------------------------------------------------
-
-
-
-## Execution/Compilation:
-
-Enter the folder containing the git repository.
-First we must run ```npm i``` to install the required packages for the bot to function. After this has completed install the typescript compiler globally: ```npm i -g typescript```
-Running `tsc` will attempt to compile the typescript code immediately after execution and every single time a file is changed whilst it is ‘watch[ing]’ the directory. To disable this you must set `watch: true` to false in [`tsconfig.json`](../blob/master/tsconfig.json)—the file which dictates how the compiler functions.  To then run the bot you can simply run ```node``` in the project’s root directory. Ensure you have filled out all necessary information including bot keys and access to an *online* database or the bot will not start. I personally recommend `nodemon` which will chain the typescript auto compilation (changes to typescript files —> changes in JavaScript output) and nodemon’s (JavaScript change —> restart and execute the new code) to provide a direct link between typescript editing and bot actions. However this wholly depends on your workflow.
+* You will have to have TypeDoc installed (look in 2)
+* You will need to rebuild the documentation every time you want to update it to the new source
