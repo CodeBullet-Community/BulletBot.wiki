@@ -47,3 +47,7 @@ Unlike in other bots, where creating a webhook just creates a discord webhook, B
 ### YouTube Webhooks
 
 For YouTube webhooks, the bot uses the PubSubHubbub protocol and the [hub](https://pubsubhubbub.appspot.com/subscribe) provided by Google. It only subscribes to every channel once, so if different servers have webhooks for the same channel the bot will only subscribe the first time.
+
+## Command Cache
+
+Some commands require the user to reply with more information (`?!abc` as an example). To do this BulletBot uses something called command caches. This allows a command to temporarily store data the user previously provided and also makes the bot send the reply message which doesn't have the prefix with the command to the specific command. For this to also work in DMs the cache only stores the channel and the user ID, not the server ID. Then each time the bot receives a message it checks if there is a command cache for that user and channel. If there is one it will call the command as it normally would but also passes the command cache as a parameter. What the command does with that depends on the command. To check how the command cache document is build up check out the [database documentation](../blob/master/docs/database/main.md#commandcaches-collection-document).
