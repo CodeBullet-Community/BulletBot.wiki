@@ -1,6 +1,6 @@
-# BulletBot Development Setup
+# BulletBot Development Setup **(re-word)**
 
-This guide will help you set up BulletBot manually on a Linux based distribution so you can code and test new features. It will also of course show you how to compile the bot which, if you want to have a dev release, can be helpful.
+This guide will help you manually set up BulletBot on a Linux based distribution, so you can code and test new features. It will of course also show you how to compile the bot which, if you want to have a dev release, can be helpful.
 
 # Gettings Started
 
@@ -26,26 +26,9 @@ Now that you have Node.js you will also have to install TypeScript to be able to
 
 After everything is installed it's time to start putting in the files.
 
-### 3.1. Folder Structure **(remove???)**
+### 3.1. Cloning The Repo **(re-work/re-word)**
 
-A recommended folder structure in your project folder would be the following:
-
-`.` = "Current directory"
-
-```
-.
-├── bulletbot
-│   ├── docs
-│   ├── out
-... ...
-```
-
-Note: The rest of this guide will assume you have this folder structure.
-
-### 3.2. Cloning The Repo **(re-work/re-word)**
-
-Clone the repo into the BulletBot directory by moving the working directory to the base and executing
-
+Clone the BulletBot repo into your home directory (`cd ~/`), by executing
 ```
 git clone https://github.com/Jet132/BulletBot.git
 ```
@@ -56,21 +39,15 @@ for the master branch or
 git clone -b dev --single-branch https://github.com/Jet132/BulletBot.git
 ```
 
-for the dev branch. This will create the BulletBot folder with the selected branch in it.
+for the dev branch.
 
 ## 4. Setting Up The MongoDB Cluster
 
 In this guide, the cluster is set up without any authentication or replication. It is highly recommended to use authentication, for people who are running BulletBot on a public discord server and/or outside of the development environment.
 
-### 4.1. Starting The Cluster **(re-work/re-word)**
+### 4.1. Starting The Cluster
 
-Create the `database` directory and start the MongoDB cluster using
-
-```
-mongod --port [port] --dbpath [absolute path to database dir]` (default port 27017)
-```
-
-If it can't find the command you will have to manually add it to PATH. The cluster is ready when it prints out `[initandlisten] waiting for connections` (might not be the last line it prints out). Don't kill the process as this would kill the cluster.
+First, you'll need to start the cluster by enabling and starting `mongod.service` by executing `sudo systemctl enable mongod.service && sudo systemctl start mongod.service`
 
 ### 4.2. Inserting Settings Document **(re-work/re-word)**
 
@@ -113,7 +90,7 @@ BulletBot needs a settings document in the database to work. The difference betw
 
 ## 5. Add Bot Config **(re-work/re-word)**
 
-Additionally to the settings document the bot has, as mentioned above, a `bot-config.json`. Put the following template into `BulletBot/out/bot-config.json`:
+Additionally to the settings document the bot has, as mentioned above, a `bot-config.json`. Put the following template into `BulletBot/out/bot-config.json` (if the code is already compiled) or `BulletBot/src/bot-config.json` (if the code has not already been compiled):
 
 ```json
 {
@@ -167,7 +144,8 @@ Additionally to the settings document the bot has, as mentioned above, a `bot-co
 
 Note:
 
-- The Google API key and callback is only required when you want to use webhooks
+- The Google API key is only required to if you want to use commands that require Google services
+- The callback is only required when you want to use webhooks
 - `bugForm` and `suggestionForm` are only required when you want to log bugs and suggestions and are google forms.
 
 ## 6. Compile Code & Running BulletBot
@@ -181,17 +159,17 @@ Before running BulletBot, you first need to compile the TypeScript code into JS 
 After all the code has compiled into JS, you can now run BulletBot by executing `node out/index.js` in the `BulletBot` directory. You'll see information printed to the screen, displaying information on BulletBot's startup. The logs should look similar to this:
 
 ```
-[24/10/2019 01:16:15.109] [INFO]   [commands.js:null:52]     loading 4 commands in /home/bulletbot/out/commands/
+[24/10/2019 01:16:15.109] [INFO]   [commands.js:null:52]     loading 4 commands in out/commands/
 [24/10/2019 01:16:15.111] [INFO]   [commands.js:null:55]     1: help.js loaded!
 [24/10/2019 01:16:15.113] [INFO]   [commands.js:null:55]     2: info.js loaded!
 [24/10/2019 01:16:15.115] [INFO]   [commands.js:null:55]     3: ping.js loaded!
 [24/10/2019 01:16:15.116] [INFO]   [commands.js:null:55]     4: status.js loaded!
-[24/10/2019 01:16:15.117] [INFO]   [filters.js:null:54]      loading 1 filters in /home/bulletbot/out/filters/
+[24/10/2019 01:16:15.117] [INFO]   [filters.js:null:54]      loading 1 filters in out/filters/
 [24/10/2019 01:16:15.118] [INFO]   [filters.js:null:57]      1: kappa.js loaded!
-[24/10/2019 01:16:15.119] [INFO]   [commands.js:null:52]     loading 2 commands in /home/bulletbot/out/commands/Fun/
+[24/10/2019 01:16:15.119] [INFO]   [commands.js:null:52]     loading 2 commands in out/commands/Fun/
 [24/10/2019 01:16:15.122] [INFO]   [commands.js:null:55]     1: abc.js loaded!
 [24/10/2019 01:16:15.125] [INFO]   [commands.js:null:55]     2: animal.js loaded!
-[24/10/2019 01:16:15.126] [INFO]   [commands.js:null:52]     loading 9 commands in /home/bulletbot/out/commands/Management/
+[24/10/2019 01:16:15.126] [INFO]   [commands.js:null:52]     loading 9 commands in out/commands/Management/
 [24/10/2019 01:16:15.127] [INFO]   [commands.js:null:55]     1: admin.js loaded!
 [24/10/2019 01:16:15.128] [INFO]   [commands.js:null:55]     2: commands.js loaded!
 [24/10/2019 01:16:15.130] [INFO]   [commands.js:null:55]     3: filters.js loaded!
@@ -201,7 +179,7 @@ After all the code has compiled into JS, you can now run BulletBot by executing 
 [24/10/2019 01:16:15.135] [INFO]   [commands.js:null:55]     7: mod.js loaded!
 [24/10/2019 01:16:15.136] [INFO]   [commands.js:null:55]     8: prefix.js loaded!
 [24/10/2019 01:16:15.144] [INFO]   [commands.js:null:55]     9: youtube.js loaded!
-[24/10/2019 01:16:15.144] [INFO]   [commands.js:null:52]     loading 7 commands in /home/bulletbot/out/commands/Misc/
+[24/10/2019 01:16:15.144] [INFO]   [commands.js:null:52]     loading 7 commands in out/commands/Misc/
 [24/10/2019 01:16:15.146] [INFO]   [commands.js:null:55]     1: botsuggest.js loaded!
 [24/10/2019 01:16:15.147] [INFO]   [commands.js:null:55]     2: bug.js loaded!
 [24/10/2019 01:16:15.148] [INFO]   [commands.js:null:55]     3: channelinfo.js loaded!
@@ -209,7 +187,7 @@ After all the code has compiled into JS, you can now run BulletBot by executing 
 [24/10/2019 01:16:15.154] [INFO]   [commands.js:null:55]     5: roleinfo.js loaded!
 [24/10/2019 01:16:15.155] [INFO]   [commands.js:null:55]     6: serverinfo.js loaded!
 [24/10/2019 01:16:15.156] [INFO]   [commands.js:null:55]     7: whois.js loaded!
-[24/10/2019 01:16:15.157] [INFO]   [commands.js:null:52]     loading 18 commands in /home/bulletbot/out/commands/Moderation/
+[24/10/2019 01:16:15.157] [INFO]   [commands.js:null:52]     loading 18 commands in out/commands/Moderation/
 [24/10/2019 01:16:15.158] [INFO]   [commands.js:null:55]     1: ban.js loaded!
 [24/10/2019 01:16:15.159] [INFO]   [commands.js:null:55]     2: bans.js loaded!
 [24/10/2019 01:16:15.160] [INFO]   [commands.js:null:55]     3: case.js loaded!
