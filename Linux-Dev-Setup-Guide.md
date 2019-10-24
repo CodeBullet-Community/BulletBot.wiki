@@ -1,6 +1,6 @@
-# BulletBot Development Setup **(re-word)**
+# BulletBot Development Setup
 
-This guide will help you manually set up BulletBot on a Linux based distribution, so you can code and test new features. It will of course also show you how to compile the bot which, if you want to have a dev release, can be helpful.
+This guide will help you manually set up BulletBot on a Linux based distribution, so you can code and test new features for BulletBot. It will also show you how to compile the code which, if you want to have a dev release, can be helpful. Once you have set up your dev environment, you will then be able to start coding.
 
 # Gettings Started
 
@@ -12,46 +12,47 @@ First, you will have to install the required software to compile and run the bot
   * Source code or a pre-built installer: https://nodejs.org/en/download/ (newest version, MSI, x64)
   * Download and install via a package manager: https://nodejs.org/en/download/package-manager/
 * Two options to download and install MongoDB:
-  * Download from install center: https://www.mongodb.com/download-center/community/ (newest version, MSI, x64) (installing MongoDB Compass recommended)
+  * Download from install center: https://www.mongodb.com/download-center/community/ (newest version, MSI, x64) 
   * Download and install guide: https://docs.mongodb.com/manual/administration/install-on-linux/
+
+It is recommended to install [MongoDB Compass](https://docs.mongodb.com/compass/master/install/) alongside MongoDB, as it can make connecting to the database easier.
 
 ## 2. Install Node.js Global Packages
 
-Now that you have Node.js you will also have to install TypeScript to be able to compile `.ts` files to `.js` files. Additionally, if you want you can download TypeDoc to build the source documentation. Open a terminal and type following commands:
+Now that you have Node.js installed, you will also have to install TypeScript to be able to compile `.ts` files to `.js` files. Additionally, if you want you can download TypeDoc to build the source documentation. Open a terminal and execute the following commands to:
 
-* Install [TypeScript](https://www.npmjs.com/package/typescript): `npm install -g typescript`
-* Install [TypeDoc](https://www.npmjs.com/package/typedoc) (optional): `npm install -g typedoc`
+* install [TypeScript](https://www.npmjs.com/package/typescript): `npm install -g typescript`
+* install [TypeDoc](https://www.npmjs.com/package/typedoc) (optional): `npm install -g typedoc`
 
-## 3. Setup Project Directory
+## 3. Cloning The BulletBot Repository
 
-After everything is installed it's time to start putting in the files.
+Clone the BulletBot repo into your home directory by executing
 
-### 3.1. Cloning The Repo **(re-work/re-word)**
-
-Clone the BulletBot repo into your home directory (`cd ~/`), by executing
 ```
 git clone https://github.com/Jet132/BulletBot.git
 ```
 
-for the master branch or
+If you rather clone a specific branch in the repository, execute
 
 ```
-git clone -b dev --single-branch https://github.com/Jet132/BulletBot.git
+git clone -b [branch name] --single-branch https://github.com/Jet132/BulletBot.git
 ```
 
-for the dev branch.
+replacing `[branch name]` with the name of the branch you want to clone.
 
 ## 4. Setting Up The MongoDB Cluster
 
-In this guide, the cluster is set up without any authentication or replication. It is highly recommended to use authentication, for people who are running BulletBot on a public discord server and/or outside of the development environment.
+In this guide, the cluster is set up without any authentication or replication. For people who are running BulletBot on a public discord server and/or outside of the development environment, it is highly recommended to add authentication.
 
-### 4.1. Starting And Enabling The Cluster/MongoDB Service
+### 4.1. Starting And Enabling The Cluster
 
-First, you'll need to start the cluster by enabling and starting `mongod.service` by executing `sudo systemctl enable mongod.service && sudo systemctl start mongod.service`
+First, you'll need to start the cluster by enabling and starting `mongod.service` by executing `sudo systemctl enable mongod.service && sudo systemctl start mongod.service`.
 
-### 4.2. Inserting Settings Document **(re-work/re-word)**
+### 4.2. Inserting Settings Document
 
-BulletBot needs a settings document in the database to work. The difference between the `bot-config.json` and this document is that the settings in here can be changed while it's running and doesn't require a restart.
+BulletBot needs a settings document placed in the database to work. Before adding the document, make sure to add your Discord user ID to the `botMasters` field. (Some commands that might provide sensitive information, can only be used by people who are "BulletBot's Master")
+
+Note: The difference between the `bot-config.json` and this document, is that the settings in here can be changed while BulletBot is running and doesn't require a restart.
 
 1. Open mongo shell: `mongo --port [port]` (default port 27017)
 2. Switch to the `settings` collection: `use settings`
@@ -88,9 +89,9 @@ BulletBot needs a settings document in the database to work. The difference betw
     }
     ```
 
-## 5. Add Bot Config **(re-work/re-word)**
+## 5. Adding Bot Config File
 
-Additionally to the settings document the bot has, as mentioned above, a `bot-config.json`. Put the following template into `BulletBot/out/bot-config.json` (if the code is already compiled) or `BulletBot/src/bot-config.json` (if the code has not already been compiled):
+In addition to the settings document, as mentioned above, a `bot-config.json` file needs to be created. Put the following template into `BulletBot/out/bot-config.json` (if the code is already compiled) or `BulletBot/src/bot-config.json` (if the code has not been compiled):
 
 ```json
 {
@@ -142,9 +143,11 @@ Additionally to the settings document the bot has, as mentioned above, a `bot-co
 }
 ```
 
+If you haven't already [created a discord bot](https://github.com/Jet132/BulletBot/wiki/Creating-A-Discord-Bot-And-Inviting-It-To-Your-Server#creating-a-discord-application--bot) or [invited it to your discord server](https://github.com/Jet132/BulletBot/wiki/Creating-A-Discord-Bot-And-Inviting-It-To-Your-Server#inviting-the-bot-to-your-discord-server), you'll need to do that before creating `bot-config.json`.
+
 Note:
 
-- The Google API key is only required to if you want to use commands that require Google services
+- The Google API key is only required if you want to use commands that require access to Google services
 - The callback is only required when you want to use webhooks
 - `bugForm` and `suggestionForm` are only required when you want to log bugs and suggestions and are google forms.
 
@@ -152,11 +155,11 @@ Note:
 
 ### 6.1. Compile TypeScript Code
 
-Before running BulletBot, you first need to compile the TypeScript code into JS code. To do this, open a new terminal and move into the `BulletBot` directory. Then execute `tsc` and let it run. This will start the compiler in watch mode, which means it will automatically compile changes in the TypeScript code.
+Before running BulletBot, you first need to compile the TypeScript code into JavaScript code. To do this, execute `tsc` in the `BulletBot` directory. This will start the compiler in watch mode, which means it will automatically compile changes in the TypeScript code.
 
 ### 6.2. Running BulletBot
 
-After all the code has compiled into JS, you can now run BulletBot by executing `node out/index.js` in the `BulletBot` directory. You'll see information printed to the screen, displaying information on BulletBot's startup. The logs should look similar to this:
+After all the code has compiled into JavaScript, you can now run BulletBot in your current session by executing `node out/index.js` in the `BulletBot` directory. You'll see information printed to the screen, displaying logs on BulletBot's startup. The logs should look similar to this:
 
 ```
 [24/10/2019 01:16:15.109] [INFO]   [commands.js:null:52]     loading 4 commands in out/commands/
@@ -221,9 +224,9 @@ After all the code has compiled into JS, you can now run BulletBot by executing 
 [24/10/2019 01:16:17.543] [LOG]    [index.js:null:127]       I'm ready!
 ```
 
-If it doesn't work, check if you did everything correctly or ask in the BulletBot Discord server for help. If it did work, congratulations, you just set up your dev environment for BulletBot. Now you can code your ideas away.
+If it doesn't work, check if you did everything correctly or ask in the BulletBot Discord server for help. If it did work, congratulations, you just set up your BulletBot dev environment. Now you can code and test your ideas.
 
-## Build docs
+## Build Docs
 
 If you want to build the documentation with TypeDoc run the following command in the `BulletBot` directory.
 
@@ -233,5 +236,5 @@ typedoc --out ..\docs\ .\src\ --tsconfig .\tsconfig.json --mode file --name Bull
 
 Note:
 
-* You will have to have TypeDoc installed (look in 2)
+* You will have to have TypeDoc installed (refer to step 2)
 * You will need to rebuild the documentation every time you want to update it to the new source
