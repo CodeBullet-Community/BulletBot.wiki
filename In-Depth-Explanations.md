@@ -1,4 +1,4 @@
-On this page, we'll be touching on some things that might have already been explained either in the README or on the other wiki pages. But we will also be going into much greater depths on how different parts of BulletBot work. This page is ideally directed toward who either wants to get a better understanding of how BulletBot works and how it was put together and those who most likely might want to make their changes to BulletBot.
+On this page, we'll be touching on some things that might have already been explained either in the README or on the other wiki pages. But we will also be going into much greater depths on how different parts of BulletBot work. 
 
 ### NOTE: This wiki page is not 100% completely done. So expect changes to this page in the future. 
 
@@ -10,7 +10,7 @@ When running BulletBot, no matter the method or mode it is ran in, the master in
 
 ### Run BulletBot in the background
 
-The first method involves executing `<command>`
+The first method involves executing `command`
 
 ### Run BulletBot in the background with auto-restart on system reboot
 
