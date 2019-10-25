@@ -1,18 +1,18 @@
-Here, we'll be touching on some things that might have already been explained either in the README or on the other pages on the wiki. But we will also be going into much greater depth in how different things in the bot work. This page is ideally directed toward who either wants to get a better understanding of how BulletBot works and how it was put together and those who most likely might want to make their changes to BulletBot.
+On this page, we'll be touching on some things that might have already been explained either in the README or on the other wiki pages. But we will also be going into much greater depths on how different parts of BulletBot work. This page is ideally directed toward who either wants to get a better understanding of how BulletBot works and how it was put together and those who most likely might want to make their changes to BulletBot.
 
-NOTE: This is not 100% complete. There might be things added to this as time goes on. 
+### NOTE: This wiki page is not 100% completely done. So expect changes to this page in the future. 
 
 # Master Installer and Sub-Installers
 
-## How does BulletBot run
+## Running BulletBot
 
-BulletBot has two main methods of running.
+When running BulletBot, no matter the method or mode it is ran in, the master install will start `bulletbot.service` BulletBot has two main methods of running:
 
-### Method 1
+### Run BulletBot in the background
 
 The first method involves executing `<command>`
 
-### Method 2
+### Run BulletBot in the background with auto-restart on system reboot
 
 Method 2
 
