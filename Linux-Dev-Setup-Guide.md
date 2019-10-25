@@ -22,18 +22,35 @@ Now that you have Node.js installed, you will also have to install TypeScript to
 * install [TypeScript](https://www.npmjs.com/package/typescript): `npm install -g typescript`
 * install [TypeDoc](https://www.npmjs.com/package/typedoc) (optional): `npm install -g typedoc`
 
-## 3. Cloning The BulletBot Repository
+## 3. Setting Up Project Directory
 
-Clone the BulletBot repo into your home directory by executing
+After everything is installed, it's time to start adding the necessary files and folders.
+
+### 3.1. Folder Structure
+
+A recommended folder structure in your project folder would be the following:
 
 ```
-git clone https://github.com/Jet132/BulletBot.git
+.
+├── database (location of MongoDB cluster)
+├── BulletBot (repo location)
+└── docs (location of docs build by TypeDoc)
+```
+
+Note: The rest of this guide will assume you have this folder structure.
+
+### 3.2. Cloning The Repo
+
+Clone the repo into the BulletBot directory by executing
+
+```
+git clone https://github.com/CodeBullet-Community/BulletBot.git
 ```
 
 If you rather clone a specific branch in the repository, execute
 
 ```
-git clone -b [branch name] --single-branch https://github.com/Jet132/BulletBot.git
+git clone -b [branch name] --single-branch https://github.com/CodeBullet-Community/BulletBot.git
 ```
 
 replacing `[branch name]` with the name of the branch you want to clone.
@@ -42,9 +59,17 @@ replacing `[branch name]` with the name of the branch you want to clone.
 
 In this guide, the cluster is set up without any authentication or replication. For people who are running BulletBot on a public discord server and/or outside of the development environment, it is highly recommended to add authentication.
 
-### 4.1. Starting And Enabling The Cluster
+### 4.1. Starting The Cluster
 
-First, you'll need to start the cluster by enabling and starting `mongod.service` by executing `sudo systemctl enable mongod.service && sudo systemctl start mongod.service`.
+Create the database directory and start the MongoDB cluster using
+
+```
+mongod --port [port] --dbpath [absolute path to database dir]
+```
+
+* Default port 27017
+
+If it can't find the command, you will have to manually add it to PATH. The cluster is ready when it prints out `[initandlisten]` waiting for connections (might not be the last line it prints out). Don't kill the process as this would kill the cluster.
 
 ### 4.2. Inserting Settings Document
 
@@ -153,7 +178,7 @@ Note:
 
 ### 6.1. Compile TypeScript Code
 
-Before running BulletBot, you first need to compile the TypeScript code into JavaScript code. To do this, execute `tsc` in the `BulletBot` directory. This will start the compiler in watch mode, which means it will automatically compile changes in the TypeScript code.
+Before running BulletBot, you first need to compile the TypeScript code into JavaScript code. To do this, open a new terminal, then execute `tsc` in the `BulletBot` directory. This will start the compiler in watch mode, which means it will automatically compile changes in the TypeScript code.
 
 ### 6.2. Running BulletBot
 
