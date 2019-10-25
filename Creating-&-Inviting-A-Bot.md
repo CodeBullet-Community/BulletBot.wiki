@@ -2,45 +2,43 @@
 
 ## Step 1
 
-Navigate to the [discord developer portal](https://discordapp.com/developers/applications/). The developer portal will have you log into your discord account, if you aren't already logged in.
+Navigate to the [discord developer portal](https://discordapp.com/developers/applications/).
 
 ## Step 2
 
-Create a new application by clicking the "New Application" button at the top right of your window,
+Create a new application by clicking the "New Application" button at the top right of your window.
 
 ![New Application](media/New-Application.png)
 
-give your application a name, then press "Create".
+Give your application a name, then press "Create".
 
 ![Application Name](media/Application-Name.png)
 
 ## Step 3
 
-Click on the "Bot" tab in the settings category on the left of the screen.
+Click on the "Bot" tab in the settings category on the left of your screen.
 
 ![Bot Tab](media/Bot-Tab.png)
 
 ## Step 4
 
-Press the "Add Bot" button.
+Press the "Add Bot" button, located on the right of your screen.
 
 ![Add Bot](media/Add-Bot.png)
 
 ## Step 5
 
-Press the "Yes, do it!" button (not sure if that is what it says).
+Press "Yes, do it!" to finalize the creation of your bot.
 
 ![Yes I Do](media/Yes-I-Do.png)
 
-You have now created your application and bot. Make sure to go back and add a picture to both your application and bot.
-
 # Inviting The Bot To Your Discord Server
 
-If you haven't already created an application/bot for bulletbot, follow the steps listed above in [Create a new application](#creating-a-discord-application--bot)
+If you haven't already created an application/bot, follow the steps listed above in [Creating A Discord Application & Bot](#creating-a-discord-application--bot)
 
 ## Step 1
 
-If you aren't already at the discord developer portal, make your way [there now](https://discordapp.com/developers/applications/). You will most likely have to log into your Discord account.
+If you aren't already at the discord developer portal, make your way [there now](https://discordapp.com/developers/applications/).
 
 ## Step 2
 
@@ -50,13 +48,13 @@ Click on the bulletbot application that you have already created, then click the
 
 ## Step 3
 
-Scroll down to the bottom of the screen and check the box that says "bot", inside of the "Scopes" section.
+Scroll down to the bottom of the screen and check the box under "Scopes", that says "bot". This will create an invite link for your bot.
 
 ![Scope Bot](media/Scope-Bot.png)
 
 ## Step 4
 
-Below where the new url has been created, in the "bot permissions" section, select the "Administrator" box. This will give BulletBot administrative permissions upon invite to your server.
+Below where the new URL has been created, in the "BOT PERMISSIONS" section, select the "Administrator" box. This will give BulletBot administrative permissions upon invite to your Discord server.
 
 ![Perm Admin](media/Perm-Admin.png)
 
@@ -70,8 +68,10 @@ and paste it into the search bar of your web browser.
 
 ## Step 6
 
-Select a server you want to add the bot to, perform a captcha, and vuala, you are document
+Select a server you want to add the bot to, then press the "Authorize" button to confirm the invite.
 
 ![Invite Bot](media/Invite-Bot.png)
 
-You have now invited BulletBot to your server. Cool
+## Step 7
+
+Successfully perform the captcha
