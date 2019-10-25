@@ -22,7 +22,7 @@ Out of the tested operating systems, these are the ones that are compatible with
 
 To start the setup process, execute the master installer with `sudo bash linux-master-installer.sh`. If you haven't already downloaded BulletBot, choose option `1` in the installer menu.
 
-* Download the master installer with `cd ~/ && wget -N https://raw.githubusercontent.com/StrangeRanger/Bull/master/linux-master-installer.sh`. ***(change url later)***
+* Download the master installer with `cd ~/ && wget -N https://github.com/CodeBullet-Community/BulletBot/releases/latest/download/linux-master-installer.sh`
 
 ## Running The Master Installer For The First Time
 

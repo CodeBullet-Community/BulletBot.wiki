@@ -166,7 +166,7 @@ In addition to the settings document, as mentioned above, a `bot-config.json` fi
 }
 ```
 
-If you haven't already [created a discord bot](https://github.com/Jet132/BulletBot/wiki/Creating-A-Discord-Bot-And-Inviting-It-To-Your-Server#creating-a-discord-application--bot) or [invited it to your discord server](https://github.com/Jet132/BulletBot/wiki/Creating-A-Discord-Bot-And-Inviting-It-To-Your-Server#inviting-the-bot-to-your-discord-server), you'll need to do that before creating `bot-config.json`.
+If you haven't already [created a discord bot](Creating-&-Inviting-A-Bot#creating-a-discord-application--bot) or [invited it to your discord server](Creating-&-Inviting-A-Bot#inviting-the-bot-to-your-discord-server), you'll need to do that before creating `bot-config.json`.
 
 Note:
 

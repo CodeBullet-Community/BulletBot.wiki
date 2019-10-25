@@ -12,7 +12,7 @@ Last but definitely not least it's you, the person reading this. I was recently 
 
 # Logo/PFP
 
-The original logo/PFP was a fanart from @Aster#4205 and was later vectorized by [Codec](https://github.com/Jet132/).
+The original logo/PFP was a fanart from @Aster#4205 and was later vectorized by [Codec](https://github.com/Jet132).
 
 Original:
 

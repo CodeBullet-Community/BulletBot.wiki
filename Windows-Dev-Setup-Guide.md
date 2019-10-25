@@ -40,13 +40,13 @@ Note: The rest of this guide will assume you have this folder structure.
 Clone the repo into the BulletBot directory by moving the working directory to the base and executing
 
 ```
-git clone https://github.com/Jet132/BulletBot.git
+git clone https://github.com/CodeBullet-Community/BulletBot.git
 ```
 
 for the master branch or
 
 ```
-git clone -b dev --single-branch https://github.com/Jet132/BulletBot.git
+git clone -b dev --single-branch https://github.com/CodeBullet-Community/BulletBot.git
 ```
 
 for the dev branch. This will create the BulletBot folder with the selected branch in it.
