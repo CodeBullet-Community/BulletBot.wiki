@@ -119,7 +119,7 @@ Note: The difference between the `bot-config.json` and this document, is that th
     }
     ```
 
-## Adding Authentication (optional)
+## Adding Authentication
 
 By default, the installer only does a basic set up of MongoDB, which **doesn't include authentication**. It is highly recommended that you manually enable it so that the cluster is secure and so that you can remote access it, for example, with [MongoDB Compass](https://www.mongodb.com/products/compass).
 
