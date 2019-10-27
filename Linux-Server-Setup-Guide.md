@@ -94,7 +94,7 @@ Note: The difference between the `bot-config.json` and this document, is that th
         "presence":{
             "status":"online",
             "game":{
-                "name":"people die…",
+                "name":"something...",
                 "type":"WATCHING"
             }
         },
