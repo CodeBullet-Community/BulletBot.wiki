@@ -51,11 +51,19 @@ git clone -b [branch name] --single-branch https://github.com/CodeBullet-Communi
 
 for another branch. This will create the BulletBot folder with the selected branch in it.
 
-## 4. Setting Up The MongoDB Cluster
+## 4. Installing Node.js Local Packages
+
+Now that the BulletBot repo has been downloaded, you'll need to install the rest of the Node.js packages locally. Inside the BulletBot repo directory, execute:
+
+```
+npm install
+```
+
+## 5. Setting Up The MongoDB Cluster
 
 In this guide, the cluster is set up without any authentication or replication. The version running on the server does have those two things and it is also highly recommended for anyone running the bot on a server, so keep this in mind while developing.
 
-### 4.1. Starting The Cluster
+### 5.1. Starting The Cluster
 
 Create the `database` directory and start the MongoDB cluster using
 
@@ -65,7 +73,7 @@ mongod --port [port] --dbpath [absolute path to database dir]` (default port 270
 
 If it can't find the command you will have to manually add it to PATH. The cluster is ready when it prints out `[initandlisten] waiting for connections` (might not be the last line it prints out). Don't kill the process as this would kill the cluster.
 
-### 4.2. Inserting Settings Document
+### 5.2. Inserting Settings Document
 
 BulletBot needs a settings document in the database to work. The difference between the `bot-config.json` and this document is that the settings in here can be changed while it's running and doesn't require a restart.
 
@@ -104,7 +112,7 @@ BulletBot needs a settings document in the database to work. The difference betw
     }
     ```
 
-## 5. Add Bot Config
+## 6. Add Bot Config
 
 Additionally to the settings document the bot has, as mentioned above, a `bot-config.json`. Put the following template into `BulletBot/out/bot-config.json`:
 
@@ -163,13 +171,13 @@ Note:
 - The Google API key and callback is only required when you want to use webhooks
 - `bugForm` and `suggestionForm` are only required when you want to log bugs and suggestions and are google forms.
 
-## 6. Run Bot
+## 7. Run Bot
 
-### 6.1. Compile TypeScript Code
+### 7.1. Compile TypeScript Code
 
 Before running the bot you first need to compile the TypeScript code into js code. To do this open a new terminal and move into the `BulletBot` directory. Then do `tsc` and just let it run. This will start the compiler in watch mode, which means it will automatically compile changes in the TypeScript code.
 
-### 6.2. Running BulletBot
+### 7.2. Running BulletBot
 
 Now after all this setup you can finally run BulletBot by doing `node out/index.js` in the `BulletBot` directory. You should see your bot getting only and having a `I'm ready!` presence. The logs should look similar to this:
 
@@ -240,7 +248,7 @@ If it doesn't work check if you did everything correctly or ask in the discord s
 
 ## Build docs
 
-If you want to build the documentation with TypeDoc run the following command in the `BulletBot` directory.
+If you want to build the documentation with TypeDoc run the following command in the `BulletBot`  repo directory.
 
 ```
 typedoc --out ..\docs\ .\src\ --tsconfig .\tsconfig.json --mode file --name BulletBot --readme .\README.md --media .\media\
