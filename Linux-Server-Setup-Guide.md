@@ -95,7 +95,7 @@ Note: The difference between the `bot-config.json` and this document, is that th
             "status":"online",
             "game":{
                 "name":"people die…",
-                 "type":"WATCHING"
+                "type":"WATCHING"
             }
         },
         "embedColors": {
