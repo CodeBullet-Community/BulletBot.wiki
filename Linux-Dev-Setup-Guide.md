@@ -61,7 +61,7 @@ replacing `[branch name]` with the name of the branch you want to clone.
 Now that the BulletBot repo has been downloaded, you'll need to install the rest of the Node.js packages locally. Inside the BulletBot repo directory, execute:
 
 ```
-sudo npm install
+npm install
 ```
 
 ## 5. Setting Up The MongoDB Cluster
