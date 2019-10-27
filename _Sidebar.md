@@ -1,7 +1,7 @@
 - [Home](Home)
 - [Commands](Commands)
 - Server Setup Guides
-    - [Linux Server](Linux-Server-Setup-Guide)
+    - [Linux](Linux-Server-Setup-Guide)
 - Development Setup Guides
     - [Windows](Windows-Dev-Setup-Guide)
     - [Linux](Linux-Dev-Setup-Guide)
@@ -9,3 +9,5 @@
 - Helpful Stuff
     - [Create A Bot](Creating-&-Inviting-A-Bot#creating-a-discord-application--bot)
     - [Invite Your Bot](Creating-&-Inviting-A-Bot#inviting-the-bot-to-your-discord-server)
+
+![Discord Shield](https://discordapp.com/api/guilds/630139225869647913/widget.png?style=shield)
