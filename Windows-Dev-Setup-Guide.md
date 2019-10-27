@@ -46,10 +46,10 @@ git clone https://github.com/CodeBullet-Community/BulletBot.git
 for the master branch or
 
 ```
-git clone -b dev --single-branch https://github.com/CodeBullet-Community/BulletBot.git
+git clone -b [branch name] --single-branch https://github.com/CodeBullet-Community/BulletBot.git
 ```
 
-for the dev branch. This will create the BulletBot folder with the selected branch in it.
+for another branch. This will create the BulletBot folder with the selected branch in it.
 
 ## 4. Setting Up The MongoDB Cluster
 
