@@ -1,5 +1,3 @@
-<img alt="BulletBot logo" tooltip="BulletBot logo" src="media/BulletBot.png" width="150">
-
 # Who is BulletBot?
 
 I'm a general-purpose Discord bot that originated from a webhook problem in the [Code Bullet and Co](https://discord.gg/4dsf8ZY) server. During the prelaunch development time, my main creator [Codec](https://github.com/Jet132) decided to extend this project to replacing every bot in the server. Currently, I’ve only replaced one entire bot, but also many functions from other bots.
@@ -20,4 +18,4 @@ Original:
 
 Vectorized:
 
-![vector avatar](media/BulletBot.png "Vectorized Avatar")
+![vector avatar](media/BulletBot.svg "Vectorized Avatar")
