@@ -95,6 +95,13 @@ Note: The difference between the `bot-config.json` and this document, is that th
     ```json
     {
         "prefix": "?!",
+        "presence":{
+            "status":"online",
+            "game":{
+                "name":"something...",
+                 "type":"WATCHING"
+            }
+        },
         "embedColors": {
             "default": 8311585,
             "help": 8311585,
