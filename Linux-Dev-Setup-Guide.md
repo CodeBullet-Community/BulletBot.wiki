@@ -19,8 +19,8 @@ It is recommended to install [MongoDB Compass](https://docs.mongodb.com/compass/
 
 Now that you have Node.js installed, you will also have to install TypeScript to be able to compile `.ts` files to `.js` files. Additionally, if you want you can download TypeDoc to build the source documentation. Open a terminal and execute the following commands to:
 
-* install [TypeScript](https://www.npmjs.com/package/typescript): `npm install -g typescript`
-* install [TypeDoc](https://www.npmjs.com/package/typedoc) (optional): `npm install -g typedoc`
+* install [TypeScript](https://www.npmjs.com/package/typescript): `sudo npm install -g typescript`
+* install [TypeDoc](https://www.npmjs.com/package/typedoc) (optional): `sudo npm install -g typedoc`
 
 ## 3. Setting Up Project Directory
 
