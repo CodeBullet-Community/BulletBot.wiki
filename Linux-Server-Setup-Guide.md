@@ -86,44 +86,46 @@ Note: The difference between the `bot-config.json` and this document, is that th
 
 1. Open mongo shell: `mongo --port [port]` (default port is `27017`)
 2. Switch to the `settings` collection: `use settings`
-3. Insert the following document: `db.settings.insert([document])`
+3. Insert the following document:
 
     ```json
-    {
-        "prefix": "?!",
-        "presence":{
-            "status":"online",
-            "game":{
-                "name":"something...",
-                "type":"WATCHING"
-            }
-        },
-        "embedColors": {
-            "default": 8311585,
-            "help": 8311585,
-            "neutral": 4868682,
-            "negative": 15805477,
-            "warn": 16086051,
-            "positive": 8311585
-        },
-        "botMasters": ["[user ID of bot masters]"],
-        "commands": {
-            "animal": {
-                "apis": {
-                    "cat": "https://some-random-api.ml/img/cat",
-                    "dog": "https://some-random-api.ml/img/dog",
-                    "fox": "https://some-random-api.ml/img/fox",
-                    "panda": "https://some-random-api.ml/img/panda",
-                    "red-panda": "https://some-random-api.ml/img/red_panda",
-                    "bird": "https://some-random-api.ml/img/birb",
-                    "pikachu": "https://some-random-api.ml/pikachuimg"
+    db.settings.insert(
+        {
+            "prefix": "?!",
+            "presence":{
+                "status":"online",
+                "game":{
+                    "name":"something...",
+                    "type":"WATCHING"
                 }
             },
-            "purge": {
-                "maxMessages": 1000
+            "embedColors": {
+                "default": 8311585,
+                "help": 8311585,
+                "neutral": 4868682,
+                "negative": 15805477,
+                "warn": 16086051,
+                "positive": 8311585
+            },
+            "botMasters": ["[user ID of bot masters]"],
+            "commands": {
+                "animal": {
+                    "apis": {
+                        "cat": "https://some-random-api.ml/img/cat",
+                        "dog": "https://some-random-api.ml/img/dog",
+                        "fox": "https://some-random-api.ml/img/fox",
+                        "panda": "https://some-random-api.ml/img/panda",
+                        "red-panda": "https://some-random-api.ml/img/red_panda",
+                        "bird": "https://some-random-api.ml/img/birb",
+                        "pikachu": "https://some-random-api.ml/pikachuimg"
+                    }
+                },
+                "purge": {
+                    "maxMessages": 1000
+                }
             }
         }
-    }
+    )
     ```
 
 ## Adding Authentication
