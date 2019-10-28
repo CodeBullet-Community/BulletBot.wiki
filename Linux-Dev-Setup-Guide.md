@@ -38,7 +38,9 @@ A recommended folder structure in your project folder would be the following:
 └── docs (location of docs build by TypeDoc)
 ```
 
-Note: The rest of this guide will assume you have this folder structure.
+Note:
+* The rest of this guide will assume you have this folder structure.
+* You are not expected to create these directories right now. The guide will tell you when to create them. (The BulletBot directory is created when the repo is cloned)
 
 ### 3.2. Cloning The Repo
 
@@ -269,7 +271,7 @@ If it doesn't work, check if you did everything correctly or ask in the BulletBo
 
 ## Build Docs
 
-If you want to build the documentation with TypeDoc run the following command in the `BulletBot` directory.
+If you want to build the documentation with TypeDoc, create a directory called `docs` in the project directory, then run the following command in the `BulletBot` repo directory:
 
 ```
 typedoc --out ../docs\ ./src/ --tsconfig ./tsconfig.json --mode file --name BulletBot --readme ./README.md --media ./media/
