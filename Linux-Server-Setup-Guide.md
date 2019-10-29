@@ -258,7 +258,7 @@ Follow the instructions below to enable authentication. Make sure to replace `[y
    chmod 400 [path to key file]
    ```
 
-    It's recommended that the key file is placed in the same dir as the `mongod.conf` file (default at `/etc/mongod.conf`) and is named `mongod.key` just for consistency. You will also have to copy the key file over to the other servers and repeat the `chmod` command. If MongoDB can't access the file, it is likely that it isn't the owner of the file. You can change that by executing `chown mongodb:root [path to key file]`.
+    It's recommended that the key file is placed in the same dir as the `mongod.conf` file (default at `/etc/mongod.conf`) and is named `mongod.key` just for consistency. You will also have to copy the key file over to the other servers and repeat the `chmod` command. If MongoDB can't access the file, likely, it isn't the owner of the file. You can change that by executing `chown mongodb:root [path to key file]`.
 
 7. In the MongoDB config file (`mongod.conf` at `/etc/mongod.conf`) add the following:
 
@@ -270,7 +270,7 @@ Follow the instructions below to enable authentication. Make sure to replace `[y
 
     If there is already a `security` property just append the `authorization` property to it or change it to enabled. If replication is enabled you will have to change the same stuff in the other config files on the other servers.
 
-9. Now that everything is setup, you restart the cluster by executing `sudo systemctl restart mongod`.
+9. Now that everything is set up, you restart the cluster by executing `sudo systemctl restart mongod`.
 
 10. If you haven't already set up the [BulletBot config file](#5-set-up-bulletbot-config-file), then do that now. Otherwise, you are now set to run BulletBot.
 
@@ -283,12 +283,12 @@ Note: In this guide, we only add the `admin` and `bulletbot` users. If you want 
 
 ## Run Modes
 
-BulletBot can be ran in two different modes:
+BulletBot can be run in two different modes:
 
 * Run BulletBot in the background
   * This mode runs BulletBot in the background of the system. If the system is rebooted, BulletBot will not (re)start.
 * Run BulletBot in the background with auto-restart
-  * This mode runs BulletBot in the background of the system. Though unlike the first run mode, if the system is rebooted, BulletBot will automatically restart. This process takes up to a minute from system reboot.
+  * This mode runs BulletBot in the background of the system. Though unlike the first run mode, if the system is rebooted, BulletBot will automatically restart. This process takes up to a minute from the system reboot.
 
 ## Checking BulletBot Run Status
 
