@@ -189,7 +189,7 @@ In addition to the settings document, as mentioned above, a `bot-config.json` fi
 }
 ```
 
-If you haven't already [created a discord bot](Creating-&-Inviting-A-Bot#creating-a-discord-application--bot), you'll need to do that before creating `bot-config.json`. (You need to do this in order to get the bot key for the config file)
+If you haven't already [created a discord bot](Creating-&-Inviting-A-Bot#creating-a-discord-application--bot), you'll need to do that before creating `bot-config.json`. (You need to do this to get the bot key for the config file)
 
 Note:
 
