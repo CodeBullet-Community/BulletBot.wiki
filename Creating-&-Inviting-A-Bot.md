@@ -54,7 +54,7 @@ Scroll down to the bottom of the screen and check the box under "Scopes", that s
 
 ## Step 4
 
-Below where the new URL has been created, in the "BOT PERMISSIONS" section, select the "Administrator" box. This will give BulletBot administrative permissions upon invite to your Discord server.
+Below where the new URL has been created, in the "BOT PERMISSIONS" section, select the "Administrator" box. This will give BulletBot administrative permissions upon inviting him to your Discord server.
 
 ![Perm Admin](media/Perm-Admin.png)
 
