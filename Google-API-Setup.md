@@ -4,7 +4,7 @@ Here we'll be looking at how you can get an Google API key for the bot, so you c
 
 ## Getting a Google API key
 
-1. Go to the Google API Console which is here: <https://console.cloud.google.com/google/maps-apis/overview>
+1. Go to the Google API Console which is here: <https://console.cloud.google.com/projectselector2/home/dashboard>
 2. Create a new project (this might look different if you already have a project):
   ![New Google Project](media/New-Google-Project.png)
 3. Choose a name for the project and organization doesn't need to be set.
