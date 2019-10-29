@@ -6,7 +6,7 @@ On this page, we'll be touching on some things that might have already been expl
 
 ## Running BulletBot
 
-When running BulletBot, no matter the method or mode it is ran in, the master install will start `bulletbot.service` BulletBot has two main methods of running:
+When running BulletBot, no matter the method or mode it is running in, the master install will start `bulletbot.service` BulletBot has two main methods of running:
 
 ### Run BulletBot in the background
 
@@ -42,7 +42,7 @@ The PActions module is responsible for saving time delayed tasks and then execut
 
 ## Webhook System
 
-Unlike in other bots, where creating a webhook just creates a discord webhook, BulletBot directs the webhook to its server to "catch" and then manually sends a message in the channel. This is done so unmentionable Mentions can be used. The bot has one port dedicated for catching webhooks from all services (currently only YouTube). Because each service has it's own data structure when returning webhook data each service has a custom catcher that listens on a different path. The `catcher.ts` file only is responsible for creating an express server and getting all catchers for all services.
+Unlike in other bots, where creating a webhook just creates a discord webhook, BulletBot directs the webhook to its server to "catch" and then manually sends a message in the channel. This is done so unmentionable Mentions can be used. The bot has one port dedicated to catching webhooks from all services (currently only YouTube). Because each service has it's own data structure when returning webhook data each service has a custom catcher that listens on a different path. The `catcher.ts` file only is responsible for creating an express server and getting all catchers for all services.
 
 ### YouTube Webhooks
 
