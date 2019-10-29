@@ -63,9 +63,9 @@ Option 5 will require you to enter information such as the bot key, MongoDB URL,
 
 #### Setting Up BulletBot's Config File With MongoDB Authentication Enabled
 
-Before continuing, if you want to [add authentication](#adding-authentication) to MongoDB (which is highly recommended), do this now **BEFORE** setting up BulletBot’s configuration file.
+If you want to [add authentication](#adding-authentication) to MongoDB (which is highly recommended), do this now **BEFORE** setting up BulletBot’s configuration file.
 
-If you decided to enable authentication, there are two requirements you need to fulfill in the config fields:
+After you’ve enable authentication, and are ready to set up the config file, there are two requirements you need to fulfill in the config fields:
 
 * In the second field requiring the "MongoDB URL", you will want to enter something very similar to this: `mongodb://bulletbot:[bulletbot MongoDB password]@localhost:[port]`. Note that you can add more to the URL, but that is the bare minimum for what the URL should look like.
   * Replace `[bulletbot MongoDB password]` with the password you gave to the MongoDB bulletbot user (the one set up [here](#adding-authentication)).
@@ -80,7 +80,9 @@ At this point, MongoDB should already be installed, enabled, and running. Below 
 
 ## Adding The Minimal Required Data To Run BulletBot
 
-BulletBot needs a settings document placed in the database to work. Before adding the document, make sure to add your Discord user ID to the `botMasters` field (some commands that might provide "sensitive" information, can only be used by people who are "BulletBot's Master").
+BulletBot needs a settings document placed in the database to work.
+
+Before adding the document, make sure to add your Discord user ID to the `botMasters` field in the document. The ID should be a long string of numbers that look similar `1234567890`. 
 
 Note: The difference between the `bot-config.json` and this document, is that the settings in here can be changed while BulletBot is running and doesn't require a restart.
 
@@ -128,13 +130,25 @@ Note: The difference between the `bot-config.json` and this document, is that th
     )
     ```
 
+* You can set the presence of BulletBot by editing these settings in the document:
+
+    ```json
+    "presence":{
+        "status":"online",
+        "game":{
+            "name":"something...",
+            "type":"WATCHING"
+        }
+    },
+    ```
+
 ## Adding Authentication
 
-By default, the installer only does a basic set up of MongoDB, which **doesn't include authentication**. It is highly recommended that you manually enable it so that the cluster is secure and so that you can remote access it, for example, with [MongoDB Compass](https://www.mongodb.com/products/compass).
+By default, the installer only does a basic set up of MongoDB, which **doesn't include authentication**. It is highly recommended that you manually enable it so that the cluster is secure and so that you can remotely access it, for example, with [MongoDB Compass](https://www.mongodb.com/products/compass).
 
 Note: Before adding authentication, it is recommended to first [add the settings document to the MongoDB database](#adding-the-minimal-required-data-to-run-bulletbot), if you haven't already.
 
-Follow the instructions below to enable authentication. Make sure to replace `[your password]` and `[bulletbot password]` with a password you'll remember.
+Follow the instructions below to enable authentication. Make sure to replace `[admin password]` and `[bulletbot password]` with a password that you'll remember.
 
 1. Connect with the cluster via Mongo Shell: `mongo --port [port]` (default port is `27017`)
 2. Switch to the `admin` database which stores all users: `use admin`
@@ -144,7 +158,7 @@ Follow the instructions below to enable authentication. Make sure to replace `[y
    db.createUser(
            {
            user: "admin",
-           pwd: "[your password]",
+           pwd: "[admin password]",
            roles: [
                          {
                             "role" : "userAdminAnyDatabase",
@@ -251,14 +265,15 @@ Follow the instructions below to enable authentication. Make sure to replace `[y
    ]
    ```
 
-6. If you have the cluster running with replication enabled, you will have to add a key file. To do this, do the following:
+6. If you have the cluster running with [replication](https://docs.mongodb.com/manual/replication/) enabled, you will have to add a key file. To do this, do the following:
 
    ```bash
    openssl rand -base64 756 > [path to key file]
    chmod 400 [path to key file]
+   chown mongodb:root [path to key file]
    ```
 
-    It's recommended that the key file is placed in the same dir as the `mongod.conf` file (default at `/etc/mongod.conf`) and is named `mongod.key` just for consistency. You will also have to copy the key file over to the other servers and repeat the `chmod` command. If MongoDB can't access the file, likely, it isn't the owner of the file. You can change that by executing `chown mongodb:root [path to key file]`.
+    It's recommended that the key file is placed in the same dir as the `mongod.conf` file (default at `/etc/mongod.conf`) and is named `mongod.key`, just for consistency. You will also have to copy the key file over to the other servers and repeat the `chmod` and `chown` command.
 
 7. In the MongoDB config file (`mongod.conf` at `/etc/mongod.conf`) add the following:
 
@@ -270,7 +285,7 @@ Follow the instructions below to enable authentication. Make sure to replace `[y
 
     If there is already a `security` property just append the `authorization` property to it or change it to enabled. If replication is enabled you will have to change the same stuff in the other config files on the other servers.
 
-9. Now that everything is set up, you restart the cluster by executing `sudo systemctl restart mongod`.
+9. Now that everything is set up, you can restart the cluster by executing `sudo systemctl restart mongod`.
 
 10. If you haven't already set up the [BulletBot config file](#5-set-up-bulletbot-config-file), then do that now. Otherwise, you are now set to run BulletBot.
 
@@ -288,7 +303,7 @@ BulletBot can be run in two different modes:
 * Run BulletBot in the background
   * This mode runs BulletBot in the background of the system. If the system is rebooted, BulletBot will not (re)start.
 * Run BulletBot in the background with auto-restart
-  * This mode runs BulletBot in the background of the system. Though unlike the first run mode, if the system is rebooted, BulletBot will automatically restart. This process takes up to a minute from the system reboot.
+  * This mode runs BulletBot in the background of the system. Though unlike the first run mode, if the system is rebooted, BulletBot will automatically (re)start. This process takes up to a minute from the system reboot.
 
 ## Checking BulletBot Run Status
 
@@ -303,4 +318,8 @@ When it displays:
 
 # Updating BulletBot
 
-Updating BulletBot can be done via the master installer, using the same option that downloads BulletBot. Execute the master installer (`sudo bash /home/bulletbot/linux-master-installer.sh`) and choose option `1` in the installer menu.
+Updating BulletBot can be done via the master installer, using the same option that downloads BulletBot.
+
+1. Execute the master installer (`sudo bash /home/bulletbot/linux-master-installer.sh`)
+2. Choose option `1` in the installer menu
+3. Follow the instructions displayed on your screen
