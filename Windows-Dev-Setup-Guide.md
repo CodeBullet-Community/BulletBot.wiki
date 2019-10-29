@@ -244,7 +244,7 @@ Now after all this setup you can finally run BulletBot by doing `node out/index.
 [14/09/2019 15:50:56.302] [LOG]    [index.js:client.on:125]    I'm ready!
 ```
 
-If it doesn't work check if you did everything correctly or ask in the discord server for help. If it did work the congratulations you just set up your dev environment for BulletBot. Now you can code your ideas away.
+If it doesn't work check if you did everything correctly or ask in the discord server for help. If it did work then congratulations you just set up your dev environment for BulletBot. Now you can code your ideas away.
 
 ## Build docs
 
