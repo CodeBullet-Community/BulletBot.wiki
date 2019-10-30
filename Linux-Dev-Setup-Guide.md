@@ -1,6 +1,6 @@
 # BulletBot Development Setup
 
-This guide will help you manually set up BulletBot on a Linux based distribution, so you can code and test new features for BulletBot. It will also show you how to compile the code which, if you want to have a dev release, can be helpful. Once you have set up your dev environment, you will then be able to start coding.
+This guide will help you manually set up BulletBot on a Linux based distribution, allowing you to code and test new features for BulletBot. It will also show you how to compile the code which, if you want to have a dev release, can be helpful. Once you have set up your dev environment, you will then be able to start coding.
 
 # Gettings Started
 
@@ -12,13 +12,13 @@ First, you will have to install the required software to compile and run the bot
   * Download and install via a package manager: https://nodejs.org/en/download/package-manager/
 * MongoDB:
   * Download and install guide: https://docs.mongodb.com/manual/administration/install-on-linux/
-  * Note: Do not start mongod.service
+  * Note: Do not start mongod.service, after MongoDB has been installed
 
 It is recommended to install [MongoDB Compass](https://docs.mongodb.com/compass/master/install/) alongside MongoDB, as it can make connecting to the database easier.
 
 ## 2. Install Node.js Global Packages
 
-Now that you have Node.js installed, you will also have to install TypeScript to be able to compile `.ts` files to `.js` files. Additionally, if you want you can download TypeDoc to build the source documentation. Open a terminal and execute the following commands to:
+Now that Node.js is installed, you will also have to install TypeScript to be able to compile `.ts` files to `.js` files. Additionally, if you want you can download TypeDoc to build the source documentation. Open new a terminal (window) and execute the following commands to:
 
 * install [TypeScript](https://www.npmjs.com/package/typescript): `sudo npm install -g typescript`
 * install [TypeDoc](https://www.npmjs.com/package/typedoc) (optional): `sudo npm install -g typedoc`
@@ -40,7 +40,7 @@ A recommended folder structure in your project folder would be the following:
 
 Note:
 * The rest of this guide will assume you have this folder structure.
-* You are not expected to create these directories right now. The guide will tell you when to create them. (The BulletBot directory is created when the repo is cloned)
+* You are not expected to create these directories right now. The guide will tell you when you will need to create them. (The BulletBot directory is created when the repo is cloned)
 
 ### 3.2. Cloning The Repo
 
