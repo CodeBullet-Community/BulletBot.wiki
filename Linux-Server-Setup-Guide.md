@@ -7,8 +7,15 @@ This setup guide will instruct and explain to you the process in which BulletBot
 Here is a list of operating systems that BulletBot has been tested on:
 
 * Ubuntu:
+  * 14.04
+    * MongoDB 4.2 removes support for Ubuntu 14.04
+    * Not available for Node.js 10 and later
   * 16.04
+    * Starting in version 4.2, MongoDB Community removes support on Ubuntu 16.04 ARM64
   * 18.04
+* Debian:
+  * 8
+    * MongoDB 4.2 removes support for Debian 8 (“Jessie”)
 
 # Compatible Operating Systems
 
