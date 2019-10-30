@@ -18,7 +18,7 @@ It is recommended to install [MongoDB Compass](https://docs.mongodb.com/compass/
 
 ## 2. Install Node.js Global Packages
 
-Now that Node.js is installed, you will also have to install TypeScript to be able to compile `.ts` files to `.js` files. Additionally, if you want you can download TypeDoc to build the source documentation. Open new a terminal (window) and execute the following commands to:
+Now that Node.js is installed, you will also have to install TypeScript to be able to compile `.ts` files to `.js` files. Additionally, if you want you can download TypeDoc to build the source documentation. Execute the following commands in a terminal to:
 
 * install [TypeScript](https://www.npmjs.com/package/typescript): `sudo npm install -g typescript`
 * install [TypeDoc](https://www.npmjs.com/package/typedoc) (optional): `sudo npm install -g typedoc`
@@ -39,24 +39,24 @@ A recommended folder structure in your project folder would be the following:
 ```
 
 Note:
-* The rest of this guide will assume you have this folder structure.
-* You are not expected to create these directories right now. The guide will tell you when you will need to create them. (The BulletBot directory is created when the repo is cloned)
+* The rest of this guide will assume you are using this folder structure.
+* You are not expected to create these folders right now. The guide will tell you when you will need to create them. (The BulletBot directory is created when the repo is cloned)
 
 ### 3.2. Cloning The Repo
 
-Clone the repo into your project directory by executing
+Clone the repo into your project directory by executing:
 
 ```
 git clone https://github.com/CodeBullet-Community/BulletBot.git
 ```
 
-If you rather clone a specific branch in the repository, execute
+If you rather clone a specific branch in the repository, execute:
 
 ```
 git clone -b [branch name] --single-branch https://github.com/CodeBullet-Community/BulletBot.git
 ```
 
-replacing `[branch name]` with the name of the branch you want to clone.
+* Replace `[branch name]` with the name of the branch you want to clone.
 
 ## 4. Installing Node.js Local Packages
 
@@ -72,21 +72,22 @@ In this guide, the cluster is set up without any authentication or replication. 
 
 ### 5.1. Starting The Cluster
 
-Create the database directory in your project director and in a new terminal (window), start the MongoDB cluster using
+Create the database directory in your project folder and in a new terminal (window), start the MongoDB cluster using
 
 ```
 mongod --port [port] --dbpath [absolute path to database dir]
 ```
 
+Note:
+
 * Default port 27017
 * This command only start mongod.service in the current session. This means that you will have to do this every time before you try to run BulletBot.
-* Note: If mongod.service has already been started, this command will not work. Stop the service by executing `sudo systemctl stop mongod.service`.
-
-If it can't find the command, you will have to manually add it to PATH. The cluster is ready when it prints out `[initandlisten]` waiting for connections (might not be the last line it prints out). Don't kill the process as this would kill the cluster.
+* If mongod.service has already been started, this command will not work. Stop the service by executing `sudo systemctl stop mongod.service`.
+* If it can't find the command, you will have to manually add it to PATH. The cluster is ready when it prints out `[initandlisten]` waiting for connections (might not be the last line it prints out). Don't kill the process as this would kill the cluster.
 
 ### 5.2. Inserting Settings Document
 
-BulletBot needs a settings document placed in the database to work. When you add the document, make sure to add your Discord user ID to the `botMasters` field. (Some commands that might provide sensitive information, can only be used by people who are "BulletBot's Master")
+BulletBot needs a settings document placed in the database to work. When you add the document, make sure to add your Discord user ID to the `botMasters` field. The ID should be a long string of numbers that look similar to `1234567890`. 
 
 Note: The difference between the `bot-config.json` and this document, is that the settings in here can be changed while BulletBot is running and doesn't require a restart.
 
@@ -133,11 +134,10 @@ Note: The difference between the `bot-config.json` and this document, is that th
         }
     )
     ```
-    ```
 
 ## 6. Adding Bot Config File
 
-In addition to the settings document, as mentioned above, a `bot-config.json` file needs to be created. Put the following template into `BulletBot/out/bot-config.json` (if the code is already compiled) or `BulletBot/src/bot-config.json` (if the code has not been compiled):
+In addition to the settings document, as mentioned above, a `bot-config.json` file needs to be created. UwU will want to put following template into `BulletBot/out/bot-config.json` (if the code is already compiled) or `BulletBot/src/bot-config.json` (if the code has not been compiled):
 
 ```json
 {
