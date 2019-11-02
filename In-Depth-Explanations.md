@@ -6,7 +6,7 @@ On this page, we'll be touching on some things that might have already been expl
 
 ## Running BulletBot
 
-When running BulletBot, no matter the method or mode it is running in, the master install will start `bulletbot.service` BulletBot has two main methods of running:
+When running BulletBot, no matter the method or mode it is running in, the master install will start `bulletbot.service`. This service is solely in charge of controlling when BulletBot is running or not. BulletBot has two main methods of running:
 
 ### Run BulletBot in the background
 
