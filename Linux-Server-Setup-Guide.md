@@ -323,6 +323,8 @@ When it displays:
 * ![Run Status 2](media/Running-Status-2.png)
   * BulletBot is currently running in [run mode].
 
+Note: When a run mode displays "Running in this mode", you can choose that option to restart BulletBot.
+
 # Updating BulletBot
 
 Updating BulletBot can be done via the master installer, using the same option that downloads BulletBot.
