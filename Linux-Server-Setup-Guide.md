@@ -16,6 +16,11 @@ Here is a list of operating systems that BulletBot has been tested on:
 * Debian:
   * 8
     * MongoDB 4.2 removes support for Debian 8 (“Jessie”)
+  * 9
+  * 10
+* RHEL:
+  * 8
+    * Node.js does not currently support RHEL 8
 
 # Compatible Operating Systems
 
@@ -24,6 +29,13 @@ Out of the tested operating systems, these are the ones that are compatible with
 * Ubuntu:
   * 16.04
   * 18.04
+
+Below are operating systems that will be supported in the next release
+* Debian:
+  * 9
+  * 10
+* RHEL
+  * ???
 
 # Getting Started
 
