@@ -22,10 +22,12 @@ Here is a list of operating systems that BulletBot has been tested on:
   * 7
   * 8
     * Node.js does not currently support RHEL 8
+    * (just recently added support) (will be tested again in the future)
 * CentOS:
   * 7
   * 8
-    * Node.js does not currently support CentOS 8
+    * Node.js does not currently support CentOS 8 
+    * (just recently added support) (will be tested again in the future)
 
 # Compatible Operating Systems
 
