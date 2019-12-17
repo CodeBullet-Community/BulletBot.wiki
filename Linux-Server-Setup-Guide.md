@@ -42,8 +42,10 @@ Below are operating systems that will be supported in the next release
   * 10
 * RHEL:
   * 7
+  * 8
 * CentOS:
   * 7
+  * 8
 
 # What Versions Of Node.js and MongoDB Are Installed
 * MongoDB: Version 4.2.x
