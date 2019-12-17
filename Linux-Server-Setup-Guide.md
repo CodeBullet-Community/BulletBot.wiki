@@ -17,17 +17,16 @@ Here is a list of operating systems that BulletBot has been tested on:
   * 8
     * MongoDB 4.2 removes support for Debian 8 (“Jessie”)
   * 9
-  * 10
+  * 10 
+    * Support for Debian 10 ("Buster") added in MongoDB 4.2.1
 * RHEL:
   * 7
   * 8
-    * Node.js does not currently support RHEL 8
-    * (just recently added support) (will be tested again in the future)
+    * Support for RHEL 8 added in MongoDB 4.2.1
 * CentOS:
   * 7
   * 8
-    * Node.js does not currently support CentOS 8 
-    * (just recently added support) (will be tested again in the future)
+    * Support for CentOS 8 added in MongoDB 4.2.1
 
 # Compatible Operating Systems
 
@@ -45,6 +44,10 @@ Below are operating systems that will be supported in the next release
   * 7
 * CentOS:
   * 7
+
+# What Versions Of Node.js and MongoDB Are Installed
+* MongoDB: Version 4.2.x
+* Node.js: Version 13.x
 
 # Getting Started
 
