@@ -1,3 +1,7 @@
+# IMPORTANT
+
+This guide is getting an update due to the new release. The majority of everything listed here is exactly the same, but know that if something does not work according to the instructions listed here, it is due to the change. Feel free to ask us any questions you have, on our official [discord server](https://discord.gg/74py7yd).
+
 # Quick Note/What Is This
 
 This setup guide will instruct and explain to you the process in which BulletBot is set up on a Linux based distribution. A good portion of this setup will be taken care of by the master installer, which will automate the installation of the prerequisites, while the other portion will require manual set up.
@@ -35,8 +39,6 @@ Out of the tested operating systems, these are the ones that are compatible with
 * Ubuntu:
   * 16.04
   * 18.04
-
-Below are operating systems that will be supported in the next release
 * Debian:
   * 9
   * 10
@@ -91,7 +93,7 @@ Option 4 will install the required packages and dependencies in a folder called 
 
 Option 5 will require you to enter information such as the bot key, MongoDB URL, etc., that are used to configure BulletBot. First and foremost, if you haven't already [created an application/bot](Creating-&-Inviting-A-Bot#creating-a-discord-application--bot) and [invited it to your discord server](Creating-&-Inviting-A-Bot#inviting-the-bot-to-your-discord-server), do so now.
 
-* The items/fields that you are prompted, only present the most general things that the average person hosting BulletBot will use. This means that if you'd like to add/create/set up a bug forum, feature suggestions, or webhook, you will have to go into the config file and manually add that information yourself.
+* If you would like to use webhooks, you will manually have to edit `bot-config.json`. Change where it shows `"URL": "[ip address or domain name]"` ...............
 * For help with the MongoDB URL and MongoDB Suffix field (the second and third fields), refer to <https://docs.mongodb.com/manual/reference/connection-string/.>
 
 #### Setting Up BulletBot's Config File With MongoDB Authentication Enabled
