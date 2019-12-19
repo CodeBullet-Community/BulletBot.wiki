@@ -1,15 +1,11 @@
 # IMPORTANT
-
 This guide is getting an update due to the new release. The majority of everything listed here is exactly the same, but know that if something does not work according to the instructions listed here, it is due to the change. Feel free to ask us any questions you have, on our official [discord server](https://discord.gg/74py7yd).
 
 # Quick Note/What Is This
-
-This setup guide will instruct and explain to you the process in which BulletBot is set up on a Linux based distribution. A good portion of this setup will be taken care of by the master installer, which will automate the installation of the prerequisites, while the other portion will require manual set up.
+This setup guide will instruct and explain to you the process in which BulletBot is set up on a Linux based distribution. A good portion of this setup will be taken care of by the installer(s), which will automate the installation of the prerequisites, while the other portion will require manual set up.
 
 # Tested Operating Systems
-
-Here is a list of operating systems that BulletBot has been tested on:
-
+Here is a list of Linux Distributions that BulletBot has been tested on:
 * Ubuntu:
   * 14.04
     * MongoDB 4.2 removes support for Ubuntu 14.04
@@ -32,12 +28,11 @@ Here is a list of operating systems that BulletBot has been tested on:
   * 8
     * Support for CentOS 8 added in MongoDB 4.2.1
 
-# Compatible Operating Systems
-
-Out of the tested operating systems, these are the ones that are compatible with BulletBot:
-
+# Compatible Linux Distributions
+Out of the Linux Distribution that were tested, these are the ones that are compatible with BulletBot and the installers:
 * Ubuntu:
   * 16.04
+    * Not compatible with ARM64 versions of 16.04
   * 18.04
 * Debian:
   * 9
@@ -49,15 +44,14 @@ Out of the tested operating systems, these are the ones that are compatible with
   * 7
   * 8
 
-# What Versions Of Node.js and MongoDB Are Installed
+# Versions Of MongoDB and Node.js
+These are the versions of MongoDB and Node.js that BulletBot uses and is installed via the installers.
 * MongoDB: Version 4.2.x
 * Node.js: Version 13.x
 
 # Getting Started
-
-To start the setup process, execute the master installer with `sudo bash linux-master-installer.sh`. If you haven't already downloaded BulletBot, choose option `1` in the installer menu.
-
-* Download the master installer with `cd ~/ && wget -N https://github.com/CodeBullet-Community/BulletBot/releases/latest/download/linux-master-installer.sh`
+To start the setup process, execute the master installer using `sudo bash linux-master-installer.sh`. If you haven't already downloaded BulletBot, choose option `1` in the installer menu.
+* Download the master installer with `cd ~/ && wget -N https://github.com/CodeBullet-Community/BulletBot/releases/latest/download/linux-master-installer.sh && sudo chmod +x linux-master-installer.sh`
 
 ## Running The Master Installer For The First Time
 
