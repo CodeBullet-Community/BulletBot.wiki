@@ -3,7 +3,9 @@
 This guide will help you manually set up BulletBot on a Linux based distribution, allowing you to code and test new features for BulletBot. It will also show you how to compile the code which, if you want to have a dev release, can be helpful. Once you have set up your dev environment, you will then be able to start coding.
 
 # Officially Supported Linux Distributions
+
 Below is a list of Linux Distributions that BulletBot is officially supported on. It also lists what versions of MongoDB and Node.js, along with other system specifications that are supported on that supported distribution (version):
+
 * Ubuntu:
   * 16.04
     * MongoDB 3.4, 3.6, 4.0, 4.2
@@ -49,10 +51,10 @@ Below is a list of Linux Distributions that BulletBot is officially supported on
 First, you will have to install the required software to compile and run the bot. BulletBot runs on Node.js and uses a MongoDB cluster to work. Download and install both via the links below:
 
 * Node.js
-  * Download and install via a package manager: https://nodejs.org/en/download/package-manager/
+  * Download and install via a package manager: <https://nodejs.org/en/download/package-manager/>
 * MongoDB:
-  * Download and install guide: https://docs.mongodb.com/manual/administration/install-on-linux/
-  * Note: Do not start mongod.service, after MongoDB has been installed
+  * Download and install guide: <https://docs.mongodb.com/manual/administration/install-on-linux/>
+  * Note: Do not start `mongod.service`, after MongoDB has been installed
 
 It is recommended to install [MongoDB Compass](https://docs.mongodb.com/compass/master/install/) alongside MongoDB, as it can make connecting to the database easier.
 
@@ -71,7 +73,7 @@ After everything is installed, it's time to start adding the necessary files and
 
 A recommended folder structure in your project folder would be the following:
 
-```
+```Tree
 .
 ├── database (location of MongoDB cluster)
 ├── BulletBot (repo location)
@@ -79,6 +81,7 @@ A recommended folder structure in your project folder would be the following:
 ```
 
 Note:
+
 * The rest of this guide will assume you are using this folder structure.
 * You are not expected to create these folders right now. The guide will tell you when you will need to create them. (The BulletBot directory is created when the repo is cloned)
 
@@ -86,13 +89,13 @@ Note:
 
 Clone the repo into your project directory by executing:
 
-```
+```Shell
 git clone https://github.com/CodeBullet-Community/BulletBot.git
 ```
 
 If you rather clone a specific branch in the repository, execute:
 
-```
+```Shell
 git clone -b [branch name] --single-branch https://github.com/CodeBullet-Community/BulletBot.git
 ```
 
@@ -102,7 +105,7 @@ git clone -b [branch name] --single-branch https://github.com/CodeBullet-Communi
 
 Now that the BulletBot repo has been downloaded, you'll need to install the rest of the Node.js packages locally. Inside the BulletBot repo directory, execute:
 
-```
+```Shell
 npm install
 ```
 
@@ -114,7 +117,7 @@ In this guide, the cluster is set up without any authentication or replication. 
 
 Create the database directory in your project folder and in a new terminal (window), start the MongoDB cluster using
 
-```
+```Shell
 mongod --port [port] --dbpath [absolute path to database dir]
 ```
 
@@ -127,7 +130,7 @@ Note:
 
 ### 5.2. Inserting Settings Document
 
-BulletBot needs a settings document placed in the database to work. When you add the document, make sure to add your Discord user ID to the `botMasters` field. The ID should be a long string of numbers that look similar to `1234567890`. 
+BulletBot needs a settings document placed in the database to work. When you add the document, make sure to add your Discord user ID to the `botMasters` field. The ID should be a long string of numbers that look similar to `1234567890`.
 
 Note: The difference between the `bot-config.json` and this document, is that the settings in here can be changed while BulletBot is running and doesn't require a restart.
 
@@ -188,26 +191,6 @@ In addition to the settings document, as mentioned above, a `bot-config.json` fi
         "suffix": ""
     },
     "googleAPIKey": "[optional Google API key]",
-    "bugForm": {
-        "url": "[url to google form]",
-        "serverID": 123,
-        "serverName": 123,
-        "userID": 123,
-        "userName": 123,
-        "messageID": 123,
-        "channelID": 123,
-        "bug": 123
-    },
-    "suggestionForm": {
-        "url": "[url to google from]",
-        "serverID": 123,
-        "serverName": 123,
-        "userID": 123,
-        "userName": 123,
-        "messageID": 123,
-        "channelID": 123,
-        "suggestion": 123
-    },
     "globalUpdateInterval": 10000,
     "cleanInterval": 600000,
     "pActionsInterval": 1000,
@@ -233,9 +216,8 @@ If you haven't already [created a discord bot](Creating-&-Inviting-A-Bot#creatin
 
 Note:
 
-- The Google API key is only required if you want to use commands that require access to Google services
-- The callback is only required when you want to use webhooks
-- `bugForm` and `suggestionForm` are only required when you want to log bugs and suggestions and are google forms.
+* The Google API key is only required if you want to use commands that require access to Google services
+* The callback is only required when you want to use webhooks
 
 ## 7. Compile Code & Running BulletBot
 
@@ -247,7 +229,7 @@ Before running BulletBot, you first need to compile the TypeScript code into Jav
 
 After all the code has compiled into JavaScript, you can now run BulletBot in your current session by executing `node out/index.js` in the `BulletBot` directory. You'll see information printed to the screen, displaying logs on BulletBot's startup. The logs should look similar to this:
 
-```
+```Log
 [24/10/2019 01:16:15.109] [INFO]   [commands.js:null:52]     loading 4 commands in out/commands/
 [24/10/2019 01:16:15.111] [INFO]   [commands.js:null:55]     1: help.js loaded!
 [24/10/2019 01:16:15.113] [INFO]   [commands.js:null:55]     2: info.js loaded!
@@ -316,8 +298,8 @@ If it doesn't work, check if you did everything correctly or ask in the BulletBo
 
 If you want to build the documentation with TypeDoc, create a directory called `docs` in the project directory, then run the following command in the `BulletBot` repo directory:
 
-```
-typedoc --out ../docs\ ./src/ --tsconfig ./tsconfig.json --mode file --name BulletBot --readme ./README.md --media ./media/
+```Shell
+typedoc --out ../docs/ ./src/ --tsconfig ./tsconfig.json --mode file --name BulletBot --readme ./README.md --media ./media/
 ```
 
 Note:

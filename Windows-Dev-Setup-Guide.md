@@ -26,7 +26,7 @@ After everything is installed it's time to start putting in the files.
 
 A recommended folder structure in your project folder would be the following:
 
-```
+```Tree
 .
 ├── database (location of MongoDB cluster)
 ├── BulletBot (repo location)
@@ -39,13 +39,13 @@ Note: The rest of this guide will assume you have this folder structure.
 
 Clone the repo into the BulletBot directory by moving the working directory to the base and executing
 
-```
+```Cmd
 git clone https://github.com/CodeBullet-Community/BulletBot.git
 ```
 
 for the master branch or
 
-```
+```Cmd
 git clone -b [branch name] --single-branch https://github.com/CodeBullet-Community/BulletBot.git
 ```
 
@@ -55,7 +55,7 @@ for another branch. This will create the BulletBot folder with the selected bran
 
 Now that the BulletBot repo has been downloaded, you'll need to install the rest of the Node.js packages locally. Inside the BulletBot repo directory, execute:
 
-```
+```Cmd
 npm install
 ```
 
@@ -67,7 +67,7 @@ In this guide, the cluster is set up without any authentication or replication. 
 
 Create the `database` directory and start the MongoDB cluster using
 
-```
+```Cmd
 mongod --port [port] --dbpath [absolute path to database dir]` (default port 27017)
 ```
 
@@ -125,26 +125,6 @@ Additionally to the settings document the bot has, as mentioned above, a `bot-co
         "suffix": ""
     },
     "googleAPIKey": "[optional Google API key]",
-    "bugForm": {
-        "url": "[url to google form]",
-        "serverID": 123,
-        "serverName": 123,
-        "userID": 123,
-        "userName": 123,
-        "messageID": 123,
-        "channelID": 123,
-        "bug": 123
-    },
-    "suggestionForm": {
-        "url": "[url to google from]",
-        "serverID": 123,
-        "serverName": 123,
-        "userID": 123,
-        "userName": 123,
-        "messageID": 123,
-        "channelID": 123,
-        "suggestion": 123
-    },
     "globalUpdateInterval": 10000,
     "cleanInterval": 600000,
     "pActionsInterval": 1000,
@@ -169,7 +149,6 @@ Additionally to the settings document the bot has, as mentioned above, a `bot-co
 Note:
 
 - The Google API key and callback is only required when you want to use webhooks
-- `bugForm` and `suggestionForm` are only required when you want to log bugs and suggestions and are google forms.
 
 ## 7. Run Bot
 
@@ -181,7 +160,7 @@ Before running the bot you first need to compile the TypeScript code into js cod
 
 Now after all this setup you can finally run BulletBot by doing `node out/index.js` in the `BulletBot` directory. You should see your bot getting only and having a `I'm ready!` presence. The logs should look similar to this:
 
-```
+```Log
 [14/09/2019 15:50:52.194] [INFO]   [database.js:Database:59]    updating global cache every 10000ms
 [14/09/2019 15:50:52.198] [INFO]   [database.js:Database:67]    cleaning database every 600000ms
 [14/09/2019 15:50:52.232] [LOG]    [catcher.js:Catcher.server.app.listen:21]    catcher listening to port 8000
@@ -250,7 +229,7 @@ If it doesn't work check if you did everything correctly or ask in the discord s
 
 If you want to build the documentation with TypeDoc run the following command in the `BulletBot`  repo directory.
 
-```
+```Cmd
 typedoc --out ..\docs\ .\src\ --tsconfig .\tsconfig.json --mode file --name BulletBot --readme .\README.md --media .\media\
 ```
 
