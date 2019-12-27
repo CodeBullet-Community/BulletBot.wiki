@@ -2,7 +2,7 @@
 This setup guide will instruct and explain to you the process in which BulletBot is set up on a Linux based distribution. A good portion of this setup will be taken care of by the installer(s), which will automate the installation of the prerequisites, while the other portion will require manual set up.
 
 # Officially Supported Linux Distributions
-Below is a list of Linux Distribution that BulletBot is officially supported on. It also lists what versions of MongoDB and Node.js, along with other system specifications that are supported on that supported distribution (version):
+Below is a list of Linux Distributions that BulletBot is officially supported on. It also lists what versions of MongoDB and Node.js, along with other system specifications that are supported on that supported distribution (version):
 * Ubuntu:
   * 16.04
     * MongoDB 3.4, 3.6, 4.0, 4.2
