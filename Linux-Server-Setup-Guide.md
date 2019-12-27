@@ -5,7 +5,10 @@ This setup guide will instruct and explain to you the process in which BulletBot
 Below is a list of Linux Distribution that BulletBot is officially supported on. It also lists what versions of MongoDB and Node.js work on that supported distribution this (they will be added in the near future):
 * Ubuntu:
   * 16.04
-    * Not compatible with ARM64 processor
+    * MongoDB 4.0-4.2
+      * Not compatible with ARM64 processor
+    * Node.js 8.x-13.x
+    * 64 bit architecture
   * 18.04
 * Debian:
   * 9
