@@ -6,43 +6,16 @@ This setup guide will instruct and explain to you the process in which BulletBot
 
 Below is a list of Linux Distributions that BulletBot is officially supported on. It also lists what versions of MongoDB and Node.js, along with other system specifications that are supported on that supported distribution (version):
 
-* Ubuntu:
-  * 16.04
-    * MongoDB 3.4, 3.6, 4.0, 4.2
-      * Not compatible with ARM64 processor
-    * Node.js 8.x-13.x
-    * 64 bit architecture
-  * 18.04
-    * MongoDB 4.0, 4.2
-    * Node.js 8.x-13.x
-    * 64 bit architecture
-* Debian:
-  * 9
-    * MongoDB 3.6.5+, 4.0, 4.2
-    * Node.js 8.x-13.x
-    * 64 bit architecture
-  * 10
-    * MongoDB 4.2.1+
-    * Node.js 8.x-13.x
-    * 64 bit architecture
-* RHEL:
-  * 7
-    * MongoDB 3.4, 3.6, 4.0, 4.2
-    * Node.js 8.x-13.x
-    * 64 bit architecture
-  * 8
-    * MongoDB 4.2.1+
-    * Node.js 8.x-13.x
-    * 64 bit architecture
-* CentOS:
-  * 7
-    * MongoDB 3.4, 3.6, 4.0, 4.2
-    * Node.js 8.x-13.x
-    * 64 bit architecture
-  * 8
-    * MongoDB 4.2.1+
-    * Node.js 8.x-13.x
-    * 64 bit architecture
+| Distro        | MongoDB Support                                | Node\.js Support | Architecture |
+|---------------|------------------------------------------------|------------------|--------------|
+| Ubuntu 16\.04 | 3\.4, 3\.6, 4\.0, 4\.2 \(ARM64 not supported\) | 8\.x\-13\.x      | 64 bit       |
+| Ubuntu 18\.04 | 4\.0, 4\.2                                     | 8\.x\-13\.x      | 64 bit       |
+| Debian 9      | 4\.0, 4\.2                                     | 8\.x\-13\.x      | 64 bit       |
+| Debian 10     | 4\.2\.1\+                                      | 8\.x\-13\.x      | 64 bit       |
+| RHEL 7        | 3\.4, 3\.6, 4\.0, 4\.2                         | 8\.x\-13\.x      | 64 bit       |
+| RHEL 8        | 4\.2\.1\+                                      | 8\.x\-13\.x      | 64 bit       |
+| CentOS 7      | 3\.4, 3\.6, 4\.0, 4\.2                         | 8\.x\-13\.x      | 64 bit       |
+| CentOS 8      | 4\.2\.1\+                                      | 8\.x\-13\.x      | 64 bit       |
 
 ## Versions Of MongoDB and Node.js
 
