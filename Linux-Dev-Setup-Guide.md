@@ -2,6 +2,46 @@
 
 This guide will help you manually set up BulletBot on a Linux based distribution, allowing you to code and test new features for BulletBot. It will also show you how to compile the code which, if you want to have a dev release, can be helpful. Once you have set up your dev environment, you will then be able to start coding.
 
+# Officially Supported Linux Distributions
+Below is a list of Linux Distributions that BulletBot is officially supported on. It also lists what versions of MongoDB and Node.js, along with other system specifications that are supported on that supported distribution (version):
+* Ubuntu:
+  * 16.04
+    * MongoDB 3.4, 3.6, 4.0, 4.2
+      * Not compatible with ARM64 processor
+    * Node.js 8.x-13.x
+    * 64 bit architecture
+  * 18.04
+    * MongoDB 4.0, 4.2
+    * Node.js 8.x-13.x
+    * 64 bit architecture
+* Debian:
+  * 9
+    * MongoDB 3.6.5+, 4.0, 4.2
+    * Node.js 8.x-13.x
+    * 64 bit architecture
+  * 10
+    * MongoDB 4.2.1+
+    * Node.js 8.x-13.x
+    * 64 bit architecture
+* RHEL:
+  * 7
+    * MongoDB 3.4, 3.6, 4.0, 4.2
+    * Node.js 8.x-13.x
+    * 64 bit architecture
+  * 8
+    * MongoDB 4.2.1+
+    * Node.js 8.x-13.x
+    * 64 bit architecture
+* CentOS:
+  * 7
+    * MongoDB 3.4, 3.6, 4.0, 4.2
+    * Node.js 8.x-13.x
+    * 64 bit architecture
+  * 8
+    * MongoDB 4.2.1+
+    * Node.js 8.x-13.x
+    * 64 bit architecture
+
 # Gettings Started
 
 ## 1. Installing MongoDB And Node.js
