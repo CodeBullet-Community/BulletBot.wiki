@@ -17,6 +17,10 @@ Below is a list of Linux Distributions that BulletBot is officially supported on
 | CentOS 7      | 3\.4, 3\.6, 4\.0, 4\.2 | 8\.x\-13\.x      | 64 bit       |
 | CentOS 8      | 4\.2\.1\+              | 8\.x\-13\.x      | 64 bit       |
 
+For more infomration on supported platforms specific to MongoDB and Node.js, visit:
+* MongoDB: https://docs.mongodb.com/manual/installation/#supported-platforms
+* Node.js: https://github.com/nodesource/distributions/blob/master/README.md
+
 ## Versions Of MongoDB and Node.js
 
 These are the versions of MongoDB and Node.js that are installed via the (master) installers:
