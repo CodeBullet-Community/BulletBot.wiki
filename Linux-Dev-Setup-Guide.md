@@ -6,16 +6,20 @@ This guide will help you manually set up BulletBot on a Linux based distribution
 
 Below is a list of Linux Distributions that BulletBot is officially supported on. It also lists what versions of MongoDB and Node.js, along with other system specifications that are supported on that supported distribution (version):
 
-| Distro        | MongoDB Support                                | Node\.js Support | Architecture |
-|---------------|------------------------------------------------|------------------|--------------|
-| Ubuntu 16\.04 | 3\.4, 3\.6, 4\.0, 4\.2 \(ARM64 not supported\) | 8\.x\-13\.x      | 64 bit       |
-| Ubuntu 18\.04 | 4\.0, 4\.2                                     | 8\.x\-13\.x      | 64 bit       |
-| Debian 9      | 4\.0, 4\.2                                     | 8\.x\-13\.x      | 64 bit       |
-| Debian 10     | 4\.2\.1\+                                      | 8\.x\-13\.x      | 64 bit       |
-| RHEL 7        | 3\.4, 3\.6, 4\.0, 4\.2                         | 8\.x\-13\.x      | 64 bit       |
-| RHEL 8        | 4\.2\.1\+                                      | 8\.x\-13\.x      | 64 bit       |
-| CentOS 7      | 3\.4, 3\.6, 4\.0, 4\.2                         | 8\.x\-13\.x      | 64 bit       |
-| CentOS 8      | 4\.2\.1\+                                      | 8\.x\-13\.x      | 64 bit       |
+| Distro        | MongoDB Support        | Node\.js Support | Architecture |
+|---------------|------------------------|------------------|--------------|
+| Ubuntu 16\.04 | 3\.4, 3\.6, 4\.0, 4\.2 | 8\.x\-13\.x      | 64 bit<br>- \(ARM64 not supported\) |
+| Ubuntu 18\.04 | 4\.0, 4\.2             | 8\.x\-13\.x      | 64 bit       |
+| Debian 9      | 4\.0, 4\.2             | 8\.x\-13\.x      | 64 bit       |
+| Debian 10     | 4\.2\.1\+              | 8\.x\-13\.x      | 64 bit       |
+| RHEL 7        | 3\.4, 3\.6, 4\.0, 4\.2 | 8\.x\-13\.x      | 64 bit       |
+| RHEL 8        | 4\.2\.1\+              | 8\.x\-13\.x      | 64 bit       |
+| CentOS 7      | 3\.4, 3\.6, 4\.0, 4\.2 | 8\.x\-13\.x      | 64 bit       |
+| CentOS 8      | 4\.2\.1\+              | 8\.x\-13\.x      | 64 bit       |
+
+For more infomration on supported platforms specific to MongoDB and Node.js, visit:
+* MongoDB: https://docs.mongodb.com/manual/installation/#supported-platforms
+* Node.js: https://github.com/nodesource/distributions/blob/master/README.md
 
 # Gettings Started
 
