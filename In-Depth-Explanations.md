@@ -1,22 +1,7 @@
 On this page, we'll be touching on some things that might have already been explained either in the README or on the other wiki pages. But we will also be going into much greater depths on how different parts of BulletBot work. 
 
-### NOTE: This wiki page is not 100% completely done. So expect changes to this page in the future. 
-
 # Master Installer and Sub-Installers
-
-## Running BulletBot
-
-When running BulletBot, no matter the method or mode it is running in, the master install will start `bulletbot.service`. This service is solely in charge of controlling when BulletBot is running or not. BulletBot has two main methods of running:
-
-### Run BulletBot in the background
-
-The first method involves executing `command`
-
-### Run BulletBot in the background with auto-restart on system reboot
-
-Method 2
-
-## Why is the system user `bulletbot` created
+`Currently Unavailable`
 
 # BulletBot Modules and Code
 
