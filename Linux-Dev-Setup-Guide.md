@@ -28,7 +28,7 @@ For more infomration on supported platforms specific to MongoDB and Node.js, vis
 First, you will have to install the required software to compile and run the bot. BulletBot runs on Node.js and uses a MongoDB cluster to work. Download and install both via the links below:
 
 * Node.js
-  * Download and install via a package manager: <https://nodejs.org/en/download/package-manager/>
+  * Download and install via a package manager: <https://github.com/nodesource/distributions/blob/master/README.md>
 * MongoDB:
   * Download and install guide: <https://docs.mongodb.com/manual/administration/install-on-linux/>
   * Note: Do not start or enable `mongod.service`, after MongoDB has been installed
