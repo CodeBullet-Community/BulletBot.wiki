@@ -31,7 +31,7 @@ First, you will have to install the required software to compile and run the bot
   * Download and install via a package manager: <https://nodejs.org/en/download/package-manager/>
 * MongoDB:
   * Download and install guide: <https://docs.mongodb.com/manual/administration/install-on-linux/>
-  * Note: Do not start `mongod.service`, after MongoDB has been installed
+  * Note: Do not start or enable `mongod.service`, after MongoDB has been installed
 
 It is recommended to install [MongoDB Compass](https://docs.mongodb.com/compass/master/install/) alongside MongoDB, as it can make connecting to the database easier.
 
@@ -178,7 +178,7 @@ In addition to the settings document, as mentioned above, a `bot-config.json` fi
     },
     "callback": {
         "URL": "[ip address or domain name]",
-        "port": 8000,
+        "port": 8020,
         "path": "/webhooks"
     },
     "youtube": {
