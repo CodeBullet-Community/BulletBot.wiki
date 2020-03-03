@@ -1,4 +1,6 @@
-This page has a list of all commands in BulletBot and the descriptions of the command categories.
+# BulletBot's Command-List
+
+This page has a list of all commands that can be used with BulletBot and the descriptions of the command categories.
 
 ## Category Description
 
