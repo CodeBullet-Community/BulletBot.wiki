@@ -1,10 +1,14 @@
-# BulletBot Development Setup
+# BulletBot Development Setup Guide
 
-This guide will help you manually set up BulletBot on a Linux based distribution, allowing you to code and test new features for BulletBot. It will also show you how to compile the code which, if you want to have a dev release, can be helpful. Once you have set up your dev environment, you will then be able to start coding.
+This guide is meant for those who want to do the development work on BulletBot, or wish to set BulletBot up manually. It will instruct and explain the process in which BulletBot is manually set up on a Linux based distribution
+
+## Important Note Before Continuing
+
+As a note, some of the contents of this setup guide are only applicable to BulletBot [v1.2.8](https://github.com/CodeBullet-Community/BulletBot/releases/tag/v1.2.8) and later. Due to improper writing/handling of past documentation, there is no proper documentation that can be referred to for versions older than v1.2.8.
 
 # Officially Supported Linux Distributions
 
-Below is a list of Linux Distributions that BulletBot is officially supported on. It also lists what versions of MongoDB and Node.js, along with other system specifications that are supported on that supported distribution (version):
+Below is a list of Linux Distributions that BulletBot is officially supported on. It also lists what versions of MongoDB and Node.js, along with other system specifications that are supported on specific distributions:
 
 | Distro        | MongoDB Support        | Node\.js Support | Architecture |
 |---------------|------------------------|------------------|--------------|
@@ -17,27 +21,31 @@ Below is a list of Linux Distributions that BulletBot is officially supported on
 | CentOS 7      | 3\.4, 3\.6, 4\.0, 4\.2 | 8\.x\-13\.x      | 64 bit       |
 | CentOS 8      | 4\.2\.1\+              | 8\.x\-13\.x      | 64 bit       |
 
-For more infomration on supported platforms specific to MongoDB and Node.js, visit:
-* MongoDB: https://docs.mongodb.com/manual/installation/#supported-platforms
-* Node.js: https://github.com/nodesource/distributions/blob/master/README.md
+For more information on supported platforms specific to MongoDB and Node.js, visit:
 
-# Gettings Started
+* MongoDB: <https://docs.mongodb.com/manual/installation/#supported-platforms>
+* Node.js: <https://github.com/nodesource/distributions/blob/master/README.md>
+
+# Getting Started
 
 ## 1. Installing MongoDB And Node.js
 
 First, you will have to install the required software to compile and run the bot. BulletBot runs on Node.js and uses a MongoDB cluster to work. Download and install both via the links below:
 
-* Node.js
+* Node.js (Recommended version: 13.x):
   * Download and install via a package manager: <https://github.com/nodesource/distributions/blob/master/README.md>
-* MongoDB:
+* MongoDB (Recommended: version 4.2.x):
   * Download and install guide: <https://docs.mongodb.com/manual/administration/install-on-linux/>
-  * Note: Do not start or enable `mongod.service`, after MongoDB has been installed
+  * Note: Do not start or enable `mongod.service`, after MongoDB has been installed.
 
 It is recommended to install [MongoDB Compass](https://docs.mongodb.com/compass/master/install/) alongside MongoDB, as it can make connecting to the database easier.
+***include the link to compass connect guide???***
 
 ## 2. Install Node.js Global Packages
 
-Now that Node.js is installed, you will also have to install TypeScript to be able to compile `.ts` files to `.js` files. Additionally, if you want you can download TypeDoc to build the source documentation. Execute the following commands in a terminal to:
+Now that Node.js is installed, you'll need to install TypeScript, which is used to compile `.ts` to `.js`. Additionally, you can download TypeDoc to build the source documentation. 
+
+Execute the following commands in a terminal to:
 
 * install [TypeScript](https://www.npmjs.com/package/typescript): `sudo npm install -g typescript`
 * install [TypeDoc](https://www.npmjs.com/package/typedoc) (optional): `sudo npm install -g typedoc`
@@ -48,7 +56,7 @@ After everything is installed, it's time to start adding the necessary files and
 
 ### 3.1. Folder Structure
 
-A recommended folder structure in your project folder would be the following:
+Below is the recommended folder structure for your project folder:
 
 ```Tree
 .
@@ -67,13 +75,13 @@ Note:
 Clone the repo into your project directory by executing:
 
 ```Shell
-git clone https://github.com/CodeBullet-Community/BulletBot.git
+git clone https://github.com/CodeBullet-Community/BulletBot
 ```
 
 If you rather clone a specific branch in the repository, execute:
 
 ```Shell
-git clone -b [branch name] --single-branch https://github.com/CodeBullet-Community/BulletBot.git
+git clone -b [branch name] --single-branch https://github.com/CodeBullet-Community/BulletBot
 ```
 
 * Replace `[branch name]` with the name of the branch you want to clone.
@@ -88,11 +96,11 @@ npm install
 
 ## 5. Setting Up The MongoDB Cluster
 
-In this guide, the cluster is set up without any authentication or replication. For people who are running BulletBot on a public discord server and/or outside of the development environment, it is highly recommended to add authentication.
+In this guide, the cluster is set up without any authentication or replication. For people who are running BulletBot on a public discord server or outside of the development environment, it is highly recommended to add authentication.
 
 ### 5.1. Starting The Cluster
 
-Create the database directory in your project folder and in a new terminal (window), start the MongoDB cluster using
+Create the database directory in your project folder and in a new terminal (window), start the MongoDB cluster using.
 
 ```Shell
 mongod --port [port] --dbpath [absolute path to database dir]
@@ -100,68 +108,76 @@ mongod --port [port] --dbpath [absolute path to database dir]
 
 Note:
 
-* Default port 27017
-* This command only start mongod.service in the current session. This means that you will have to do this every time before you try to run BulletBot.
+* Default port is 27017
+* This command only start mongod.service in the current session. This means that you will have to run this command every time before you try to run BulletBot.
 * If mongod.service has already been started, this command will not work. Stop the service by executing `sudo systemctl stop mongod.service`.
-* If it can't find the command, you will have to manually add it to PATH. The cluster is ready when it prints out `[initandlisten]` waiting for connections (might not be the last line it prints out). Don't kill the process as this would kill the cluster.
+* If the command can't be found, you will have to add it to PATH manually. The cluster is ready when it prints out `[initandlisten]` waiting for connections (might not be the last line it prints out). Don't kill the process as this would kill the cluster.
 
 ### 5.2. Inserting Settings Document
 
-BulletBot needs a settings document placed in the database to work. When you add the document, make sure to add your Discord user ID to the `botMasters` field. The ID should be a long string of numbers that look similar to `1234567890`.
+BulletBot needs a settings document placed in the database to work. This document is similar to `bot-config.json`, but whereas the JSON file requires BulletBot to be a restart for any changes to be applied, changes to the settings document take immediate effect.
 
-Note: The difference between the `bot-config.json` and this document, is that the settings in here can be changed while BulletBot is running and doesn't require a restart.
+Before adding the document, make sure to add your Discord user ID to the `botMasters` field. The ID should be a long string of numbers similar to `516213540576277819`.
 
-1. Open mongo shell: `mongo --port [port]` (default port 27017)
+Follow the instructions below to add the settings document to the MongoDB database:
+
+1. Open the mongo shell: `mongo --port [port]`
 2. Switch to the `settings` collection: `use settings`
 3. Insert the following document:
 
     ```json
     db.settings.insert(
-        {
-            "prefix": "?!",
-            "presence":{
-                "status":"online",
-                "game":{
-                    "name":"something...",
-                    "type":"WATCHING"
+    {
+        "prefix": "?!",
+        "presence": {
+            "status":"online",
+            "game": {
+                "name":"?!help",
+                "type":"Playing"
+            }
+        },
+        "embedColors": {
+            "default": 8311585,
+            "help": 8311585,
+            "neutral": 4868682,
+            "negative": 15805477,
+            "warn": 16086051,
+            "positive": 8311585
+        },
+        "botMasters": ["[user ID of bot masters]"],
+        "commands": {
+            "animal": {
+                "apis": {
+                    "cat": "https://some-random-api.ml/img/cat",
+                    "dog": "https://some-random-api.ml/img/dog",
+                    "fox": "https://some-random-api.ml/img/fox",
+                    "panda": "https://some-random-api.ml/img/panda",
+                    "red-panda": "https://some-random-api.ml/img/red_panda",
+                    "bird": "https://some-random-api.ml/img/birb",
+                    "pikachu": "https://some-random-api.ml/pikachuimg"
                 }
             },
-            "embedColors": {
-                "default": 8311585,
-                "help": 8311585,
-                "neutral": 4868682,
-                "negative": 15805477,
-                "warn": 16086051,
-                "positive": 8311585
-            },
-            "botMasters": ["[user ID of bot masters]"],
-            "commands": {
-                "animal": {
-                    "apis": {
-                        "cat": "https://some-random-api.ml/img/cat",
-                        "dog": "https://some-random-api.ml/img/dog",
-                        "fox": "https://some-random-api.ml/img/fox",
-                        "panda": "https://some-random-api.ml/img/panda",
-                        "red-panda": "https://some-random-api.ml/img/red_panda",
-                        "bird": "https://some-random-api.ml/img/birb",
-                        "pikachu": "https://some-random-api.ml/pikachuimg"
-                    }
-                },
-                "purge": {
-                    "maxMessages": 1000
-                }
+            "purge": {
+                "maxMessages": 1000
             }
         }
+    }
     )
     ```
 
+      * Something similar to `WriteResult({ "nInserted" : 1 })` will be printed to the screen if the settings were successfully added to the database.
+4. Exit the mongo shell: `exit`
+
 ## 6. Adding Bot Config File
 
-In addition to the settings document, as mentioned above, a `bot-config.json` file needs to be created. UwU will want to put following template into `BulletBot/out/bot-config.json` (if the code is already compiled) or `BulletBot/src/bot-config.json` (if the code has not been compiled):
+In addition to the settings document, as mentioned above, a `bot-config.json` file needs to be created. 
+
+First and foremost, if you haven't already [created an application/bot](Creating-&-Inviting-A-Bot#creating-a-discord-application--bot), do so now. You'll need the bot key that is generated when setting up BulletBot's config file. Once you have done this, you can continue and set up the config file.
+
+We will want to put the following template into `BulletBot/out/bot-config.json` (if the code is already compiled) or `BulletBot/src/bot-config.json` (if the code has not been compiled):
 
 ```json
 {
-    "version": "v[version number]",
     "botToken": "[bot token]",
     "cluster": {
         "url": "mongodb://localhost:[port]",
@@ -173,12 +189,12 @@ In addition to the settings document, as mentioned above, a `bot-config.json` fi
     "pActionsInterval": 1000,
     "YTResubInterval": 259200000,
     "crashProof": {
-        "file": "../crashProof.time",
+        "file": "/home/bulletbot/crashProof.time",
         "interval": 10000
     },
     "callback": {
         "URL": "[ip address or domain name]",
-        "port": 8020,
+        "port": 8000,
         "path": "/webhooks"
     },
     "youtube": {
@@ -189,18 +205,16 @@ In addition to the settings document, as mentioned above, a `bot-config.json` fi
 }
 ```
 
-If you haven't already [created a discord bot](Creating-&-Inviting-A-Bot#creating-a-discord-application--bot), you'll need to do that before creating `bot-config.json`. (You need to do this to get the bot key for the config file)
-
 Note:
 
 * The Google API key is only required if you want to use commands that require access to Google services
-* The callback is only required when you want to use webhooks
+* The callback is only needed when you want to use webhooks
 
 ## 7. Compile Code & Running BulletBot
 
 ### 7.1. Compile TypeScript Code
 
-Before running BulletBot, you first need to compile the TypeScript code into JavaScript code. To do this, open a new terminal (window), then execute `tsc` in the `BulletBot` directory. This will start the compiler in watch mode, which means it will automatically compile changes in the TypeScript code.
+Before running BulletBot, you first need to compile the TypeScript code into JavaScript code. To do this, open a new terminal (window), then execute `tsc` in the `BulletBot` directory. This will start the compiler in watch mode, which means it will automatically compile changes in the code.
 
 ### 7.2. Running BulletBot
 
@@ -269,7 +283,7 @@ After all the code has compiled into JavaScript, you can now run BulletBot in yo
 [24/10/2019 01:16:17.543] [LOG]    [index.js:null:127]       I'm ready!
 ```
 
-If it doesn't work, check if you did everything correctly or ask in the BulletBot Discord server for help. If it did work, congratulations, you just set up your BulletBot dev environment. Now you can code and test your ideas.
+If it doesn't work, check that you did everything correctly or ask for help in the BulletBot Discord server. If it did work, congratulations, you just set up your BulletBot dev environment. Now you can code and test your ideas.
 
 ## Build Docs
 

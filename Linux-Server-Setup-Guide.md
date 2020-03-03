@@ -1,13 +1,16 @@
-# What Is This
-This setup guide will instruct and explain to you the process in which BulletBot is set up on a Linux based distribution. The majority of the setup is taken care of by the installer(s), which will automate the installation of the prerequisites. That said, there is a small portion that requires manual set up.
+# BulletBot Setup Guide
+
+This setup guide will instruct and explain the process in which BulletBot is set up on a Linux based distribution. The majority of the setup is taken care of by the installers, which will automate the installation and set up of the prerequisites. That said, there is a small portion of this guide that requires manual set up.
 
 If you are doing dev work on BulletBot or just want to set BulletBot up manually, please follow the [Linux Dev Setup Guide](https://github.com/CodeBullet-Community/BulletBot/wiki/Linux-Dev-Setup-Guide).
 
 ## Important Note Before Continuing
+
 As a note, some of the contents of this setup guide are only applicable to BulletBot [v1.2.8](https://github.com/CodeBullet-Community/BulletBot/releases/tag/v1.2.8) and later. Due to improper writing/handling of past documentation, there is no proper documentation that can be referred to for versions older than v1.2.8.
 
 # Officially Supported Linux Distributions
-Below is a list of Linux Distributions that BulletBot is officially supported on. It also lists what versions of MongoDB and Node.js, along with other system specifications that are supported on a specific distribution (version):
+
+Below is a list of Linux Distributions that BulletBot is officially supported on. It also lists what versions of MongoDB and Node.js, along with other system specifications that are supported on specific distributions:
 
 | Distro        | MongoDB Support        | Node\.js Support | Architecture |
 |---------------|------------------------|------------------|--------------|
@@ -20,92 +23,152 @@ Below is a list of Linux Distributions that BulletBot is officially supported on
 | CentOS 7      | 3\.4, 3\.6, 4\.0, 4\.2 | 8\.x\-13\.x      | 64 bit       |
 | CentOS 8      | 4\.2\.1\+              | 8\.x\-13\.x      | 64 bit       |
 
-For more infomration on supported platforms specific to MongoDB and Node.js, visit:
-* MongoDB: https://docs.mongodb.com/manual/installation/#supported-platforms
-* Node.js: https://github.com/nodesource/distributions/blob/master/README.md
+For more information on supported platforms specific to MongoDB and Node.js, visit:
+
+* MongoDB: <https://docs.mongodb.com/manual/installation/#supported-platforms>
+* Node.js: <https://github.com/nodesource/distributions/blob/master/README.md>
 
 ## Versions of MongoDB and Node.js Installed
+
 These are the versions of MongoDB and Node.js that are installed via the installers:
+
 * MongoDB: Version 4.2.x
 * Node.js: Version 13.x
 
-# Getting Started (EDIT/REWORD)
-To start the setup process, download the master installer with: `cd ~/ && wget -N https://github.com/CodeBullet-Community/BulletBot/releases/latest/download/linux-master-installer.sh && sudo chmod +x linux-master-installer.sh`
+Please note that if you instead install older versions of the two pieces of software, refer to the table above for compatible versions of each software that corresponds to their respective Linux Distributions.
+
+# Getting Started
+
+To start the setup process, first download the master installer: `cd ~/ && wget -N https://github.com/CodeBullet-Community/BulletBot/releases/latest/download/linux-master-installer.sh && sudo chmod +x linux-master-installer.sh`
 
 Execute the master installer using `sudo bash linux-master-installer.sh`, then download BulletBot by choose option `1` in the installer menu.
 
-* If you know what you are doing and rather download a specific release (such as a pre-release), download the master installer using: `cd ~/ && wget -N https://github.com/CodeBullet-Community/BulletBot/releases/download/[tag]/linux-master-installer.sh && sudo chmod +x linux-master-installer.sh`
-  * Replace `[tag]` with the tag/version number of the release you want to download the master installer from
-  * Please note that if you use this method, you might not get the results that you are expecting, as the master installer and sub-master installers will usually grab files from the most recent release. Though more often than not, the pre-releases will grab items from its own release.
+* If you know what you are doing and rather download a specific release (such as a pre-release), download the corresponding master installer via: `cd ~/ && wget -N https://github.com/CodeBullet-Community/BulletBot/releases/download/[tag]/linux-master-installer.sh && sudo chmod +x linux-master-installer.sh`
+  * Replace `[tag]` with the tag/version number of the release you want to download the master installer from.
+  * Please note that if you use this method, you might not get the results that you are expecting, since the master and sub-master installers will usually grab files from the most recent release. Though more often than not, the pre-releases will only grab items from the release it was in.
 
 ## Running the Master Installer for the First Time
-When running the master installer for the first time, a system user called `bulletbot` will be created (see [In-Depth-Explanations](In-Depth-Explanations) for more info). Any and all code used by/for BulletBot will then be moved into `/home/bulletbot`.
 
-![System User Creation](media/Creating-System-User.png)
+When running the master installer for the first time, a system user called `bulletbot` will be created (see [the In-Depth Explanations wiki](In-Depth-Explanations) for more info). All code used by/for BulletBot will then be moved into `/home/bulletbot`.
 
-# Setting Up and Installing Prerequisites Using the Master Installer (EDIT/REWORD A LITTLE)
-The (master) installer(s) automatically detect whether or not the prerequisites have installed and/or set up. If it detects that some or all have not been installed/set up, you'll be prompt a menu that looks similar to the one below:
+![System User Creation](media/Creating-System-User-v1.2.8.png)
 
-![Installer Menu Prerequisites](media/Installer-Menu-Prerequisites.png)
+# Setting Up and Installing Prerequisites
 
-The menu will indicate whether or not a particular prerequisite is installed/set up. To install a missing/uninstalled prerequisite, you will enter the number corresponding to that option.
+The installers automatically detect whether or not the prerequisites have been installed or set up. If it detects that some or all have not been installed/set up, you'll be prompt a menu that looks similar to the one below:
 
-Below, you will find information on what each option (excluding options 1 and 6) does, and any additional and/or important information associated with the option in question.
+![Installer Menu Prerequisites](media/Installer-Menu-Prerequisites-v1.2.8.png)
+
+The menu will indicate whether or not a particular prerequisite is installed/set up. To install a missing prerequisite, enter the number corresponding to that option.
+
+Below, you will find information on what each option (excluding options 1 and 6) does and any additional or essential information associated with the option in question.
 
 ## 2. Install MongoDB
+
 Option 2 installs, enables, and start MongoDB.
 
-It is important to know that it does **NOT** set up the [MongoDB settings document](#adding-the-settings-document-to-the-database). The settings document can be added to the database after all the other prerequisites have been installed/set up, but must be taken care of before you run BulletBot. 
+It is important to know that it does **NOT** set up the [MongoDB settings document](#adding-the-settings-document-to-the-database). The settings document can be added to the database after all the other prerequisites have been installed/set up but must be taken care of before running BulletBot.
 
 ## 3. Install Node.js (will also perform the actions of option 4)
+
 Option 3 installs Node.js, node, and npm.
 
 As you might have read in the description of this option, it will also install the required packages and dependencies that would otherwise be installed via option 4.
 
 ## 4. Install required packages and dependencies
+
 Option 4 installs the required packages and dependencies in a folder called `node_modules` in `/home/bulletbot`.
 
-Because option 3 already takes care of this, it is unlikely that you'll need to use this option, but is provided as a failsafe, for if the packages and dependencies go mission.
+Because option 3 already takes care of this, it is unlikely that you'll need to use this option, but is provided as a failsafe, just in case something happens to the packages and dependencies.
 
 ## 5. Set up BulletBot config file
-Option 5 requires you to enter information such as the bot key, MongoDB URL, etc.. This information will be placed into BulletBot's configuration file (`bot-config.json`).
 
-First and foremost, if you haven't already [created an application/bot](Creating-&-Inviting-A-Bot#creating-a-discord-application--bot), do so now. You’ll need the bot key that is generated when you create your bot.
+Option 5 requires you to enter information such as the bot key, MongoDB URL, and so on. This information will be placed into BulletBot's configuration file (`bot-config.json`).
 
-* If you would like to use webhooks, you will have to manually edit `bot-config.json`. On the line containing `"URL": "[ip address or domain name]"`, replace `[ip address or domain name]` with your system’s public IP Address or domain name. Please note that if your public IP Address is not static, it will not be possible to use webhooks.
+First and foremost, if you haven't already [created an application/bot](Creating-&-Inviting-A-Bot#creating-a-discord-application--bot), do so now. You'll need the bot key that is generated when setting up BulletBot's config file. Once you have done this, you can continue and set up the config file.
+
+### Setting Up `bot-config.json` WITHOUT MongoDB Authentication
+
+If you prefer to set BulletBot up WITHOUT MongoDB Authentication (which is not recommended), configurations for the config file are rather straight forward.
+
+1. `Enter bot token:`
+    * The bot token should look similar to: `1h90B4mpNDU5Mzg24jsmNTQ0.X1m.pJ-Rrgz-1OY-3iIdaynmLiGwqErAoIc`.
+    * For help on finding and coping the bot token for your application, follow [this guide](Bot-Token#finding-and-coping-a-bot-token).
+2. `Enter the MongoDB URL (i.e. mongodb://localhost:[port]):`
+    * If you don't plan on doing anything fancy with MongoDB (i.e., replication, etc.), you can leave this field blank, and the default MongoDB URL (`mongodb://localhost:27017`) will automatically be used.
+    * Though if you plan to do some advanced things with MongoDB, use [this link](https://docs.mongodb.com/manual/reference/connection-string/) to help you properly configure the URL.
+3. `Enter the MongoDB URL suffix (i.e. ?authSource=admin):`
+    * Similar to field 2, unless you are doing some fancy stuff with MongoDB, you can leave this field blank.
+4. `Enter the Google API Key:`
+    * The Google API Key should look similar to: `PaTZgFgtywVH6FFq8A5W3gSvT5f15SObwZj29Ia0`
+    * For help on creating a Google API Key, follow the instructions in [this guide](Google-API-Setup#getting-a-google-api-key).
+    * Note that if you leave this field empty, you will not be able to use any services and commands that rely on Google services (i.e., webhooks).
+
+Here is an example of what it might look like:
+![BulletBOt Config File Setup](media/BulletBot-Config-Setup.png)
+
+### Setting Up `bot-config.json` WITH MongoDB Authentication
+
+If you want to use [authentication](#adding-authentication) in combination with MongoDB (which is highly recommended), the configurations for the config file will be a little different compared to if you were to use MongoDB without authentication.
+
+Please refer [above](###Setting-Up-bot-config.json-WITHOUT-MongoDB-Authentication) for information on fields 1 and 4, as they are the same no matter if authentication is enabled or not.
+
+2. `Enter the MongoDB URL (i.e. mongodb://localhost:[port]):`
+    * When using authentication, this field cannot be left empty. At the bare minimum, you must enter `mongodb://bulletbot:[bulletbot MongoDB password]@localhost:[port]`. More can be added to the URL, but what is shown is the bare minimum for what the suffix can be.
+      * Replace `[bulletbot MongoDB password]` with a password that you'll be giving the bulletbot user when setting up [MongoDB Authentication](#adding-authentication).
+      * Replace `[port]` with the port number that MongoDB/mongod.service will be using (default port is `27017`).
+        * Please note that if you are using a firewall, you'll need to allow incoming traffic through the port that `mongod.service` will use.
+    * If you plan on doing some advanced things with MongoDB, use [this link](https://docs.mongodb.com/manual/reference/connection-string/) to help you properly configure the URL.
+3. `Enter the MongoDB URL suffix (i.e. ?authSource=admin):`
+    * Similar to field 2, this field cannot be left empty. At the bare minimum, you must enter `?authSource=admin`. More can be added to the suffix, but what is shown is the bare minimum for what the suffix can be.
+
+Here is an example of what it might look like:
+![BulletBot Config File Setup With Authentication](media/BulletBot-Config-Setup-With-Authentication.png)
+
+### Other Notes On `bot-config.json`
+
+If you would like to use webhooks, you will have to edit `bot-config.json` manually. On the line containing `"URL": "[ip address or domain name]"`, replace `[ip address or domain name]` with your system's public IP Address or domain name.
+
+* Please note that if your public IP Address is not static, it will not be possible to use webhooks.
 * For help with the MongoDB URL and MongoDB Suffix field (the second and third fields), refer to <https://docs.mongodb.com/manual/reference/connection-string/.>
 
-### Setting Up BulletBot's Config File with MongoDB Authentication Enabled
-If you want to use [authentication](#adding-authentication) in combination with MongoDB (which is highly recommended), there are two fields in the configuration process that will require special attention.
-
-* In the second field requiring the "MongoDB URL", you will at the minimum need to enter: `mongodb://bulletbot:[bulletbot MongoDB password]@localhost:[port]`. Note that more can be added to the URL, but what is shown is the bare minimum for what the URL can be.
-  * Replace `[bulletbot MongoDB password]` with a password that you'll be giving the bulletbot user when setting up [MongoDB Authentication](#adding-authentication)).
-  * Replace `[port]` with the port number that MongoDB/mongod.service will be using (default port is `27017`).
-    * Please note that if you are using a firewall, you'll need to allow the port that mongod.service will use.
-* In the third field requiring the "MongoDB Suffix", you will at the minimum need to enter: `?authSource=admin`. Just like in the second field, more can be added to the URL, but what is shown is the bare minimum for what the Suffix can be.
-
-* Refer to <https://docs.mongodb.com/manual/reference/connection-string/> for help
-
 # Setting Up MongoDB
-At this point, MongoDB should already be installed, enabled, and running. Below are the instructions on how to add the MongoDB settings document (required) and set up MongoDB Authentication (optional).
 
-## Adding the Settings Document to the Database (EDIT/REWORD A LITTLE)
-BulletBot needs a settings document placed in the database to work. The settings document is similar to `bot-config.json`, but whereas the JSON file requires BulletBot to be a restart for any changes to be applied, changes to the settings document take immediate effect without requiring BulletBot to be restarted.
+At this point, MongoDB should already be installed, enabled, and running. Below are instructions on how to change the default port MongoDB uses (optional), add the MongoDB settings document (required), and set up MongoDB Authentication (optional).
 
-Before adding the document, make sure to add your Discord user ID to the `botMasters` field in the document. The ID should be a long string of numbers that are similar to `1234567890`.
+## Changing MongoDB's Default Port
 
-1. Open mongo shell: `mongo --port [port]` (default port is `27017`)
+MongoDB uses port `27017` by default. If you want to modify what port MongoDB runs on, you will need to modify its config file.
+
+Follow the instructions below to change the port MongoDB runs on:
+
+1. Open `/etc/mongod.conf` with your favorite editor
+2. Navigate to the line containing something similar to `port: 27017`
+3. Replace `27017` with the port number that you would like MongoDB to run on
+4. Save and exit the file
+5. Restart mongod.service: `sudo systemctl restart mongod`
+
+## Adding the MongoDB Settings Document
+
+BulletBot needs a settings document placed in the database to work. This document is similar to `bot-config.json`, but whereas the JSON file requires BulletBot to be a restart for any changes to be applied, changes to the settings document take immediate effect.
+
+Before adding the document, make sure to add your Discord user ID to the `botMasters` field. The ID should be a long string of numbers similar to `516213540576277819`.
+
+Follow the instructions below to add the settings document to the MongoDB database:
+
+1. Open the mongo shell: `mongo --port [port]`
 2. Switch to the `settings` collection: `use settings`
 3. Insert the following document:
+
     ```json
     db.settings.insert(
     {
         "prefix": "?!",
-        "presence":{
+        "presence": {
             "status":"online",
-            "game":{
-                "name":"something...",
-                "type":"WATCHING"
+            "game": {
+                "name":"?!help",
+                "type":"Playing"
             }
         },
         "embedColors": {
@@ -137,25 +200,31 @@ Before adding the document, make sure to add your Discord user ID to the `botMas
     )
     ```
 
-* You can set the presence of BulletBot by editing these settings in the document:
+      * Something similar to `WriteResult({ "nInserted" : 1 })` will be printed to the screen if the settings were successfully added to the database.
+4. Exit the mongo shell: `exit`
 
-    ```json
-    "presence":{
-        "status":"online",
-        "game":{
-            "name":"?!help",
-            "type":"PLAYING"
-        }
-    },
-    ```
+You can set the presence of BulletBot by editing these settings in the document:
 
-## Adding Authentication (EDIT/REWORD A LITTLE)
-By default, the installer only does a basic set up of MongoDB, which **doesn't include authentication**. It is highly recommended that you manually enable it so that the cluster is secure and so that you can remotely access it, for example, with [MongoDB Compass](https://www.mongodb.com/products/compass).
-* For info on how to use/setup MongoDB Compass, go here Accessing-the-Database-via-MongoDB-Compass
+```json
+"presence": {
+    "status":"online",
+    "game": {
+        "name":"?!help",
+        "type":"Playing"
+    }
+},
+```
+
+## Adding Authentication
+
+Enabling authentication causes MongoDB to require all users who connect to the database to authenticate/login to an existing user in the database. It is highly recommended that you enable this feature so that the cluster is secure and so that you can remotely access it, for example, with [MongoDB Compass](https://www.mongodb.com/products/compass).
+
+* For instructions on how to use/setup MongoDB Compass, follow [this guide](Accessing-the-Database-via-MongoDB-Compass).
 
 Follow the instructions below to enable authentication. Make sure to replace `[admin password]` with a password you'll remember, and `[bulletbot password]` with the password you used when setting up BulletBot's config file.
-1. Connect with the cluster via the Mongo Shell: `mongo --port [port]` (default port is `27017`)
-2. Switch to the `admin` database which stores all users: `use admin`
+
+1. Open mongo shell: `mongo --port [port]`
+2. Switch to the `admin` database, which stores all users: `use admin`
 3. Create an admin user:
 
    ```js
@@ -269,34 +338,35 @@ Follow the instructions below to enable authentication. Make sure to replace `[a
    ]
    ```
 
-6. If you have the cluster running with [replication](https://docs.mongodb.com/manual/replication/) enabled, you will have to add a key file. To do this, do the following:
+6. Exit the mongo shell: `exit`
 
-   ```bash
-   openssl rand -base64 756 > [path to key file]
-   chmod 400 [path to key file]
-   chown mongodb:root [path to key file]
-   ```
+7. If you have the cluster running with [replication](https://docs.mongodb.com/manual/replication/) enabled, you will have to add a key file. To do this, do the following:
 
-    It's recommended that the key file is placed in the same dir as the `mongod.conf` file (default at `/etc/mongod.conf`) and is named `mongod.key`, just for consistency. You will also have to copy the key file over to the other servers and repeat the `chmod` and `chown` command.
+    ```bash
+    openssl rand -base64 756 > [path to key file]
+    chmod 400 [path to key file]
+    chown mongodb:root [path to key file]
+    ```
 
-7. In the MongoDB config file (`mongod.conf` at `/etc/mongod.conf`) add the following:
+    It's recommended that the key file is placed in the same directory as the `mongod.conf` file (default at `/etc/mongod.conf`) and is named `mongod.key`. You will also have to copy the key file to the other servers and repeat the `chmod` and `chown` command.
 
-   ```yaml
-   security:
-       authorization: "enabled"
-       keyFile: "[path to key file]" # (only add this line when replication is enabled)
-   ```
+8. Open `/etc/mongod.conf` with your favorite editor, and add the following the file:
 
-    If there is already a `security` property just append the `authorization` property to it or change it to enabled. If replication is enabled you will have to change the same stuff in the other config files on the other servers.
+    ```yaml
+    security:
+        authorization: "enabled"
+        keyFile: "[path to key file]" # (only add this line when replication is enabled)
+    ```
 
-8. Now that everything is set up, you can restart the cluster by executing `sudo systemctl restart mongod`.
+    If there is already a `security` property, just append the `authorization` property to it or change it to enabled. If replication is enabled, you will have to change the same stuff in the other config files on the other servers.
 
-9. You are now set to start BulletBot in a run mode
+9. Restart mongod.service: `sudo systemctl restart mongod`
 
-Note: In this guide, we only add the `admin` and `bulletbot` users. If you want you can add other users to it which shouldn't affect the bot.
+Note: In this guide, we only add the `admin` and `bulletbot` users. If you want, you can add other users to it, which shouldn't affect the bot.
 
-# Running BulletBot (EDIT/REWORD...)
-You can find more detailed info here (LINK TO IN DEPTH WIKI)
+# Running BulletBot
+
+A more in-depth look at the run modes can be read in the [In-Depth Explanations wiki](In-Depth-Explanations)
 
 ![Run Modes 1](media/Run-Modes-1.png)
 ![Run Modes 2](media/Run-Modes-2.png)
@@ -306,27 +376,37 @@ You can find more detailed info here (LINK TO IN DEPTH WIKI)
 BulletBot can be run in two different modes:
 
 * Run BulletBot in the background
-  * This mode runs BulletBot in the background of the system. If the system is rebooted, BulletBot will not (re)start.
+  * This mode runs BulletBot in the background of the system. If the system is rebooted, BulletBot will not be started on system reboot.
 * Run BulletBot in the background with auto-restart
-  * This mode runs BulletBot in the background of the system. Though unlike the first run mode, if the system is rebooted, BulletBot will automatically start. This process takes up to a minute from the system reboot.
+  * This mode runs BulletBot in the background of the system. Though unlike the first run mode, if the system is rebooted, BulletBot will automatically be started.
+    * The startup process for this run mode, at minimum, takes 1 minute and 20 seconds from the system reboot.
 
 ## Checking BulletBot Run Status
 
-When the master installer is displaying the BulletBot run options, it will also indicate whether a specific run mode is "Setup to use" or is "Running" in that mode (refer to the images above).
+When the installers display BulletBot's run modes, it will also indicate whether a specific run mode is "Setup to use" or is "Running" in that mode.
 
 When it displays:
 
 * ![Run Status 1](media/Running-Status-1.png)
   * The required files to run BulletBot in [run mode], are set up and ready to go.
+  * Note: You can choose the option this is displayed on, to restart BulletBot in the same run mode.
 * ![Run Status 2](media/Running-Status-2.png)
   * BulletBot is currently running in [run mode].
 
-Note: When a run mode displays "Running in this mode", you can choose that option to restart BulletBot in that same mode.
-
 # Updating BulletBot
 
-Updating BulletBot can be done via the master installer, using the same option that downloads BulletBot.
+The same option that downloads BulletBot also updates BulletBot.
 
-1. Execute the master installer (`sudo bash /home/bulletbot/linux-master-installer.sh`)
+To update BulletBot, do the following:
+
+1. Execute the master installer: `sudo bash /home/bulletbot/linux-master-installer.sh`
 2. Choose option `1` in the installer menu
 3. Follow the instructions displayed on your screen
+
+```txt
+1. Download/update BulletBot  <-- [This option updates BulletBot]
+2. Run BulletBot in the background
+3. Run BulletBot in the background with auto-restart (Running in this mode)
+4. Create new/update BulletBot config file
+5. Stop and exit script
+```
