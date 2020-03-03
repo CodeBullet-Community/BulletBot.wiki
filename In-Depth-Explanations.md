@@ -26,7 +26,7 @@ The sub-master installers (`centos-rhel-installer.sh` and `debian-ubuntu-install
 
 Because BulletBot is supported on Ubuntu, Debian, CentOS, and RHEL systems, which have many differences, two sub-master installers had to be created to account for those differences. As the names of each sub-master installer imply, `centos-rhel-installer.sh` is used on CentOS and RHEL Linux Distros, while `debian-ubuntu-installer.sh` is used on Debian and Ubuntu Linux Distros.
 
-### Sub-Installers 
+### Sub-Installers
 
 The sub-installers refer to all the other installers and are always executed by the sub-master installers.
 
@@ -113,8 +113,11 @@ For YouTube webhooks, the bot uses the PubSubHubbub protocol and the [hub](https
 ## Command Cache
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 Some commands require the user to reply with more information (`?!abc` as an example). To do this, BulletBot uses something called command caches. This allows a command to temporarily store data the user previously provided and also makes the bot send the reply message which doesn't have the prefix with the command to the specific command. For this to also work in DMs, the cache only stores the channel and the user ID, not the server ID. Then each time the bot receives a message, it checks if there is a command cache for that user and channel. If there is one, it will call the command as it normally would but also passes the command cache as a parameter. What the command does with that depends on the command. To check how the command cache document is build up check out the [database documentation](../blob/master/docs/database/main.md#commandcaches-collection-document).
 =======
+=======
+>>>>>>> 0ff77750219810095f83339b105c45bbfcb4710f
 Some commands require the user to reply with more information (`?!abc` as an example). To do this BulletBot uses something called command caches. This allows a command to temporarily store data the user previously provided and also makes the bot send the reply message which doesn't have the prefix with the command to the specific command. For this to also work in DMs the cache only stores the channel and the user ID, not the server ID. Then each time the bot receives a message it checks if there is a command cache for that user and channel. If there is one it will call the command as it normally would but also passes the command cache as a parameter. What the command does with that depends on the command. To check how the command cache document is build up check out the [database documentation](../blob/master/docs/database/main.md#commandcaches-collection-document).
 
 ## Rank/Permission System
@@ -129,4 +132,7 @@ BulletBot uses a very common rank system where you can add users or roles to a l
 
 By default, every non-admin member is a `Member` and only members with admin permissions have the `Admin` rank (without being in the `Admin` list).
 In addition to the normal `Admin` and `Mod` ranks there is also the `Immune` rank which can exclude a user from currently non-existent auto-moderation and `Bot Master` which can only have users in its list and is defined in the `botMasters` property of the `bot-config.json` file. Users in that list have the the highest permission level in every server.
+<<<<<<< HEAD
+>>>>>>> 0ff77750219810095f83339b105c45bbfcb4710f
+=======
 >>>>>>> 0ff77750219810095f83339b105c45bbfcb4710f
