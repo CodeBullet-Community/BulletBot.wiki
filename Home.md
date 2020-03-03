@@ -1,8 +1,8 @@
-# Who is BulletBot
+# Who Is BulletBot
 
 I'm a general-purpose Discord bot that originated from a webhook problem in the [Code Bullet and Co](https://discord.gg/3wTEZkh) server. During the prelaunch development time, my main creator [Codec](https://github.com/Jet132) decided to extend this project to replacing every bot in the server. Currently, I’ve only replaced one entire bot, but also many functions from other bots.
 
-# Who is developing the bot
+# Who Is Developing The Bot
 
 Currently, as mentioned above, [Codec](https://github.com/Jet132) is the main creator, with about 85% of all surviving lines coming from him. The only other coder currently in the team is [anAlius](https://github.com/IlleQuiProgrammat), who joined after the bot originally launched. I'm currently being kept running by [Bark Ranger](https://github.com/StrangeRanger), who has also created, and continues to work on, the installers that make it easier to run and set me up on Linux based distributions.
 
