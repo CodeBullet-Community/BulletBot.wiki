@@ -1,6 +1,6 @@
 # BulletBot's Command-List
 
-This page has a list of all commands that can be used with BulletBot and the descriptions of the command categories.
+This page lists all of the commands that can be used with BulletBot, descriptions of what each command does, and what rank is required to use each command.
 
 ## Category Description
 
@@ -16,26 +16,26 @@ This page has a list of all commands that can be used with BulletBot and the des
 
 |      Command      | Description                                                   | Required Rank |
 | :---------------: | ------------------------------------------------------------- | :-----------: |
-|    **?!help**     | gives a command list and help                                 |    Member     |
-|    **?!info**     | returns infos about bot                                       |    Member     |
-|    **?!ping**     | check bots responsiveness                                     |    Member     |
-|   **?!status**    | gives status of different parts of the bot (bot masters only) |  Bot Master   |
+|    **?!help**     | Gives a command list and help                                 |    Member     |
+|    **?!info**     | Returns infos about bot                                       |    Member     |
+|    **?!ping**     | Check bots responsiveness                                     |    Member     |
+|   **?!status**    | Gives status of different parts of the bot (bot masters only) |  Bot Master   |
 |                   |                                                               |               |
 | **_MANAGEMENT_**  |                                                               |               |
-|    **?!admin**    | for managing the admin rank                                   |     Admin     |
+|    **?!admin**    | For managing the admin rank                                  |     Admin     |
 |  **?!commands**   | Let's you toggle commands                                     |     Admin     |
 |   **?!filters**   | Let's you toggle filters                                      |     Admin     |
-|   **?!immune**    | for managing the immune rank                                  |     Admin     |
-|     **?!log**     | let's you set the log channel                                 |     Admin     |
-|   **?!megalog**   | let's you change megalog settings                             |     Admin     |
-|     **?!mod**     | for managing the mod rank                                     |     Admin     |
-|   **?!prefix**    | sets custom prefix                                            |     Admin     |
-|   **?!youtube**   | create/delete/change YouTube webhooks                         |     Admin     |
+|   **?!immune**    | For managing the immune rank                                  |     Admin     |
+|     **?!log**     | Let's you set the log channel                                 |     Admin     |
+|   **?!megalog**   | Let's you change megalog settings                             |     Admin     |
+|     **?!mod**     | For managing the mod rank                                     |     Admin     |
+|   **?!prefix**    | Sets custom prefix                                            |     Admin     |
+|   **?!youtube**   | Create/delete/change YouTube webhooks                         |     Admin     |
 |                   |                                                               |               |
 | **_MODERATION_**  |                                                               |               |
 |     **?!ban**     | Ban members                                                   |      Mod      |
 |    **?!bans**     | Lists all banned members                                      |      Mod      |
-|    **?!case**     | lists/deletes all cases of a guild                            |      Mod      |
+|    **?!case**     | Lists/deletes all cases of a guild                            |      Mod      |
 | **?!casedelete**  | Delete cases from the Database                                |      Mod      |
 |    **?!kick**     | Kick members                                                  |      Mod      |
 |    **?!lock**     | Lock a channel for normal members                             |      Mod      |
@@ -44,7 +44,7 @@ This page has a list of all commands that can be used with BulletBot and the des
 |    **?!mutes**    | Lists all muted members                                       |      Mod      |
 |    **?!purge**    | Command deletes last x messages                               |      Mod      |
 |   **?!reason**    | Change reason of case                                         |      Mod      |
-|     **?!say**     | let's the bot speak for you                                   |      Mod      |
+|     **?!say**     | Let's the bot speak for you                                   |      Mod      |
 |   **?!softban**   | Kick members and delete all their messages/reactions          |      Mod      |
 |    **?!unban**    | Unban users                                                   |      Mod      |
 |   **?!unlock**    | Unlocks a by the bot locked channel                           |      Mod      |
@@ -54,13 +54,13 @@ This page has a list of all commands that can be used with BulletBot and the des
 |                   |                                                               |               |
 |     **_FUN_**     |                                                               |               |
 |     **?!abc**     | Does the abc with you                                         |    Member     |
-|   **?!animal**    | returns cute animal images                                    |    Member     |
+|   **?!animal**    | Returns cute animal images                                    |    Member     |
 |                   |                                                               |               |
 |    **_MISC_**     |                                                               |               |
-| **?!botsuggest**  | make suggestion for bot                                       |    Member     |
-|     **?!bug**     | reports a bug to the devs                                     |    Member     |
-| **?!channelinfo** | gives a description of a channel                              |    Member     |
+| **?!botsuggest**  | Make suggestion for bot                                       |    Member     |
+|     **?!bug**     | Reports a bug to the devs                                     |    Member     |
+| **?!channelinfo** | Gives a description of a channel                              |    Member     |
 |   **?!lmgtfy**    | Let Me Google That For You link generator                     |    Member     |
-|  **?!roleinfo**   | gives a description of a role                                 |    Member     |
-| **?!serverinfo**  | returns server infos                                          |    Member     |
-|    **?!whois**    | gives a description of a user                                 |    Member     |
+|  **?!roleinfo**   | Gives a description of a role                                 |    Member     |
+| **?!serverinfo**  | Returns server infos                                          |    Member     |
+|    **?!whois**    | Gives a description of a user                                 |    Member     |

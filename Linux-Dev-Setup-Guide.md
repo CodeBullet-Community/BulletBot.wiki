@@ -4,7 +4,7 @@ This guide is meant for those who want to do the development work on BulletBot, 
 
 ## Important Note Before Continuing
 
-As a note, some of the contents of this setup guide are only applicable to BulletBot [v1.2.8](https://github.com/CodeBullet-Community/BulletBot/releases/tag/v1.2.8) and later. Due to improper writing/handling of past documentation, there is no proper documentation that can be referred to for versions older than v1.2.8.
+Some of the contents of this setup guide are only applicable to BulletBot [v1.2.8](https://github.com/CodeBullet-Community/BulletBot/releases/tag/v1.2.8) and later. Due to improper writing/handling of past documentation, there is no proper documentation that can be referred to for versions older than v1.2.8.
 
 # Officially Supported Linux Distributions
 
@@ -43,7 +43,7 @@ It is recommended to install [MongoDB Compass](https://docs.mongodb.com/compass/
 
 ## 2. Install Node.js Global Packages
 
-Now that Node.js is installed, you'll need to install TypeScript, which is used to compile `.ts` to `.js`. Additionally, you can download TypeDoc to build the source documentation. 
+Now that Node.js is installed, you'll need to install TypeScript, which is used to compile `.ts` to `.js`. Additionally, you can download TypeDoc to build the source documentation.
 
 Execute the following commands in a terminal to:
 

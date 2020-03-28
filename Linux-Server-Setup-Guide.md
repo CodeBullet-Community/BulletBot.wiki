@@ -2,7 +2,7 @@
 
 This setup guide will instruct and explain the process in which BulletBot is set up on a Linux based distribution. The majority of the setup is taken care of by the installers, which will automate the installation and set up of the prerequisites. That said, there is a small portion of this guide that requires manual set up.
 
-If you are doing dev work on BulletBot or just want to set BulletBot up manually, please follow the [Linux Dev Setup Guide](https://github.com/CodeBullet-Community/BulletBot/wiki/Linux-Dev-Setup-Guide).
+If you are doing dev work on BulletBot or just want to set him up manually, please follow the [Linux Dev Setup Guide](https://github.com/CodeBullet-Community/BulletBot/wiki/Linux-Dev-Setup-Guide).
 
 ## Important Note Before Continuing
 
@@ -41,11 +41,11 @@ Please note that if you instead install older versions of the two pieces of soft
 
 To start the setup process, first download the master installer: `cd ~/ && wget -N https://github.com/CodeBullet-Community/BulletBot/releases/latest/download/linux-master-installer.sh && sudo chmod +x linux-master-installer.sh`
 
-Execute the master installer using `sudo bash linux-master-installer.sh`, then download BulletBot by choose option `1` in the installer menu.
+Execute the master installer using `sudo bash linux-master-installer.sh`, then download BulletBot via option `1` in the installer menu.
 
 * If you know what you are doing and rather download a specific release (such as a pre-release), download the corresponding master installer via: `cd ~/ && wget -N https://github.com/CodeBullet-Community/BulletBot/releases/download/[tag]/linux-master-installer.sh && sudo chmod +x linux-master-installer.sh`
   * Replace `[tag]` with the tag/version number of the release you want to download the master installer from.
-  * Please note that if you use this method, you might not get the results that you are expecting, since the master and sub-master installers will usually grab files from the most recent release. Though more often than not, the pre-releases will only grab items from the release it was in.
+  * Please note that if you use this method, you might not get the results that you are expecting, since the master and sub-master installers will usually grab files from the most recent release. Pre-releases, on the other hand, will only grab items from the release it was in.
 
 ## Running the Master Installer for the First Time
 

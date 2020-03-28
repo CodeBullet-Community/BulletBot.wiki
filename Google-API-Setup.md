@@ -1,52 +1,18 @@
 # Creating and Coping a Google API Key
 
-Here we'll be looking at how you can get a Google API key for the bot so that you can use webhooks. BulletBot doesn't need the API to have working YouTube webhooks, but it uses it to resolve a channel or user name to a channel ID.
+Here we'll be looking at how you can get a Google API Key for the bot so that you can use webhooks. BulletBot doesn't need the API to have working YouTube webhooks, but it uses it to resolve a channel or user name to a channel ID.
 
-## Step 1
+![Google API Key](media/Google-API-Key.gif)
 
-Go to the Google API Console which is here: <https://console.cloud.google.com/projectselector2/home/dashboard>
-
-## Step 2
-
-Create a new project (this might look different if you already have a project):
-
-![New Google Project](media/New-Google-Project.png)
-
-## Step 3
-
-Choose a name for the project, and the organization doesn't need to be set.
-
-## Step 4
-
-Go to the Marketplace:
-
-![Navigate to Marketplace](media/Navigate-To-Marketplace.png)
-
-## Step 5
-
-Search `youtube data api v3` and select the first result:
-
-![Search `youtube data api v3`](media/Search-YouTube-V3-API.png)
-
-## Step 6
-
-Navigate to the project credentials page at <https://console.cloud.google.com/apis/credentials>. (Check that you have still the right project selected because this link doesn't specify that)
-  
-## Step 7
-
-Select `API Key` in de `Create credentials` dropdown:
-
-![Create API Key](media/Create-API-Key.png)
-
-## Step 8
-
-Now copy the API key (blurred out here) and put it into the `googleAPIKey` property in the `bot-config.json` file:
-
-![Copy API key](media/Copy-API-Key.png)
-
-## Step 9
-
-This is everything you need to do to get it to work.
+- Go to the Google API Console: <https://console.cloud.google.com/projectselector2/home/dashboard>
+- Create a new project by pressing the "Create Project" button at the top right of your window.
+- Give your project a name.
+- Click on the "Marketplace" tab in the drop-down menu on the left of your screen.
+- Search `youtube data api v3` and select the first result.
+- Enable the API.
+- Navigate to the project credentials page at <https://console.cloud.google.com/apis/credentials>. (Check that you have still the right project chosen because this link doesn't specify that)
+- Select `API Key` in the `Create Credentials` drop-down.
+- Copy the API, and you are now set.
 
 ## IMPORTANT
 

@@ -1,77 +1,28 @@
-# Creating A Discord Application
+# Creating and Inviting A Discord Application
 
-## Step 1
+## Creating A Discord Application
 
-Navigate to the [discord developer portal](https://discordapp.com/developers/applications/) and log into your Discord account.
+![Create a Discord Application](media/Creating-Discord-App.gif)
 
-## Step 2
+- Navigate to the [discord developer portal](https://discordapp.com/developers/applications/) and log into your Discord account.
+- Create a new application by clicking the "New Application" button at the top right of your window.
+- Give your application a name, then press "Create".
+- Click on the "Bot" tab in the settings category on the left of your screen.
+- Press the "Add Bot" button, located on the right side of your screen.
+- Press "Yes, do it!" to finalize the creation of your bot.
 
-Create a new application by clicking the "New Application" button at the top right of your window.
+## Inviting An Application To Your Discord Server
 
-![New Application](media/New-Application.png)
+If you haven't already created an application/bot, follow the steps listed above in [Creating A Discord Application](#creating-a-discord-application)
 
-Give your application a name, then press "Create".
+![Inviting a Discord Application](media/Inviting-Discord-App.gif)
 
-![Application Name](media/Application-Name.png)
-
-## Step 3
-
-Click on the "Bot" tab in the settings category on the left of your screen.
-
-![Bot Tab](media/Bot-Tab.png)
-
-## Step 4
-
-Press the "Add Bot" button, located on the right side of your screen.
-
-![Add Bot](media/Add-Bot.png)
-
-## Step 5
-
-Press "Yes, do it!" to finalize the creation of your bot.
-
-![Yes I Do](media/Yes-I-Do.png)
-
-# Inviting The Bot To Your Discord Server
-
-If you haven't already created an application/bot, follow the steps listed above in [Creating A Discord Application & Bot](#creating-a-discord-application)
-
-## Step 1
-
-If you aren't already at the discord developer portal, make your way [there now](https://discordapp.com/developers/applications/).
-
-## Step 2
-
-Click on the BulletBot application that you have already created, then click the "OAuth2" tab on the left of the screen under the settings category.
-
-![OAuth2 Tab](media/OAuth2-Tab.png)
-
-## Step 3
-
-Scroll down to the bottom of the screen and check the box under "Scopes", that says "bot". This option will create an invite link for your bot.
-
-![Scope Bot](media/Scope-Bot.png)
-
-## Step 4
-
-Below where the new URL has been created, in the "BOT PERMISSIONS" section, select the "Administrator" box. This option will give BulletBot administrative permissions upon inviting him to your Discord server.
-
-![Perm Admin](media/Perm-Admin.png)
-
-## Step 5
-
-Copy the URL that you just created,
-
-![Copy URL](media/Copy-URL.png)
-
-and paste it into the search bar of your web browser.
-
-## Step 6
-
-Select a server you want to add the bot to, then press the "Authorize" button to confirm the invite.
-
-![Invite Bot](media/Invite-Bot.png)
-
-## Step 7
-
-Successfully perform the captcha.
+- If you aren't already at the discord developer portal, make your way [there now](https://discordapp.com/developers/applications/).
+- Click on an existing application.
+- On the "General Information" tab, copy your Client ID.
+- Replace the 12345678 in this link: `https://discordapp.com/oauth2/authorize?client_id=12345678&scope=bot&permissions=66186303` with your Client ID.
+  - The link should now look similar to this: `https://discordapp.com/oauth2/authorize?client_id=YOUR_CLIENT_ID_HERE&scope=bot&permissions=600042638`
+- Copy and paste the URL that you just created into the search bar of your web browser and press [Enter].
+- Select a server you want to add the bot to, then press the "Authorize" button to confirm the invite.
+- Successfully perform the captcha.
+- The bot should have been added to your server.
