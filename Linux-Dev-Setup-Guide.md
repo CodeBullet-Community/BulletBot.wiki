@@ -1,4 +1,4 @@
-# BulletBot Development Setup Guide
+# Introduction
 
 This guide is meant for those who want to do the development work on BulletBot, or wish to set BulletBot up manually. It will instruct and explain the process in which BulletBot is manually set up on a Linux based distribution
 
@@ -38,14 +38,13 @@ First, you will have to install the required software to compile and run the bot
   * Download and install guide: <https://docs.mongodb.com/manual/administration/install-on-linux/>
   * Note: Do not start or enable `mongod.service`, after MongoDB has been installed.
 
-It is recommended to install [MongoDB Compass](https://docs.mongodb.com/compass/master/install/) alongside MongoDB, as it can make connecting to the database easier.
-***include the link to compass connect guide???***
+It is recommended to install [MongoDB Compass](https://docs.mongodb.com/compass/master/install/) alongside MongoDB, as it can make connecting to the database easier. For instructions on how to use/setup MongoDB Compass, follow [this guide](Accessing-the-Database-via-MongoDB-Compass).
 
 ## 2. Install Node.js Global Packages
 
 Now that Node.js is installed, you'll need to install TypeScript, which is used to compile `.ts` to `.js`. Additionally, you can download TypeDoc to build the source documentation.
 
-Execute the following commands in a terminal to:
+Execute the following commands to:
 
 * install [TypeScript](https://www.npmjs.com/package/typescript): `sudo npm install -g typescript`
 * install [TypeDoc](https://www.npmjs.com/package/typedoc) (optional): `sudo npm install -g typedoc`
@@ -74,13 +73,13 @@ Note:
 
 Clone the repo into your project directory by executing:
 
-```Shell
+```shell
 git clone https://github.com/CodeBullet-Community/BulletBot
 ```
 
 If you rather clone a specific branch in the repository, execute:
 
-```Shell
+```shell
 git clone -b [branch name] --single-branch https://github.com/CodeBullet-Community/BulletBot
 ```
 
@@ -168,9 +167,9 @@ Follow the instructions below to add the settings document to the MongoDB databa
       * Something similar to `WriteResult({ "nInserted" : 1 })` will be printed to the screen if the settings were successfully added to the database.
 4. Exit the mongo shell: `exit`
 
-## 6. Adding Bot Config File
+## 6. Adding BulletBot Config File
 
-In addition to the settings document, as mentioned above, a `bot-config.json` file needs to be created. 
+In addition to the settings document, as mentioned above, a `bot-config.json` file needs to be created.
 
 First and foremost, if you haven't already [created an application/bot](Creating-&-Inviting-A-Bot#creating-a-discord-application--bot), do so now. You'll need the bot key that is generated when setting up BulletBot's config file. Once you have done this, you can continue and set up the config file.
 
@@ -205,10 +204,12 @@ We will want to put the following template into `BulletBot/out/bot-config.json` 
 }
 ```
 
+After placing the template into `bot-config.json`, replace `[bot token]` with the bot's token and `[port]` with the port number that MongoDB will run on (default is 27017).
+
 Note:
 
-* The Google API key is only required if you want to use commands that require access to Google services
-* The callback is only needed when you want to use webhooks
+* The Google API key is only required if you want to use commands that require access to Google services.
+* The callback is only needed when you want to use webhooks.
 
 ## 7. Compile Code & Running BulletBot
 
@@ -295,5 +296,5 @@ typedoc --out ../docs/ ./src/ --tsconfig ./tsconfig.json --mode file --name Bull
 
 Note:
 
-* You will have to have TypeDoc installed (refer to step 2)
-* You will need to rebuild the documentation every time you want to update it to the new source
+* You will have to have TypeDoc installed (refer to step 2).
+* You will need to rebuild the documentation every time you want to update it to the new source.

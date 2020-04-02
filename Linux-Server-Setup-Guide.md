@@ -1,12 +1,12 @@
-# BulletBot Setup Guide
+# Introduction
 
 This setup guide will instruct and explain the process in which BulletBot is set up on a Linux based distribution. The majority of the setup is taken care of by the installers, which will automate the installation and set up of the prerequisites. That said, there is a small portion of this guide that requires manual set up.
 
-If you are doing dev work on BulletBot or just want to set him up manually, please follow the [Linux Dev Setup Guide](https://github.com/CodeBullet-Community/BulletBot/wiki/Linux-Dev-Setup-Guide).
+If you are doing dev work on BulletBot or just want to set him up manually, please follow the [Linux Dev Setup Guide](Linux-Dev-Setup-Guide).
 
 ## Important Note Before Continuing
 
-As a note, some of the contents of this setup guide are only applicable to BulletBot [v1.2.8](https://github.com/CodeBullet-Community/BulletBot/releases/tag/v1.2.8) and later. Due to improper writing/handling of past documentation, there is no proper documentation that can be referred to for versions older than v1.2.8.
+As a note, some of the contents of this setup guide are only applicable to BulletBot v1.2.8 and later. Due to improper writing/handling of past documentation, there is no proper documentation that can be referred to for versions older than v1.2.8.
 
 # Officially Supported Linux Distributions
 
@@ -87,7 +87,7 @@ Option 5 requires you to enter information such as the bot key, MongoDB URL, and
 
 First and foremost, if you haven't already [created an application/bot](Creating-&-Inviting-A-Bot#creating-a-discord-application--bot), do so now. You'll need the bot key that is generated when setting up BulletBot's config file. Once you have done this, you can continue and set up the config file.
 
-### Setting Up `bot-config.json` WITHOUT MongoDB Authentication
+### 5.1. Setting Up bot-config.json WITHOUT MongoDB Authentication
 
 If you prefer to set BulletBot up WITHOUT MongoDB Authentication (which is not recommended), configurations for the config file are rather straight forward.
 
@@ -107,7 +107,7 @@ If you prefer to set BulletBot up WITHOUT MongoDB Authentication (which is not r
 Here is an example of what it might look like:
 ![BulletBOt Config File Setup](media/BulletBot-Config-Setup.png)
 
-### Setting Up `bot-config.json` WITH MongoDB Authentication
+### 5.2. Setting Up bot-config.json WITH MongoDB Authentication
 
 If you want to use [authentication](#adding-authentication) in combination with MongoDB (which is highly recommended), the configurations for the config file will be a little different compared to if you were to use MongoDB without authentication.
 
@@ -125,27 +125,30 @@ Please refer [above](###Setting-Up-bot-config.json-WITHOUT-MongoDB-Authenticatio
 Here is an example of what it might look like:
 ![BulletBot Config File Setup With Authentication](media/BulletBot-Config-Setup-With-Authentication.png)
 
-### Other Notes On `bot-config.json`
+### 5.3. Other Notes On `bot-config.json`
 
-If you would like to use webhooks, you will have to edit `bot-config.json` manually. On the line containing `"URL": "[ip address or domain name]"`, replace `[ip address or domain name]` with your system's public IP Address or domain name.
+For help with the MongoDB URL and MongoDB Suffix field (the second and third fields), refer to <https://docs.mongodb.com/manual/reference/connection-string/.>
+
+#### Webhooks
+
+Prior to BulletBot v1.2.11, if you wanted to use webhooks, you would have to manually edit `bot-config.json` and replace `[ip address or domain name]` with your system's public IP Address or domain name. All releases starting from and after v1.2.11, will automatically add your system's IP Address to the config file.
 
 * Please note that if your public IP Address is not static, it will not be possible to use webhooks.
-* For help with the MongoDB URL and MongoDB Suffix field (the second and third fields), refer to <https://docs.mongodb.com/manual/reference/connection-string/.>
+* By default, webhooks use port 8000 on your system. So if you have a firewall running, make sure that you open port 8000.
 
 # Setting Up MongoDB
 
 At this point, MongoDB should already be installed, enabled, and running. Below are instructions on how to change the default port MongoDB uses (optional), add the MongoDB settings document (required), and set up MongoDB Authentication (optional).
-
 ## Changing MongoDB's Default Port
 
-MongoDB uses port `27017` by default. If you want to modify what port MongoDB runs on, you will need to modify its config file.
+MongoDB uses port `27017` by default. If you want to change what port MongoDB runs on, you will need to modify its config file.
 
 Follow the instructions below to change the port MongoDB runs on:
 
-1. Open `/etc/mongod.conf` with your favorite editor
+1. Open `/etc/mongod.conf` with root privilege, using your favorite editor.
 2. Navigate to the line containing something similar to `port: 27017`
-3. Replace `27017` with the port number that you would like MongoDB to run on
-4. Save and exit the file
+3. Replace `27017` with the port number that you would like MongoDB to run on.
+4. Save and exit the file.
 5. Restart mongod.service: `sudo systemctl restart mongod`
 
 ## Adding the MongoDB Settings Document
@@ -202,18 +205,6 @@ Follow the instructions below to add the settings document to the MongoDB databa
 
       * Something similar to `WriteResult({ "nInserted" : 1 })` will be printed to the screen if the settings were successfully added to the database.
 4. Exit the mongo shell: `exit`
-
-You can set the presence of BulletBot by editing these settings in the document:
-
-```json
-"presence": {
-    "status":"online",
-    "game": {
-        "name":"?!help",
-        "type":"Playing"
-    }
-},
-```
 
 ## Adding Authentication
 
@@ -350,7 +341,7 @@ Follow the instructions below to enable authentication. Make sure to replace `[a
 
     It's recommended that the key file is placed in the same directory as the `mongod.conf` file (default at `/etc/mongod.conf`) and is named `mongod.key`. You will also have to copy the key file to the other servers and repeat the `chmod` and `chown` command.
 
-8. Open `/etc/mongod.conf` with your favorite editor, and add the following the file:
+8. Open `/etc/mongod.conf` with root privilege, using your favorite editor, and add the following:
 
     ```yaml
     security:
@@ -366,17 +357,19 @@ Note: In this guide, we only add the `admin` and `bulletbot` users. If you want,
 
 # Running BulletBot
 
-A more in-depth look at the run modes can be read in the [In-Depth Explanations wiki](In-Depth-Explanations)
+A more in-depth look at the run modes can be read in the [In-Depth Explanations](In-Depth-Explanations) wiki.
 
 ![Run Modes 1](media/Run-Modes-1.png)
 ![Run Modes 2](media/Run-Modes-2.png)
+
+*The images above may look different to how they actually look, depending on what version of BulletBot you are running.*
 
 ## Run Modes
 
 BulletBot can be run in two different modes:
 
 * Run BulletBot in the background
-  * This mode runs BulletBot in the background of the system. If the system is rebooted, BulletBot will not be started on system reboot.
+  * This mode runs BulletBot in the background of the system. If the system is rebooted, BulletBot will NOT be started on system reboot.
 * Run BulletBot in the background with auto-restart
   * This mode runs BulletBot in the background of the system. Though unlike the first run mode, if the system is rebooted, BulletBot will automatically be started.
     * The startup process for this run mode, at minimum, takes 1 minute and 20 seconds from the system reboot.
@@ -388,25 +381,33 @@ When the installers display BulletBot's run modes, it will also indicate whether
 When it displays:
 
 * ![Run Status 1](media/Running-Status-1.png)
-  * The required files to run BulletBot in [run mode], are set up and ready to go.
-  * Note: You can choose the option this is displayed on, to restart BulletBot in the same run mode.
+  * The required files to run BulletBot in [run mode], are set up and ready to go. (Only applies to BulletBot v1.2.8)
+  * `bullet-mongo-start.service` exists and is either enabled or disabled (which determines which mode BulletBot runs in), but BulletBot is not currently running. (Only applies to BulletBot v1.2.11 and later)
 * ![Run Status 2](media/Running-Status-2.png)
   * BulletBot is currently running in [run mode].
+  * Note: Choosing the option/run mode that this is displayed on, will cause bulletbot to restart in that same run mode.
 
 # Updating BulletBot
 
-The same option that downloads BulletBot also updates BulletBot.
+You can use the same option that starts BulletBot, to update him.
 
 To update BulletBot, do the following:
 
 1. Execute the master installer: `sudo bash /home/bulletbot/linux-master-installer.sh`
-2. Choose option `1` in the installer menu
-3. Follow the instructions displayed on your screen
+2. Choose option `1` in the installer menu.
+3. Follow the instructions displayed on your screen.
 
 ```txt
 1. Download/update BulletBot  <-- [This option updates BulletBot]
 2. Run BulletBot in the background
 3. Run BulletBot in the background with auto-restart (Running in this mode)
-4. Create new/update BulletBot config file
-5. Stop and exit script
+4. Stop BulletBot
+5. Create new/update BulletBot config file
+6. Stop and exit script
 ```
+
+*The layout may look different to how it actually looks, depending on what version of BulletBot you are running.*
+
+# Other Information
+
+When BulletBot is running in the background with auto-restart, the installers can send a report via postfix/sendmail on BulletBot's startup status. The report lists whether or not BulletBot was successfully started, the exit status of essential services, and the startup logs of three services that can be used to help identify errors that might have occurred during BulletBot's startup. To learn how to set up this feature, follow [this guide](BulletBot-Startup-Status-Reports).
