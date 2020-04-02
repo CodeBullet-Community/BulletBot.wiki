@@ -1,7 +1,7 @@
 - [Home](Home)
 - Setup Guides
   - Production
-    - [Linux](Linux-Server-Setup-Guide)
+    - [Linux](Linux-Prod-Setup-Guide)
     - Windows - N/A
   - Development
     - [Linux](Linux-Dev-Setup-Guide)
