@@ -67,7 +67,7 @@ Below, you will find information on what each option (excluding options 1 and 6)
 
 Option 2 installs, enables, and start MongoDB.
 
-It is important to know that it does **NOT** set up the [MongoDB settings document](#adding-the-settings-document-to-the-database). The settings document can be added to the database after all the other prerequisites have been installed/set up but must be taken care of before running BulletBot.
+It is important to know that it does **NOT** set up the [MongoDB settings document](#adding-the-mongodb-settings-document). The settings document can be added to the database after all the other prerequisites have been installed/set up but must be taken care of before running BulletBot.
 
 ## 3. Install Node.js (will also perform the actions of option 4)
 
@@ -85,7 +85,7 @@ Because option 3 already takes care of this, it is unlikely that you'll need to 
 
 Option 5 requires you to enter information such as the bot key, MongoDB URL, and so on. This information will be placed into BulletBot's configuration file (`bot-config.json`).
 
-First and foremost, if you haven't already [created an application/bot](Creating-&-Inviting-A-Bot#creating-a-discord-application--bot), do so now. You'll need the bot key that is generated when setting up BulletBot's config file. Once you have done this, you can continue and set up the config file.
+First and foremost, if you haven't already [created an application/bot](Creating-&-Inviting-A-Bot#creating-and-inviting-a-discord-application), do so now. You'll need the bot key that is generated when setting up BulletBot's config file. Once you have done this, you can continue and set up the config file.
 
 ### 5.1. Setting Up bot-config.json WITHOUT MongoDB Authentication
 
@@ -93,7 +93,7 @@ If you prefer to set BulletBot up WITHOUT MongoDB Authentication (which is not r
 
 1. `Enter bot token:`
     * The bot token should look similar to: `1h90B4mpNDU5Mzg24jsmNTQ0.X1m.pJ-Rrgz-1OY-3iIdaynmLiGwqErAoIc`.
-    * For help on finding and coping the bot token for your application, follow [this guide](Bot-Token#finding-and-coping-a-bot-token).
+    * For help on finding and coping the bot token for your application, follow [this guide](Bot-Token).
 2. `Enter the MongoDB URL (i.e. mongodb://localhost:[port]):`
     * If you don't plan on doing anything fancy with MongoDB (i.e., replication, etc.), you can leave this field blank, and the default MongoDB URL (`mongodb://localhost:27017`) will automatically be used.
     * Though if you plan to do some advanced things with MongoDB, use [this link](https://docs.mongodb.com/manual/reference/connection-string/) to help you properly configure the URL.
@@ -139,6 +139,7 @@ Prior to BulletBot v1.2.11, if you wanted to use webhooks, you would have to man
 # Setting Up MongoDB
 
 At this point, MongoDB should already be installed, enabled, and running. Below are instructions on how to change the default port MongoDB uses (optional), add the MongoDB settings document (required), and set up MongoDB Authentication (optional).
+
 ## Changing MongoDB's Default Port
 
 MongoDB uses port `27017` by default. If you want to change what port MongoDB runs on, you will need to modify its config file.
@@ -210,7 +211,7 @@ Follow the instructions below to add the settings document to the MongoDB databa
 
 Enabling authentication causes MongoDB to require all users who connect to the database to authenticate/login to an existing user in the database. It is highly recommended that you enable this feature so that the cluster is secure and so that you can remotely access it, for example, with [MongoDB Compass](https://www.mongodb.com/products/compass).
 
-* For instructions on how to use/setup MongoDB Compass, follow [this guide](Accessing-the-Database-via-MongoDB-Compass).
+* For instructions on how to use/setup MongoDB Compass, follow [this guide](MongoDB-Compass).
 
 Follow the instructions below to enable authentication. Make sure to replace `[admin password]` with a password you'll remember, and `[bulletbot password]` with the password you used when setting up BulletBot's config file.
 
@@ -357,7 +358,7 @@ Note: In this guide, we only add the `admin` and `bulletbot` users. If you want,
 
 # Running BulletBot
 
-A more in-depth look at the run modes can be read in the [In-Depth Explanations](In-Depth-Explanations) wiki.
+A more in-depth look at the run modes can be read in the [In-Depth Explanations](In-Depth-Explanations#running-bulletbot) wiki.
 
 ![Run Modes 1](media/Run-Modes-1.png)
 ![Run Modes 2](media/Run-Modes-2.png)
