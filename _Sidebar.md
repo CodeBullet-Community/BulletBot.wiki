@@ -8,7 +8,7 @@
     - [Windows](Windows-Dev-Setup-Guide)
 - Helpful Guides
   - [Create A Bot](Creating-&-Inviting-A-Bot#creating-a-discord-application)
-  - [Invite A Bot](Creating-&-Inviting-A-Bot#inviting-the-bot-to-your-discord-server)
+  - [Invite A Bot](Creating-&-Inviting-A-Bot#inviting-an-application-to-your-discord-server)
   - [Bot Token](Bot-Token)
   - [Google API Key](Google-API-Setup#getting-a-google-api-key)
   - [MongoDB Compass](MongoDB-Compass)
