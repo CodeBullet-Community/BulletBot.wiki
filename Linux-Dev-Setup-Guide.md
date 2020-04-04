@@ -38,7 +38,7 @@ First, you will have to install the required software to compile and run the bot
   * Download and install guide: <https://docs.mongodb.com/manual/administration/install-on-linux/>
   * Note: Do not start or enable `mongod.service`, after MongoDB has been installed.
 
-It is recommended to install [MongoDB Compass](https://docs.mongodb.com/compass/master/install/) alongside MongoDB, as it can make connecting to the database easier. For instructions on how to use/setup MongoDB Compass, follow [this guide](Accessing-the-Database-via-MongoDB-Compass).
+It is recommended to install [MongoDB Compass](https://docs.mongodb.com/compass/master/install/) alongside MongoDB, as it can make connecting to the database easier. For instructions on how to use/setup MongoDB Compass, follow [this guide](MongoDB-Compass).
 
 ## 2. Install Node.js Global Packages
 
