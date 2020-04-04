@@ -8,7 +8,10 @@ This document is broken up into two parts: [Installers](#installers) and [Bullet
 
 As their name implies, the installers are designed for installing and setting up BulletBot. On top of this, they keep BulletBot up to date by giving users the option to download the newest release, run BulletBot in different run modes, and so on.
 
-Note: The installers are designed to only work on Linux based systems.
+Note:
+
+* The installers are designed to only work on Linux based systems.
+* Some of the contents in this section ([installers](#installers)) are only applicable to BulletBot v1.2.11.
 
 ## Installer Hierarchy
 
@@ -16,7 +19,7 @@ Many of the terms used throughout the guides, documentation, and scripts, are th
 
 ### Master Installer
 
-The master installer (`linux-master-installer.sh`) is used for identifying and determining whether BulletBot supports the system. After confirming that the system is supported, the master installer then executes the [sub-master installer](#sub-master-installer) that corresponds to it's designed Linux Distribution.
+The master installer (`linux-master-installer.sh`) is used for identifying and determining whether BulletBot supports the system it's running on. After confirming that the system is supported, the master installer then executes the [sub-master installer](#sub-master-installer) that corresponds to it's designed Linux Distribution.
 
 Note: Just because the master installer determines that the system is not supported, does not mean that the system is not compatible. What the master installer deems as "supported", is an [Officially Supported Linux Distribution](Linux-Server-Setup-Guide#officially-supported-linux-distribution). These distributions are Linux Distros that BulletBot has been tested and are confirmed to work on. So even if a system is not "officially supported", that does not mean that it won't work on that system.
 
@@ -62,6 +65,8 @@ The bash script makes sure that BulletBot is started correctly. A problem we ran
 
 After being executed by `bullet-mongo-start.service`, the script waits to make sure that `mongod.service` successfully started, then waits a little longer to give the database enough time to initialize. Once all that is done, the script will attempt to start `bulletbot.service`.
 
+On top of everything mentioned above, this script also has the capability of sending 'BulletBot Startup Status Reports'. These are sent when BulletBot is being ran in the background with auto-restart. These reports lists whether or not BulletBot was successfully started, the exit status of essential services, and the startup logs of three services that can be used to help identify errors that might have occurred during BulletBot's startup. Though please note that for this feature to work, you need to install thrid party mailing software. Follow [this guide](BulletBot-Startup-Status-Reports) to help you set this feature up.
+
 #### Service File
 
 The purpose of the service file is to initiate the auto-restart process. It is done by having the service execute `bullet-mongo-start.sh` on system reboot.
@@ -72,7 +77,7 @@ This service is the sole decider of whether or not BulletBot is run with or with
 
 ### Run BulletBot in the background
 
-This method does the same thing as the method above, except when the system is restarted or shutdown, BulletBot will NOT be started upon system reboot.
+Just like the method above, this method will start bulletbot in the background of the system, except when the system is restarted or shutdown, BulletBot will NOT be started upon system reboot.
 
 As mentioned in the description of the [service file](#service-file), if `bullet-mongo-start.service` is disabled, the run mode will default to this one. This applies even if you specifically started BulletBot with auto-restart.
 

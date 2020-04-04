@@ -4,7 +4,7 @@ This readme will introduce some important/helpful information regarding BulletBo
 
 ## Required Rank
 
-To determine whether or not a user has the necessary permissions to execute one of BulletBot's commands, each has a required rank (or permission set) that the user must have. All the possible ranks include bot master, admin, mod, and member. Below is a description of each rank and how a user can receive them.
+To determine whether or not a user has the necessary permissions to execute one of BulletBot's commands, each command has a required rank (or permission set) that the user must have. All the possible ranks include bot master, admin, mod, and member. Below is a description of each rank and how a user can receive them.
 
 ### Bot Master
 
