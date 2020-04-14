@@ -1,1 +1,1 @@
-All documentation for BulletBot has been moved to <https://bulletbot.readthedocs.io/en/latest
+All documentation for BulletBot has been moved to <https://bulletbot.readthedocs.io/en/latest>
