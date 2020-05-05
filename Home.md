@@ -8,4 +8,4 @@ Documentation versions:
 
 * Latest (release branch): <https://bulletbot.readthedocs.io/en/latest/>
 * Master (master branch): <https://bulletbot.readthedocs.io/en/master/>
-* v1.2.11: <https://bulletbot.readthedocs.io/en/v1.2.11/>
+* v1.2.11: <https://bulletbot.readthedocs.io/en/v1.2.11_a/>
